@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Fuglemating uten rotter</title>
 <!-- Redesign preview. See docs/reviews/2026-12-fuglemater-redesign.md -->
-<link rel="stylesheet" href="css/tokens.css?v=5">
-<link rel="stylesheet" href="css/base.css?v=5">
+<link rel="stylesheet" href="css/tokens.css?v=6">
+<link rel="stylesheet" href="css/base.css?v=6">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -54,56 +54,107 @@
 <img src="../img/illustrasjon.png" alt="Presenning under fuglemater">
 </details>
 
-<p class="note">Trykk på ruten for å krysse av. Trykk på navnet for å se varen i nettbutikken.</p>
+<div class="card sun pick-first" data-when="no-model">Velg Budsjett, Vanlig eller Ferdig øverst, så vises bare det dere trenger.</div>
+<p class="note">Trykk på raden for å krysse av. Trykk på pilen for å se varen i nettbutikken.</p>
 
-<details class="card group" open>
+<details class="card group" data-models="budsjett vanlig" open>
 <summary><span class="group__title">Presenninger, begge modeller (Jula)</span></summary>
 <div class="group__body">
-<label class="item"><input type="checkbox" data-k="p1"><div><a href="https://www.jula.no/catalog/hage/hagemiljo/hageoppbevaring/presenninger/presenning-020902/" target="_blank" rel="noopener">Presenning 3 × 2 m, art. 020902</a><small>Under alle materne</small></div><b>99,90</b></label>
-<label class="item"><input type="checkbox" data-k="p2"><div><a href="https://www.jula.no/catalog/hage/hagemiljo/hageoppbevaring/presenninger/presenning-020905/" target="_blank" rel="noopener">Presenning 2 × 1,5 m, art. 020905</a><small>Liten, til test først</small></div><b>29,90</b></label>
+<div class="item" data-price="99.90">
+<label><input type="checkbox" data-k="p1"><span class="item__text"><span class="item__name">Presenning 3 × 2 m</span><small>Under alle materne · art. 020902</small></span><span class="item__price">99,90</span></label>
+<a class="chip" href="https://www.jula.no/catalog/hage/hagemiljo/hageoppbevaring/presenninger/presenning-020902/" target="_blank" rel="noopener" aria-label="Se Presenning 3 × 2 m hos Jula"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
+<div class="item" data-price="29.90">
+<label><input type="checkbox" data-k="p2"><span class="item__text"><span class="item__name">Presenning 2 × 1,5 m</span><small>Liten, til test først · art. 020905</small></span><span class="item__price">29,90</span></label>
+<a class="chip" href="https://www.jula.no/catalog/hage/hagemiljo/hageoppbevaring/presenninger/presenning-020905/" target="_blank" rel="noopener" aria-label="Se Presenning 2 × 1 hos Jula"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
 <p class="note">På jula.no velger du «Hent i butikk» og ser lager i Tønsberg.</p>
 </div>
 </details>
 
-<details class="card group" open>
+<details class="card group" data-models="budsjett" open>
 <summary><span class="group__title">Budsjett, Biltema Tønsberg</span></summary>
 <div class="group__body">
-<label class="item"><input type="checkbox" data-k="b1"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000054933" target="_blank" rel="noopener">2 × Polypropenline 8 mm × 10 m, art. 25-1623</a></div><b>99,80</b></label>
-<label class="item"><input type="checkbox" data-k="b2"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000057847" target="_blank" rel="noopener">2 × Øyeskrue 6 × 80 mm, 4 stk., art. 89-861</a></div><b>53,80</b></label>
-<label class="item"><input type="checkbox" data-k="b3"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000060307" target="_blank" rel="noopener">2 × Karabinkrok 8 × 80 mm, art. 25-0117</a></div><b>43,80</b></label>
-<label class="item"><input type="checkbox" data-k="b4"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000058371" target="_blank" rel="noopener">1 × Plastbøtte med lokk 10 l, art. 47-7604</a></div><b>44,90</b></label>
-<div class="total"><span>Sum med presenninger</span><span>372,10 kr</span></div>
+<div class="item" data-price="99.80">
+<label><input type="checkbox" data-k="b1"><span class="item__text"><span class="item__name">2 × Polypropenline</span><small>8 mm × 10 m · art. 25-1623</small></span><span class="item__price">99,80</span></label>
+<a class="chip" href="https://www.biltema.no/redirect/product/2/nb/2000054933" target="_blank" rel="noopener" aria-label="Se 2 × Polypropenline hos Biltema"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
+<div class="item" data-price="53.80">
+<label><input type="checkbox" data-k="b2"><span class="item__text"><span class="item__name">2 × Øyeskrue</span><small>6 × 80 mm, 4 stk. · art. 89-861</small></span><span class="item__price">53,80</span></label>
+<a class="chip" href="https://www.biltema.no/redirect/product/2/nb/2000057847" target="_blank" rel="noopener" aria-label="Se 2 × Øyeskrue hos Biltema"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
+<div class="item" data-price="43.80">
+<label><input type="checkbox" data-k="b3"><span class="item__text"><span class="item__name">2 × Karabinkrok</span><small>8 × 80 mm · art. 25-0117</small></span><span class="item__price">43,80</span></label>
+<a class="chip" href="https://www.biltema.no/redirect/product/2/nb/2000060307" target="_blank" rel="noopener" aria-label="Se 2 × Karabinkrok hos Biltema"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
+<div class="item" data-price="44.90">
+<label><input type="checkbox" data-k="b4"><span class="item__text"><span class="item__name">1 × Plastbøtte med lokk</span><small>10 l · art. 47-7604</small></span><span class="item__price">44,90</span></label>
+<a class="chip" href="https://www.biltema.no/redirect/product/2/nb/2000058371" target="_blank" rel="noopener" aria-label="Se 1 × Plastbøtte med lokk hos Biltema"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
+<div class="total" data-total-all="372,10"><span>Sum med presenninger</span><span>372,10 kr</span></div>
 </div>
 </details>
 
-<details class="card group" open>
+<details class="card group" data-models="vanlig" open>
 <summary><span class="group__title">Vanlig, Biltema Tønsberg</span></summary>
 <div class="group__body">
-<label class="item"><input type="checkbox" data-k="v1"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000060419" target="_blank" rel="noopener">2 × Kjetting galvanisert 6 mm × 5 m, art. 25-171</a></div><b>258,00</b></label>
-<label class="item"><input type="checkbox" data-k="v2"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000057847" target="_blank" rel="noopener">2 × Øyeskrue 6 × 80 mm, 4 stk., art. 89-861</a></div><b>53,80</b></label>
-<label class="item"><input type="checkbox" data-k="v3"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000054067" target="_blank" rel="noopener">2 × S-krok 60 mm, 10 stk., art. 87-0768</a></div><b>59,80</b></label>
-<label class="item"><input type="checkbox" data-k="v4"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000060307" target="_blank" rel="noopener">2 × Karabinkrok 8 × 80 mm, art. 25-0117</a></div><b>43,80</b></label>
-<label class="item"><input type="checkbox" data-k="v5"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000058371" target="_blank" rel="noopener">1 × Plastbøtte med lokk 10 l, art. 47-7604</a></div><b>44,90</b></label>
-<div class="total"><span>Sum med presenninger</span><span>590,10 kr</span></div>
+<div class="item" data-price="258.00">
+<label><input type="checkbox" data-k="v1"><span class="item__text"><span class="item__name">2 × Kjetting galvanisert</span><small>6 mm × 5 m · art. 25-171</small></span><span class="item__price">258,00</span></label>
+<a class="chip" href="https://www.biltema.no/redirect/product/2/nb/2000060419" target="_blank" rel="noopener" aria-label="Se 2 × Kjetting galvanisert hos Biltema"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
+<div class="item" data-price="53.80">
+<label><input type="checkbox" data-k="v2"><span class="item__text"><span class="item__name">2 × Øyeskrue</span><small>6 × 80 mm, 4 stk. · art. 89-861</small></span><span class="item__price">53,80</span></label>
+<a class="chip" href="https://www.biltema.no/redirect/product/2/nb/2000057847" target="_blank" rel="noopener" aria-label="Se 2 × Øyeskrue hos Biltema"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
+<div class="item" data-price="59.80">
+<label><input type="checkbox" data-k="v3"><span class="item__text"><span class="item__name">2 × S-krok</span><small>60 mm, 10 stk. · art. 87-0768</small></span><span class="item__price">59,80</span></label>
+<a class="chip" href="https://www.biltema.no/redirect/product/2/nb/2000054067" target="_blank" rel="noopener" aria-label="Se 2 × S-krok hos Biltema"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
+<div class="item" data-price="43.80">
+<label><input type="checkbox" data-k="v4"><span class="item__text"><span class="item__name">2 × Karabinkrok</span><small>8 × 80 mm · art. 25-0117</small></span><span class="item__price">43,80</span></label>
+<a class="chip" href="https://www.biltema.no/redirect/product/2/nb/2000060307" target="_blank" rel="noopener" aria-label="Se 2 × Karabinkrok hos Biltema"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
+<div class="item" data-price="44.90">
+<label><input type="checkbox" data-k="v5"><span class="item__text"><span class="item__name">1 × Plastbøtte med lokk</span><small>10 l · art. 47-7604</small></span><span class="item__price">44,90</span></label>
+<a class="chip" href="https://www.biltema.no/redirect/product/2/nb/2000058371" target="_blank" rel="noopener" aria-label="Se 1 × Plastbøtte med lokk hos Biltema"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
+<div class="total" data-total-all="590,10"><span>Sum med presenninger</span><span>590,10 kr</span></div>
 <p class="note">Strekkfisk og sjakler trengs ikke. Kjettingen justeres ved å hekte S-kroken i et annet ledd.</p>
 </div>
 </details>
 
-<details class="card group" open>
+<details class="card group" data-models="budsjett vanlig" open>
 <summary><span class="group__title">Dette trenger dere i tillegg</span></summary>
-<div class="group__body"><p>Drill og bits, stige, tang, malertape, kabelstrips og arbeidshansker.</p>
-<p class="note">Valgfritt og utestet: PP-rør 32 mm (art. 86-937, 39,90 kr) som glatte hylser mot klatring.</p></div>
+<div class="group__body">
+<p>Drill og bits, stige, tang, malertape, kabelstrips og arbeidshansker.</p>
+<p class="note">Valgfritt og utestet: PP-rør 32 mm (art. 86-937, 39,90 kr) som glatte hylser mot klatring.</p>
+</div>
 </details>
 
-<details class="card group" open>
+<details class="card group" data-models="ferdig" open>
 <summary><span class="group__title">Det finnes også ferdig (Fyndiq)</span></summary>
 <div class="group__body">
-<label class="item"><input type="checkbox" data-k="f1"><div><a href="https://fyndiq.no/produkt/24-tommers-stor-fuglematsamler-egnet-for-hengende-fuglematerplattformer-med-justerbare-buer-egnet-for-utendors-bruk-gra-gray-61-10-10cm-ba689b39de8e4041/" target="_blank" rel="noopener">Fuglematsamler rund 61 cm, grå</a><small>61 × 10 cm, med kant. Henger i tau fra én krok.</small></div><b>ca. 182</b></label>
-<label class="item"><input type="checkbox" data-k="f2"><div><a href="https://fyndiq.no/produkt/oppsamlingsbrett-for-fuglemater-125-stort-oppsamlingsbrett-for-fuglemater-solefri-hengende-froplattform-for-hage-plast-0fb8aca55c7c4c9c/" target="_blank" rel="noopener">Oppsamlingsbrett for fuglemater, stort, hengende</a><small>Plast. Se mål og pris på Fyndiq.</small></div><b>se pris</b></label>
+<div class="item" data-price="182.00">
+<label><input type="checkbox" data-k="f1"><span class="item__text"><span class="item__name">Fuglematsamler rund 61 cm, grå</span><small>61 × 10 × 10 cm, med kant · henger i tau fra én krok</small></span><span class="item__price">ca. 182</span></label>
+<a class="chip" href="https://fyndiq.no/produkt/24-tommers-stor-fuglematsamler-egnet-for-hengende-fuglematerplattformer-med-justerbare-buer-egnet-for-utendors-bruk-gra-gray-61-10-10cm-ba689b39de8e4041/" target="_blank" rel="noopener" aria-label="Se Fuglematsamler rund 61 cm hos Fyndiq"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
+<div class="item">
+<label><input type="checkbox" data-k="f2"><span class="item__text"><span class="item__name">Oppsamlingsbrett 12,5" (ca. 32 cm), hengende</span><small>Plast · liten, til én mater</small></span><span class="item__price">se pris</span></label>
+<a class="chip" href="https://fyndiq.no/produkt/oppsamlingsbrett-for-fuglemater-125-stort-oppsamlingsbrett-for-fuglemater-solefri-hengende-froplattform-for-hage-plast-0fb8aca55c7c4c9c/" target="_blank" rel="noopener" aria-label="Se Oppsamlingsbrett 12 hos Fyndiq"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></a>
+</div>
 <p>Fyndiq, rund 61 cm med 10 cm kant, ca. 182 kr. Henger i seks tau fra én krok. Passer til mater med bur og nøtteautomat, ikke til åpent brett eller mater på stativ. Ukjent selger, så kjøp én først.</p>
 </div>
 </details>
 
+<div class="list-tools">
+<button type="button" class="btn btn--secondary show-all" hidden aria-pressed="false">Vis alle varer</button>
+<button type="button" class="btn btn--danger reset">Nullstill listen</button>
+</div>
+
+<div class="basket" aria-live="polite" hidden>
+<span class="basket__count"></span>
+<span class="basket__sum"></span>
+</div>
 </section>
 
 <section class="panel" id="bygg" role="tabpanel" aria-labelledby="tab-bygg">
@@ -173,6 +224,6 @@
 
 </section>
 </main>
-<script src="js/app.js?v=5"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>

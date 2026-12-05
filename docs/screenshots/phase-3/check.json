@@ -1,0 +1,23 @@
+{
+  "parity": [],
+  "live_untouched": [],
+  "overflow": [],
+  "external_hosts": [],
+  "totals": [],
+  "nojs_content": [],
+  "tap_targets": [],
+  "text_size": [],
+  "contrast": [],
+  "print_pages": [
+    "8 pages > 4"
+  ],
+  "weight": [
+    "711616 bytes > 400000"
+  ],
+  "html_validity": [],
+  "meta": {
+    "phase": "3",
+    "commit": "5f70c36",
+    "print_pages": 8
+  }
+}

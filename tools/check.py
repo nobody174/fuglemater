@@ -179,15 +179,22 @@ def run_browser(out_dir, report):
                         size += f.stat().st_size
                 if size > WEIGHT_MAX_BYTES:
                     report["weight"].append(f"{size} bytes > {WEIGHT_MAX_BYTES}")
-            # Totals: rows with data-price and an element [data-total] per model (from phase 3).
-            if width == 390 and page.locator("[data-total]").count():
+            # Totals: the basket bar must show the published sum for each built model.
+            if width == 390 and page.locator(".basket").count():
                 for model, want in EXPECTED_TOTALS.items():
-                    got = page.evaluate(
-                        "m => { localStorage.setItem('fm-model', m); return null; }", model)
+                    page.evaluate("m => localStorage.setItem('fm-model', m)", model)
+                    page.goto(url + "#handle")
                     page.reload()
-                    got = page.locator("[data-total]").first.get_attribute("data-total-all") or ""
+                    page.wait_for_timeout(150)
+                    got = page.locator(".basket").get_attribute("data-total-all") or ""
                     if want not in got:
                         report["totals"].append(f"{model}: expected {want}, got '{got}'")
+                    # Only the chosen model's groups may be visible.
+                    wrong = page.evaluate("""m => [...document.querySelectorAll('.group[data-models]')]
+                        .filter(g => !g.hidden !== (' ' + g.dataset.models + ' ').includes(' ' + m + ' '))
+                        .map(g => g.querySelector('summary').textContent.trim())""", model)
+                    report["totals"] += [f"{model}: filter wrong for '{w}'" for w in wrong]
+                page.evaluate("localStorage.clear()")
             ctx.close()
 
         # No-JS: every live fact must be visible in the rendered text.

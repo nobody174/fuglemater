@@ -14,3 +14,9 @@
 - [ ] Kveld tab: the model choice is gone and "Tre ting å huske" is the first thing you see.
 - [ ] Handle tab: tap a store heading (e.g. "Vanlig, Biltema Tønsberg"): the list folds away and opens again; the arrow flips.
 - [ ] Model choice: three buttons, "Det finnes også ferdig" across the full width. Both Fyndiq links open the right products.
+
+## Phase 3
+- [ ] Tap Budsjett: the page jumps to the list and only Jula, Budsjett Biltema and "i tillegg" show. Bottom bar: Sum 372,10 kr.
+- [ ] Tap Vanlig: Sum 590,10 kr. Tap Ferdig: only the two Fyndiq products.
+- [ ] In a shop (or pretend): tick items with one thumb; the count in the bar goes up; tapping the arrow opens the store page, tapping the row only ticks.
+- [ ] "Nullstill listen": first tap asks, second tap clears.

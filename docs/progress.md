@@ -7,8 +7,8 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 |---|---|---|---|
 | 0 | Checks and scaffold | done (owner OK 2026-12-05) | gating 0 · tap 72 · text 8 · contrast 0 · print 5 p · weight 646 kB · html 12 |
 | 1 | Foundation | done (owner OK 2026-12-05) | gating 0 · tap 11 · text 0 · contrast 0 · print 7 p · weight ~680 kB · html 12 |
-| 2 | Shell and tabs | waiting for real-world test | gating 0 · tap 11 · text 0 · contrast 0 · print 7 p · weight ~690 kB · html 11 |
-| 3 | Handle | not started | |
+| 2 | Shell and tabs | done (owner tested 2026-12-05; cache fix, collapsible groups, 3rd model added) | gating 0 · tap 11 · text 0 · contrast 0 · print 7 p · weight ~690 kB · html 11 |
+| 3 | Handle | waiting for real-world test | gating 0 · tap 0 · text 0 · contrast 0 · print 8 p · weight ~700 kB · html 0 |
 | 4 | Bygg | not started | |
 | 5 | Diagrams | not started | |
 | 6 | Birds and art | not started | |
@@ -39,3 +39,10 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 - Print: hidden panels are forced visible in print so nothing is lost before phase 8.
 - HTML 12 → 11: only the `<div>` in `<label>` errors remain (phase 3).
 - Bible correction: "Hvorfor" lives in a `<details>` and is collapsed without JS too; its text holds no prices, so parity is unaffected.
+
+## Phase 3 notes
+- Owner decision: choosing a model hides the other models' groups (not just collapses them) and jumps to the list; "Vis alle varer" brings everything back.
+- Three models: budsjett, vanlig, ferdig (Fyndiq). Ferdig shows only the Fyndiq group; its sum is "ca. 182 kr + brett" because the 12,5" tray price is unknown.
+- Row layout: checkbox | name, details, price stacked; link is a separate 44 px chip. Item names are no longer links.
+- Check tool: totals now read the basket bar per model and verify the filter.
+- Tap targets 11 → 0, HTML errors 11 → 0. Print 8 pages (phase 8).

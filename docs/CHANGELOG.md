@@ -19,3 +19,9 @@
 - Owner request: shopping list groups are now collapsible cards (Jula, Budsjett, Vanlig and extras open by default; the ready-made alternative closed). All disclosures open automatically when printing.
 - Cache-busting `?v=N` on CSS and JS links.
 - Owner request: third model "Det finnes også ferdig" (full-width button under Budsjett/Vanlig) and a "Det finnes også ferdig (Fyndiq)" group in the shopping list with two products (61 cm round collector ~182 kr; large hanging collector tray, price on Fyndiq). Replaces the old "Alternativ" card; its text is kept in the group. Tracking parameters removed from the links.
+
+## Phase 3 — 2026-12-05
+- Model choice filters the shopping list (owner decision: hide, not collapse) and scrolls to it; "Vis alle varer" toggle.
+- New checklist rows: full-row tick, stacked price, separate link chip; Fyndiq 12,5" tray named correctly.
+- Sticky basket bar: "X av N krysset av" and the model's sum.
+- "Nullstill listen" with two-tap confirm.

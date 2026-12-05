@@ -60,24 +60,92 @@
   });
   showTab(tabFromHash() || store.get("fm-tab") || "handle", false);
 
-  // ---------- Model choice ----------
+  // ---------- Model choice and list filtering ----------
   var modelBtns = Array.prototype.slice.call(document.querySelectorAll(".model__btn"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".group[data-models]"));
+  var pickFirst = document.querySelector(".pick-first");
+  var showAllBtn = document.querySelector(".show-all");
+  var showAll = false;
+  var currentModel = null;
+
+  function inModel(el, m) {
+    return (" " + el.getAttribute("data-models") + " ").indexOf(" " + m + " ") >= 0;
+  }
+
+  function applyFilter() {
+    groups.forEach(function (g) {
+      g.hidden = !!currentModel && !showAll && !inModel(g, currentModel);
+      if (!g.hidden && currentModel && inModel(g, currentModel)) g.open = true;
+    });
+    if (pickFirst) pickFirst.hidden = !!currentModel;
+    if (showAllBtn) {
+      showAllBtn.hidden = !currentModel;
+      showAllBtn.textContent = showAll ? "Vis bare valgt modell" : "Vis alle varer";
+      showAllBtn.setAttribute("aria-pressed", showAll ? "true" : "false");
+    }
+    updateBasket();
+  }
 
   function setModel(m) {
+    currentModel = m || null;
     modelBtns.forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-model") === m ? "true" : "false");
     });
     if (m) document.body.setAttribute("data-model", m);
     else document.body.removeAttribute("data-model");
+    applyFilter();
   }
 
   modelBtns.forEach(function (b) {
     b.addEventListener("click", function () {
       var m = b.getAttribute("data-model");
       store.set("fm-model", m);
+      showAll = false;
       setModel(m);
+      // Jump to the list so the user sees what to buy.
+      if (document.body.getAttribute("data-tab") === "handle") {
+        var target = document.querySelector("#handle h2");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
   });
+
+  if (showAllBtn) {
+    showAllBtn.addEventListener("click", function () {
+      showAll = !showAll;
+      applyFilter();
+    });
+  }
+
+  // ---------- Basket bar ----------
+  var basket = document.querySelector(".basket");
+
+  function formatKr(n) {
+    return n.toFixed(2).replace(".", ",") + " kr";
+  }
+
+  function updateBasket() {
+    if (!basket) return;
+    if (!currentModel) { basket.hidden = true; return; }
+    var rows = [];
+    groups.forEach(function (g) {
+      if (inModel(g, currentModel)) rows = rows.concat(Array.prototype.slice.call(g.querySelectorAll(".item")));
+    });
+    var done = 0, sum = 0, unknown = false;
+    rows.forEach(function (r) {
+      if (r.querySelector("input").checked) done++;
+      var p = r.getAttribute("data-price");
+      if (p) sum += parseFloat(p);
+      else unknown = true;
+    });
+    if (currentModel === "ferdig") unknown = true;
+    basket.querySelector(".basket__count").textContent = done + " av " + rows.length + " krysset av";
+    basket.querySelector(".basket__sum").textContent =
+      (unknown ? "Sum ca. " : "Sum ") + formatKr(sum) + (unknown ? " + brett" : "");
+    basket.setAttribute("data-total-all", formatKr(sum));
+    basket.hidden = false;
+  }
+
   setModel(store.get("fm-model"));
 
   // ---------- Printing: open every disclosure, restore afterwards ----------
@@ -94,6 +162,34 @@
   document.querySelectorAll("input[data-k]").forEach(function (c) {
     var k = "fm-" + c.getAttribute("data-k");
     c.checked = store.get(k) === "1";
-    c.addEventListener("change", function () { store.set(k, c.checked ? "1" : "0"); });
+    c.addEventListener("change", function () {
+      store.set(k, c.checked ? "1" : "0");
+      updateBasket();
+    });
   });
+
+  // ---------- Reset: two taps, no dialog ----------
+  var resetBtn = document.querySelector(".reset");
+  var resetTimer = null;
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      if (!resetTimer) {
+        resetBtn.textContent = "Trykk igjen for å nullstille";
+        resetTimer = setTimeout(function () {
+          resetBtn.textContent = "Nullstill listen";
+          resetTimer = null;
+        }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      resetTimer = null;
+      document.querySelectorAll("#handle input[data-k]").forEach(function (c) {
+        c.checked = false;
+        store.set("fm-" + c.getAttribute("data-k"), "0");
+      });
+      resetBtn.textContent = "Nullstill listen";
+      updateBasket();
+    });
+  }
+  updateBasket();
 })();
