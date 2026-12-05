@@ -3,3 +3,7 @@
 ## Phase 0
 - [ ] Open https://nobody174.github.io/fuglemater/redesign/ on your iPhone: the page loads, shows all the old content unstyled, and pictures appear.
 - [ ] Open https://nobody174.github.io/fuglemater/ : the live page looks exactly as before.
+
+## Phase 1
+- [ ] On your iPhone, open the preview: the font looks clear and calm, the sky header and bird look OK, nothing is cut off at the sides.
+- [ ] Tick a few boxes in the list with a finger (gloves if you have them): easy to hit, the tick is clearly visible.

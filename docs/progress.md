@@ -5,8 +5,8 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 
 | # | Phase | Status | Check (gating / reported findings) |
 |---|---|---|---|
-| 0 | Checks and scaffold | waiting for real-world test | gating 0 · tap 72 · text 8 · contrast 0 · print 5 p · weight 646 kB · html 12 |
-| 1 | Foundation | not started | |
+| 0 | Checks and scaffold | done (owner OK 2026-12-05) | gating 0 · tap 72 · text 8 · contrast 0 · print 5 p · weight 646 kB · html 12 |
+| 1 | Foundation | waiting for real-world test | gating 0 · tap 11 · text 0 · contrast 0 · print 7 p · weight ~680 kB · html 12 |
 | 2 | Shell and tabs | not started | |
 | 3 | Handle | not started | |
 | 4 | Bygg | not started | |
@@ -25,3 +25,9 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 - Weight: 646 kB comes from the borrowed PNGs in `../img/`; replaced by SVG in phase 5.
 - WebKit is not installed in the check environment; only Chromium is checked. Real
   iPhone tests cover Safari.
+
+## Phase 1 notes
+- Tap findings 72 → 11: the remaining 11 are item-name links (fixed in phase 3 by moving links to chips).
+- Text size 8 → 0.
+- Print pages 5 → 7 (larger type, no print stylesheet yet). Accepted: print is phase 8. Finding count unchanged (1).
+- Weight +35 kB from the two WOFF2 fonts.

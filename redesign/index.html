@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Fuglemating uten rotter</title>
-<!-- Phase 0: unstyled copy of the live page. Styles arrive in phase 1. -->
-<style>img{max-width:100%;height:auto}</style>
+<!-- Redesign preview. See docs/reviews/2026-12-fuglemater-redesign.md -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
 </head>
 <body>
-<header>
+<header class="sky-header">
+<div class="sky-header__sun" aria-hidden="true"></div>
+<div class="sky-header__inner">
 <h1>Fuglemating uten rotter</h1>
 <p>Handleliste, deler og steg for steg. Fang frø og skall før de treffer bakken.</p>
+<img class="sky-header__bird" src="img/bird-placeholder.svg" width="120" height="100" alt="">
+</div>
 </header>
 <nav>
 <a href="#hvorfor">Hvorfor</a><a href="#modell">Velg modell</a><a href="#liste">Handleliste</a><a href="#bygg">Bygging</a><a href="#vind">Vind</a><a href="#rutine">Hver kveld</a><a href="#rotter">Rotter</a>
@@ -120,7 +125,7 @@
 <p class="note">Frø som blir liggende over natten virker som et åpent fôrbrett. Derfor må teppet tømmes hver kveld.</p>
 
 <h2 id="rotter">Hvis det fortsatt kommer rotter</h2>
-<div class="card warn"><ul><li>Pause i fuglemating i minst to uker</li><li>Tett åpninger under verandaen</li><li>Kontakt kommunen eller et skadedyrfirma</li></ul>
+<div class="card danger"><ul><li>Pause i fuglemating i minst to uker</li><li>Tett åpninger under verandaen</li><li>Kontakt kommunen eller et skadedyrfirma</li></ul>
 <p class="note">Forebyggende rottegift er ikke tillatt i Norge.</p></div>
 <p class="note">Ikke testet: glatte rørhylser mot klatring, vindtiltakene og hvor stor frøsprutingen blir.</p>
 

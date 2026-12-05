@@ -1,0 +1,373 @@
+/* Base styles, surfaces and components. Uses tokens from tokens.css only. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--tap-row) + var(--s-4));
+}
+
+body {
+  margin: 0;
+  background: var(--c-page);
+  color: var(--c-text);
+  font: var(--t-body);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+img {
+  display: block;
+}
+
+p {
+  margin: 0 0 var(--s-3);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+h2 {
+  font: var(--t-h2);
+  margin: var(--s-7) 0 var(--s-3);
+}
+
+h3 {
+  font: var(--t-h3);
+  margin: var(--s-5) 0 var(--s-2);
+}
+
+ul {
+  margin: 0;
+  padding-left: var(--s-5);
+}
+
+a {
+  color: var(--c-link);
+  font-weight: 700;
+  text-underline-offset: var(--underline-offset);
+}
+
+:focus-visible {
+  outline: var(--focus-ring) solid var(--c-amber);
+  outline-offset: var(--focus-offset);
+}
+
+small,
+.note {
+  font: var(--t-small);
+  color: var(--c-muted);
+}
+
+.icon {
+  width: var(--icon);
+  height: var(--icon);
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Layout ---------- */
+
+main {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--s-2) var(--s-4) var(--s-7);
+}
+
+/* ---------- Sky header ---------- */
+
+.sky-header {
+  position: relative;
+  background: var(--c-sky);
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  padding: var(--s-6) var(--s-4) var(--s-5);
+  overflow: hidden;
+}
+
+.sky-header__inner {
+  position: relative;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding-right: var(--header-bird-space);
+}
+
+.sky-header h1 {
+  font: var(--t-display);
+  margin: 0 0 var(--s-2);
+}
+
+.sky-header p {
+  margin: 0;
+}
+
+.sky-header__sun {
+  position: absolute;
+  top: calc(-1 * var(--s-5));
+  right: calc(-1 * var(--s-4));
+  width: var(--sun-size);
+  height: var(--sun-size);
+  border-radius: 50%;
+  background: var(--c-sun);
+}
+
+.sky-header__bird {
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * var(--s-2));
+  width: var(--header-bird);
+}
+
+/* ---------- Surfaces (three tiers) ---------- */
+
+.card {
+  background: var(--c-card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-card);
+  padding: var(--s-4);
+  margin: var(--s-3) 0;
+}
+
+.info {
+  background: var(--c-sky);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  margin: var(--s-3) 0;
+}
+
+.card.warn,
+.card.danger {
+  border-left: var(--stripe) solid var(--c-amber);
+}
+
+.card.danger {
+  border-left-color: var(--c-danger);
+}
+
+.card.sun {
+  background: var(--c-sun);
+  box-shadow: none;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--btn-h);
+  min-width: var(--tap);
+  padding: 0 var(--s-5);
+  border-radius: var(--r-md);
+  border: var(--border) solid var(--c-primary);
+  font: var(--t-body-bold);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--m-fast), background-color var(--m-fast);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+
+.btn--primary:active {
+  background: var(--c-primary-pressed);
+}
+
+.btn--secondary {
+  background: var(--c-card);
+  color: var(--c-primary);
+}
+
+.btn--secondary:active {
+  background: var(--c-primary-tint);
+}
+
+.btn--danger {
+  background: none;
+  border-color: transparent;
+  color: var(--c-danger);
+  text-decoration: underline;
+}
+
+.btn--danger:active {
+  background: var(--c-danger-tint);
+}
+
+.btn:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: default;
+}
+
+/* ---------- Temporary section nav (replaced by task tabs in phase 2) ---------- */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  padding: var(--s-2) var(--s-4);
+  background: var(--c-page);
+  border-bottom: var(--hairline) solid var(--c-line);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  white-space: nowrap;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-md);
+  border: var(--border) solid var(--c-primary);
+  background: var(--c-card);
+  color: var(--c-primary);
+  text-decoration: none;
+}
+
+/* ---------- Checklist rows ---------- */
+
+label.item {
+  display: flex;
+  gap: var(--s-4);
+  align-items: flex-start;
+  min-height: var(--row-min);
+  padding: var(--s-4) 0;
+  border-bottom: var(--hairline) solid var(--c-line);
+  cursor: pointer;
+}
+
+label.item:last-of-type {
+  border-bottom: 0;
+}
+
+label.item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: var(--box);
+  height: var(--box);
+  margin: 0;
+  border: var(--border-strong) solid var(--c-primary);
+  border-radius: var(--r-sm);
+  background: var(--c-card);
+  display: grid;
+  place-items: center;
+  transition: background-color var(--m-fast);
+}
+
+label.item input[type="checkbox"]:checked {
+  background: var(--c-primary);
+}
+
+label.item input[type="checkbox"]:checked::after {
+  content: "";
+  width: var(--check-w);
+  height: var(--check-h);
+  margin-top: calc(-1 * var(--s-1));
+  border: solid var(--c-on-primary);
+  border-width: 0 var(--check-stroke) var(--check-stroke) 0;
+  transform: rotate(45deg);
+}
+
+label.item > div {
+  flex: 1;
+  min-width: 0;
+}
+
+label.item small {
+  display: block;
+}
+
+label.item b {
+  font: var(--t-price);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: var(--s-1);
+}
+
+label.item input:checked ~ div,
+label.item input:checked ~ b {
+  opacity: var(--checked-opacity);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font: var(--t-price);
+  font-variant-numeric: tabular-nums;
+  padding-top: var(--s-4);
+  border-top: var(--border) solid var(--c-text);
+}
+
+/* ---------- Steps ---------- */
+
+ol.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+
+ol.steps li {
+  counter-increment: step;
+  position: relative;
+  background: var(--c-card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-card);
+  padding: var(--s-4) var(--s-4) var(--s-4) calc(var(--badge) + var(--s-5));
+  margin: var(--s-3) 0;
+}
+
+ol.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: var(--s-3);
+  top: var(--s-3);
+  width: var(--badge);
+  height: var(--badge);
+  border-radius: 50%;
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  font: var(--t-body-bold);
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Figures ---------- */
+
+main img {
+  border-radius: var(--r-md);
+  margin: var(--s-3) 0;
+  background: var(--c-card);
+}
+
+.card.accent {
+  background: var(--c-sun);
+  box-shadow: none;
+}
+
+.price {
+  color: var(--c-primary);
+  font-weight: 700;
+}

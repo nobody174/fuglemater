@@ -1,0 +1,48 @@
+{
+  "parity": [],
+  "live_untouched": [],
+  "overflow": [],
+  "external_hosts": [],
+  "totals": [],
+  "nojs_content": [],
+  "tap_targets": [
+    "1280/all: A:Presenning 3 × 2 m, art. 020902 291x24",
+    "1280/all: A:Presenning 2 × 1,5 m, art. 020905 305x24",
+    "1280/all: A:2 × Polypropenline 8 mm × 10 m, art. 25-1623 409x24",
+    "1280/all: A:2 × Øyeskrue 6 × 80 mm, 4 stk., art. 89-861 392x24",
+    "1280/all: A:2 × Karabinkrok 8 × 80 mm, art. 25-0117 362x24",
+    "1280/all: A:1 × Plastbøtte med lokk 10 l, art. 47-7604 374x24",
+    "1280/all: A:2 × Kjetting galvanisert 6 mm × 5 m, art. 25-171 428x24",
+    "1280/all: A:2 × Øyeskrue 6 × 80 mm, 4 stk., art. 89-861 392x24",
+    "1280/all: A:2 × S-krok 60 mm, 10 stk., art. 87-0768 354x24",
+    "1280/all: A:2 × Karabinkrok 8 × 80 mm, art. 25-0117 362x24",
+    "1280/all: A:1 × Plastbøtte med lokk 10 l, art. 47-7604 374x24"
+  ],
+  "text_size": [],
+  "contrast": [],
+  "print_pages": [
+    "7 pages > 4"
+  ],
+  "weight": [
+    "692252 bytes > 400000"
+  ],
+  "html_validity": [
+    "\"file:/home/claude/fuglemater/redesign/index.html\":43.56-43.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":44.56-44.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":50.56-50.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":51.56-51.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":52.56-52.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":53.56-53.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":59.56-59.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":60.56-60.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":61.56-61.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":62.56-62.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":63.56-63.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34249 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes="
+  ],
+  "meta": {
+    "phase": "1",
+    "commit": "29a31d7",
+    "print_pages": 7
+  }
+}
