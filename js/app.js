@@ -143,10 +143,10 @@
       if (p) sum += parseFloat(p);
       else unknown = true;
     });
-    if (currentModel === "ferdig") unknown = true;
+    var approx = currentModel === "ferdig"; // Fyndiq prices vary, so the sum is approximate
     basket.querySelector(".basket__count").textContent = done + " av " + rows.length + " krysset av";
     basket.querySelector(".basket__sum").textContent =
-      (unknown ? "Sum ca. " : "Sum ") + formatKr(sum) + (unknown ? " + brett" : "");
+      (unknown || approx ? "Sum ca. " : "Sum ") + formatKr(sum) + (unknown ? " + varer uten pris" : "");
     basket.setAttribute("data-total-all", formatKr(sum));
     basket.hidden = false;
   }
