@@ -10,3 +10,5 @@
 - Print with no model chosen is 6 pages (all models). Accepted: choose a model first. Could add a print hint.
 
 - Owner to confirm rope lengths (from the old page): A 170, B/D 180, C 160 cm. A hangs highest, so its rope should be shortest and C longest (chain lengths already follow that: A 100, B/D 110, C 120).
+
+- After swap: root and `/redesign/` are duplicates. Either point check.py at the root and make `/redesign/` a redirect, or copy redesign → root on each change.

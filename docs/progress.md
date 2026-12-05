@@ -15,7 +15,7 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 | 7 | Kveld | done (owner OK 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 14 p · weight OK · html 0 |
 | 8 | Print | done, waiting for owner print test | gating 0 · tap 0 · text 0 · contrast 0 · print 4 p per model (Ferdig 2, no model chosen 6) · weight ok · html 0 |
 | 9 | Polish and real-device round | code done, waiting for iPhone round (owner and parents) | gating 0 · tap 0 · text 0 · contrast 0 · print 4 p per model · html 0 · WebKit not installable here |
-| 10 | Swap (only when owner asks) | not started | |
+| 10 | Swap | done 2026-12-05: redesign is live at the main URL, old page at `/v1/` | local check: /, /#kveld and /v1/ load with no 404s |
 
 ## Baseline notes (phase 0)
 - Reported findings are the unstyled copy; later phases may not increase them and

@@ -1,0 +1,104 @@
+/* Design tokens for the Fuglemater redesign ("Vinterverandaen").
+   Source of truth: docs/reviews/2026-12-fuglemater-redesign.md, Part 3 section 8.
+   Components must use these custom properties only; no literal values. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/AtkinsonHyperlegible-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/AtkinsonHyperlegible-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colours (contrast ratios are listed in the bible) */
+  --c-page: #F4F1EA;
+  --c-card: #FFFFFF;
+  --c-sky: #DCE6EC;
+  --c-text: #1E2A33;
+  --c-primary: #2F5D50;
+  --c-primary-pressed: #24483E;
+  --c-primary-tint: #2F5D5014;
+  --c-link: #3E6A8A;
+  --c-muted: #5E6B73;
+  --c-sun: #F7E3B8;
+  --c-amber: #E9A23B;   /* fills and focus only, never text */
+  --c-danger: #A8322A;
+  --c-danger-tint: #A8322A14;
+  --c-line: #DDE2DF;
+  --c-on-primary: #FFFFFF;
+
+  /* Type */
+  --font: "Atkinson Hyperlegible", -apple-system, system-ui, "Segoe UI", sans-serif;
+  --t-display: 700 30px/1.15 var(--font);
+  --t-h2: 700 26px/1.2 var(--font);
+  --t-h3: 700 21px/1.25 var(--font);
+  --t-body: 400 19px/1.5 var(--font);
+  --t-body-bold: 700 19px/1.5 var(--font);
+  --t-small: 400 16px/1.4 var(--font);
+  --t-price: 700 20px/1 var(--font);
+
+  /* Spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 28px;
+
+  /* Shadows */
+  --sh-card: 0 1px 3px #1E2A331F;
+  --sh-bar: 0 -4px 16px #1E2A3326;
+
+  /* Motion */
+  --m-fast: 120ms;
+  --m-base: 200ms;
+
+  /* Sizes */
+  --tap: 44px;
+  --tap-row: 56px;
+  --row-min: 76px;
+  --box: 40px;
+  --badge: 40px;
+  --stripe: 6px;
+  --focus-ring: 3px;
+  --focus-offset: 2px;
+  --border: 2px;
+  --border-strong: 3px;
+  --content-max: 640px;
+  --icon: 24px;
+  --btn-h: 52px;
+  --sun-size: 120px;
+  --header-bird: 88px;
+  --header-bird-space: 96px;
+  --check-w: 12px;
+  --check-h: 22px;
+  --check-stroke: 4px;
+  --hairline: 1px;
+  --chevron-nudge: -2px;
+  --underline-offset: 3px;
+  --checked-opacity: 0.45;
+  --disabled-opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m-fast: 0ms;
+    --m-base: 0ms;
+  }
+}

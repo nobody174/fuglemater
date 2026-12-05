@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuglemating uten rotter</title>
+<style>
+:root{--ink:#16241d;--paper:#F6F1E4;--forest:#17392B;--moss:#2D6A4F;--amber:#E8A93A;--muted:#4A5A52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.55 -apple-system,system-ui,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--forest);color:var(--paper);padding:28px 20px 24px}
+h1{font:700 32px/1.15 Georgia,serif;margin:0 0 8px}
+header p{margin:0;opacity:.9}
+main{max-width:720px;margin:0 auto;padding:8px 18px 60px}
+h2{font:700 27px/1.2 Georgia,serif;color:var(--forest);margin:38px 0 10px}
+h3{font-size:21px;margin:22px 0 6px}
+.card{background:#fff;border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 4px #0002}
+.card.accent{background:var(--forest);color:var(--paper)}
+img{width:100%;height:auto;border-radius:12px;display:block;margin:12px 0}
+.price{font-weight:800;color:var(--moss)}
+nav{position:sticky;top:0;background:var(--paper);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid #0002;z-index:5}
+nav a{white-space:nowrap;background:#fff;border-radius:20px;padding:8px 14px;color:var(--forest);text-decoration:none;font-weight:700;font-size:16px}
+label.item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #0001}
+label.item:last-child{border:0}
+input[type=checkbox]{width:28px;height:28px;flex:none;accent-color:var(--moss);margin-top:2px}
+.item small{display:block;color:var(--muted);font-size:15px}
+.item b{white-space:nowrap}
+.item input:checked ~ div{opacity:.45;text-decoration:line-through}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:22px;padding-top:12px}
+.note{color:var(--muted);font-size:16px}
+.warn{border-left:6px solid var(--amber)}
+ol.steps{padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;background:#fff;border-radius:16px;padding:16px 18px 16px 64px;margin:12px 0;position:relative;box-shadow:0 1px 4px #0002}
+ol.steps li:before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--ink);font-weight:800;display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;font-size:17px}td,th{padding:8px 4px;border-bottom:1px solid #0001;text-align:left}
+a{color:var(--moss);font-weight:700;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+<h1>Fuglemating uten rotter</h1>
+<p>Handleliste, deler og steg for steg. Fang frø og skall før de treffer bakken.</p>
+</header>
+<nav>
+<a href="#hvorfor">Hvorfor</a><a href="#modell">Velg modell</a><a href="#liste">Handleliste</a><a href="#bygg">Bygging</a><a href="#vind">Vind</a><a href="#rutine">Hver kveld</a><a href="#rotter">Rotter</a>
+</nav>
+<main>
+
+<h2 id="hvorfor">Hvorfor</h2>
+<div class="card">
+<p>Frø og skall faller ned når fuglene spiser. Restene ligger natten over, og mus og rotter kommer.</p>
+<p><b>Løsningen:</b> en presenning henger fritt fra takbjelkene under materne. Frøene lander på den. Hver kveld løsner du ett hjørne og tømmer den i en bøtte.</p>
+</div>
+<img src="img/illustrasjon.png" alt="Presenning under fuglemater">
+
+<h2 id="modell">Velg modell</h2>
+<p>Samme presenning, to måter å henge den på. Priser inkl. mva., uten frakt. Sist sjekket 29.11.2026.</p>
+<div class="card"><h3>Budsjett <span class="price">372 kr</span></h3><p>Tau og en enkel knute. Antakelig stillere i vind.</p></div>
+<div class="card"><h3>Vanlig <span class="price">590 kr</span></h3><p>Kjetting og kroker. Justeres ved å hekte i et annet ledd. Kan klirre litt i vind.</p></div>
+
+<h2 id="liste">Handleliste</h2>
+<p class="note">Trykk på ruten for å krysse av. Trykk på navnet for å se varen i nettbutikken.</p>
+
+<h3>Presenninger, begge modeller (Jula)</h3>
+<div class="card">
+<label class="item"><input type="checkbox" data-k="p1"><div><a href="https://www.jula.no/catalog/hage/hagemiljo/hageoppbevaring/presenninger/presenning-020902/" target="_blank" rel="noopener">Presenning 3 × 2 m, art. 020902</a><small>Under alle materne</small></div><b>99,90</b></label>
+<label class="item"><input type="checkbox" data-k="p2"><div><a href="https://www.jula.no/catalog/hage/hagemiljo/hageoppbevaring/presenninger/presenning-020905/" target="_blank" rel="noopener">Presenning 2 × 1,5 m, art. 020905</a><small>Liten, til test først</small></div><b>29,90</b></label>
+<p class="note">På jula.no velger du «Hent i butikk» og ser lager i Tønsberg.</p>
+</div>
+
+<h3>Budsjett, Biltema Tønsberg</h3>
+<div class="card">
+<label class="item"><input type="checkbox" data-k="b1"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000054933" target="_blank" rel="noopener">2 × Polypropenline 8 mm × 10 m, art. 25-1623</a></div><b>99,80</b></label>
+<label class="item"><input type="checkbox" data-k="b2"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000057847" target="_blank" rel="noopener">2 × Øyeskrue 6 × 80 mm, 4 stk., art. 89-861</a></div><b>53,80</b></label>
+<label class="item"><input type="checkbox" data-k="b3"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000060307" target="_blank" rel="noopener">2 × Karabinkrok 8 × 80 mm, art. 25-0117</a></div><b>43,80</b></label>
+<label class="item"><input type="checkbox" data-k="b4"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000058371" target="_blank" rel="noopener">1 × Plastbøtte med lokk 10 l, art. 47-7604</a></div><b>44,90</b></label>
+<div class="total"><span>Sum med presenninger</span><span>372,10 kr</span></div>
+</div>
+
+<h3>Vanlig, Biltema Tønsberg</h3>
+<div class="card">
+<label class="item"><input type="checkbox" data-k="v1"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000060419" target="_blank" rel="noopener">2 × Kjetting galvanisert 6 mm × 5 m, art. 25-171</a></div><b>258,00</b></label>
+<label class="item"><input type="checkbox" data-k="v2"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000057847" target="_blank" rel="noopener">2 × Øyeskrue 6 × 80 mm, 4 stk., art. 89-861</a></div><b>53,80</b></label>
+<label class="item"><input type="checkbox" data-k="v3"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000054067" target="_blank" rel="noopener">2 × S-krok 60 mm, 10 stk., art. 87-0768</a></div><b>59,80</b></label>
+<label class="item"><input type="checkbox" data-k="v4"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000060307" target="_blank" rel="noopener">2 × Karabinkrok 8 × 80 mm, art. 25-0117</a></div><b>43,80</b></label>
+<label class="item"><input type="checkbox" data-k="v5"><div><a href="https://www.biltema.no/redirect/product/2/nb/2000058371" target="_blank" rel="noopener">1 × Plastbøtte med lokk 10 l, art. 47-7604</a></div><b>44,90</b></label>
+<div class="total"><span>Sum med presenninger</span><span>590,10 kr</span></div>
+<p class="note">Strekkfisk og sjakler trengs ikke. Kjettingen justeres ved å hekte S-kroken i et annet ledd.</p>
+</div>
+
+<h3>Dette trenger dere i tillegg</h3>
+<div class="card"><p>Drill og bits, stige, tang, malertape, kabelstrips og arbeidshansker.</p></div>
+<p class="note">Valgfritt og utestet: PP-rør 32 mm (art. 86-937, 39,90 kr) som glatte hylser mot klatring.</p>
+
+<h3>Alternativ: ferdig oppsamler per mater</h3>
+<div class="card"><p>Fyndiq, rund 61 cm med 10 cm kant, ca. 182 kr. Henger i seks tau fra én krok. Passer til mater med bur og nøtteautomat, ikke til åpent brett eller mater på stativ. Ukjent selger, så kjøp én først.</p></div>
+
+<h2 id="bygg">Bygging, steg for steg</h2>
+<h3>Slik henger den, sett ovenfra</h3>
+<img src="img/plan.png" alt="Tegning av presenning sett ovenfra med hjørnehøyder">
+<p>Hjørnehøyder over gulv: A 1,30 m, B og D 1,20 m, C 1,10 m (lavest). Minst ca. 100 cm over bakken. Hold gjerne 1 m til vegg og rekkverk.</p>
+<img src="img/side-lavt.png" alt="Sidebilde, presenningen henger lavt men over bakken">
+<p>Rotter kan hoppe ca. 75 cm opp. La teppet rage minst 30 cm utenfor materne.</p>
+
+<ol class="steps">
+<li><b>Mål og merk.</b> Mål takhøyde og avstand mellom vegg og stolpe. Finn bjelkene. Merk 3 × 2 m med malertape.</li>
+<li><b>Skru i øyeskruer.</b> Fire per teppe, i bjelkene over hjørnene. Forbor 4–5 mm og dra kraftig for å teste.</li>
+<li><b>Ikke kapp ennå.</b> La tau eller kjetting være lange til teppet henger riktig.</li>
+<li><b>Heng opp.</b> Se under, tau eller kjetting.</li>
+<li><b>Juster fallet.</b> A ca. 20 cm høyere enn C. Hell 1–2 liter vann på teppet og se at det renner mot C.</li>
+<li><b>Heng materne.</b> I egne kroker fra taket, ikke i teppet. 30–50 cm opp til teppet.</li>
+<li><b>Test i vind og regn.</b> Kapp tauenden med ca. 15 cm igjen og smelt den med lighter.</li>
+</ol>
+
+<h3>Steg 4, budsjett: tau</h3>
+<div class="card">
+<p>Hjørne A, B og D: pålestikk i øyeskruen, så «trucker's hitch» ved maljen.</p>
+<p>Hjørne C: pålestikk rundt karabinkroken, og klikk den i maljen.</p>
+<p>Tau: ca. 170 cm i A, 180 cm i B og D, 160 cm i C (ved 240 cm til taket).</p>
+</div>
+<img src="img/knute.png" alt="Knuter, skjematisk tegning">
+<p class="note">Tegningen er skjematisk. Øv gjerne på knuten på en stol først.</p>
+
+<h3>Steg 4, vanlig: kjetting</h3>
+<div class="card">
+<p>S-krok i begge ender: S-krok i øyeskruen, kjetting, S-krok i maljen. Klem krokene igjen med tang.</p>
+<p>Juster ved å hekte i et annet ledd. Flytt kroken ett ledd opp eller ned til fallet er riktig.</p>
+<p>Ca. 4,3 m per teppe: A ca. 100 cm, B og D ca. 110 cm, C ca. 120 cm med 240 cm til taket. Mål selv først.</p>
+<p>Karabinkroken i C hektes i maljen og er hurtigfestet, den løsner du hver kveld.</p>
+</div>
+
+<h2 id="vind">Vind</h2>
+<img src="img/vind.png" alt="Tiltak mot vind">
+<div class="card">
+<p>Rør i kantene gir vekt og en kant som holder frøene. Motvekt i hvert hjørne, hengende fritt.</p>
+<p><b>Aldri tau ned til bakken, vegg eller stolpe.</b> Det blir en bro for rotter.</p>
+</div>
+<p class="note">Dette er ikke testet. Prøv det først på det lille teppet.</p>
+
+<h2 id="rutine">Hver kveld: to minutter</h2>
+<ol class="steps">
+<li>Sett bøtte under hjørne C.</li>
+<li>Løsne C og løft A, så renner alt i bøtta.</li>
+<li>Heng C på igjen.</li>
+<li>Tøm i tett boks eller sekk.</li>
+</ol>
+<div class="card"><b>Morgen:</b> fyll bare 1–2 dagers mat. <b>Hver uke:</b> vask teppe og bøtte, sjekk tau og festepunkt.</div>
+<p class="note">Frø som blir liggende over natten virker som et åpent fôrbrett. Derfor må teppet tømmes hver kveld.</p>
+
+<h2 id="rotter">Hvis det fortsatt kommer rotter</h2>
+<div class="card warn"><ul><li>Pause i fuglemating i minst to uker</li><li>Tett åpninger under verandaen</li><li>Kontakt kommunen eller et skadedyrfirma</li></ul>
+<p class="note">Forebyggende rottegift er ikke tillatt i Norge.</p></div>
+<p class="note">Ikke testet: glatte rørhylser mot klatring, vindtiltakene og hvor stor frøsprutingen blir.</p>
+
+<h2>Tre ting å huske</h2>
+<div class="card accent"><p><b>1. Heng fritt.</b> Minst ca. 100 cm over bakken, uten kontakt med vegg og bakke.</p><p><b>2. Tøm hver kveld.</b> Løsne C, tøm i bøtte, heng på igjen.</p><p><b>3. Start med det lille.</b> Prøv det lille teppet først.</p></div>
+
+</main>
+<script>
+try{document.querySelectorAll('input[data-k]').forEach(function(c){var k='fm-'+c.dataset.k;c.checked=localStorage.getItem(k)==='1';c.addEventListener('change',function(){localStorage.setItem(k,c.checked?'1':'0')})})}catch(e){}
+</script>
+</body>
+</html>

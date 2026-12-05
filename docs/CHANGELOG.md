@@ -56,3 +56,8 @@
 - Safe areas: `viewport-fit=cover` plus side padding for landscape iPhones.
 - WebKit could not be installed in the build environment (download host blocked); iPhone round replaces it.
 - Cache-busting v=13.
+
+## Phase 10 — 2026-12-05
+- Swap: the redesign is now `index.html` at the main URL (same address, QR code unchanged). Old page moved to `/v1/` with its `img/`.
+- `/redesign/` is kept as the working copy for the check tool; root files are copies of it.
+- Undo: `git revert` this commit.
