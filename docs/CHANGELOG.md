@@ -94,3 +94,4 @@
 - Product name is now the shop link (underlined, ↗); the separate link button on the right is gone.
 - Only the checkbox ticks a row (44 px tap area around the box); tapping the name opens the shop.
 - Removed the two "ikke testet" notes (Bygg and Kveld).
+- Gift now shows on every new visit (new tab/session, e.g. each QR scan), not once per day; reload in the same tab skips it.

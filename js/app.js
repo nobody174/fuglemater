@@ -276,7 +276,8 @@
 
 
   // ---------- Welcome gift (Christmas) ----------
-  // Shown once per day, Dec 1 - Jan 6. Tapping it unwraps, bursts confetti and reveals the page.
+  // Shown on every new visit (each scan of the QR code opens a new tab/session), Dec 1 - Jan 6;
+  // not again after a reload in the same tab. Tapping it unwraps, bursts confetti and reveals the page.
   // The same tap starts the music (see the music block's first-tap listener).
   (function () {
     var gift = document.querySelector(".gift");
@@ -285,7 +286,9 @@
     if (!gift || !(m === 11 || (m === 0 && day <= 6))) return;
     // "?gave" in the URL always shows the gift (for testing and showing it off).
     var force = /[?&]gave\b/.test(location.search);
-    if (!force && (navigator.webdriver || store.get("fm-gift") === today)) return;
+    var seen = false;
+    try { seen = sessionStorage.getItem("fm-gift-seen") === "1"; } catch (e) {}
+    if (!force && (navigator.webdriver || seen)) return;
     gift.hidden = false;
     document.documentElement.style.overflow = "hidden";
     var btn = gift.querySelector(".gift__btn");
@@ -319,7 +322,7 @@
       setTimeout(function () { gift.hidden = true; }, 650);
     }
     btn.addEventListener("click", function () {
-      store.set("fm-gift", today);
+      try { sessionStorage.setItem("fm-gift-seen", "1"); } catch (e) {}
       if (window.fmMusic) window.fmMusic.play(); // opening the gift always starts the music
       if (reduce) { close(); return; }
       gift.classList.add("is-open");
