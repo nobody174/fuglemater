@@ -668,6 +668,42 @@ details.card[open] > summary {
 }
 .print-only { display: none; }
 
+/* Welcome gift (Christmas). Remove together with the HTML and JS blocks. */
+.gift {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 35%, #FFF8E8 0%, var(--c-sky) 70%);
+  transition: opacity .6s ease;
+}
+.gift[hidden] { display: none; }
+.gift.is-leaving { opacity: 0; pointer-events: none; }
+.gift__btn {
+  display: grid; justify-items: center; gap: var(--s-2);
+  background: none; border: 0; padding: var(--s-4); cursor: pointer; color: var(--c-text);
+  font: inherit;
+}
+.gift__svg { width: min(72vw, 320px); height: auto; overflow: visible; }
+.gift__title { font-size: 40px; font-weight: 700; color: var(--c-primary); }
+.gift__hint { font-size: 20px; }
+.gift__btn:focus-visible { outline: 3px solid var(--c-link); outline-offset: 4px; border-radius: 16px; }
+.gift__box, .gift__lid { transform-box: fill-box; transform-origin: 50% 100%; }
+.gift:not(.is-open) .gift__svg { animation: gift-wiggle 2.4s ease-in-out infinite; }
+.gift.is-open .gift__lid { animation: gift-lid .8s cubic-bezier(.2,.7,.3,1) forwards; }
+.gift.is-open .gift__box { animation: gift-pop .5s ease-out forwards; }
+.gift.is-open .gift__title, .gift.is-open .gift__hint { opacity: 0; transition: opacity .3s; }
+.gift__confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@keyframes gift-wiggle {
+  0%, 70%, 100% { transform: rotate(0); }
+  75% { transform: rotate(-4deg); } 80% { transform: rotate(4deg); }
+  85% { transform: rotate(-3deg); } 90% { transform: rotate(2deg); }
+}
+@keyframes gift-lid { to { transform: translate(40px, -260px) rotate(35deg); opacity: 0; } }
+@keyframes gift-pop { 40% { transform: scale(1.08, .92); } 100% { transform: scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gift, .gift * { animation: none !important; }
+}
+@media print { .gift { display: none !important; } }
+
 /* Christmas music toggle */
 .music {
   position: fixed; z-index: 30;

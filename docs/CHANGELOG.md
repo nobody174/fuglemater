@@ -66,3 +66,8 @@
 - "Glade jul" (Stille Nacht, Gruber 1818, public domain) played as a synthesized music box (Web Audio, no file, no external host). Active Dec 1 – Jan 6 only.
 - Starts on the first tap anywhere (browsers block sound before a tap). Round ♪ button top right stops and starts it; "off" is remembered.
 - check.py now guards the archived old page at `/v1/` (base 5c4bc1a) instead of the root.
+
+## Welcome gift — 2026-12-05
+- Christmas welcome screen: a wrapped present ("God jul! Trykk på gaven"). Tap: the lid flies off, confetti bursts, the page fades in, and the music starts on the same tap.
+- Once per day (`fm-gift`), Dec 1 – Jan 6. Reduced motion: just fades. Not shown in print or to the check tool.
+- To remove: delete the marked HTML block in `index.html`, the "Welcome gift" CSS block and the "Welcome gift" JS block.

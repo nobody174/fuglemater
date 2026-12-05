@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Fuglemating uten rotter</title>
 <!-- Redesign preview. See docs/reviews/2026-12-fuglemater-redesign.md -->
-<link rel="stylesheet" href="css/tokens.css?v=14">
-<link rel="stylesheet" href="css/base.css?v=14">
+<link rel="stylesheet" href="css/tokens.css?v=15">
+<link rel="stylesheet" href="css/base.css?v=15">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -20,6 +20,28 @@
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
 </svg>
+<!-- Christmas welcome gift. To remove: delete this block, the "Welcome gift" CSS block and the "Welcome gift" JS block. -->
+<div class="gift" hidden>
+  <button class="gift__btn" type="button" aria-label="Åpne julegaven og gå til siden">
+    <svg class="gift__svg" viewBox="0 0 240 260" aria-hidden="true">
+      <g class="gift__box">
+        <rect x="30" y="110" width="180" height="140" rx="8" fill="#A8322A"/>
+        <rect x="108" y="110" width="24" height="140" fill="#E9A23B"/>
+        <rect x="30" y="110" width="180" height="16" fill="#000" opacity=".12"/>
+      </g>
+      <g class="gift__lid">
+        <rect x="20" y="84" width="200" height="34" rx="6" fill="#C23B31"/>
+        <rect x="108" y="84" width="24" height="34" fill="#F2B54A"/>
+        <path d="M120 84 C 92 40, 52 52, 74 78 C 86 90, 110 86, 120 84 Z" fill="#F2B54A" stroke="#C98A22" stroke-width="3"/>
+        <path d="M120 84 C 148 40, 188 52, 166 78 C 154 90, 130 86, 120 84 Z" fill="#F2B54A" stroke="#C98A22" stroke-width="3"/>
+        <circle cx="120" cy="82" r="9" fill="#E9A23B" stroke="#C98A22" stroke-width="3"/>
+      </g>
+    </svg>
+    <span class="gift__title">God jul!</span>
+    <span class="gift__hint">Trykk på gaven</span>
+  </button>
+  <canvas class="gift__confetti" aria-hidden="true"></canvas>
+</div>
 <header class="sky-header">
 <div class="sky-header__sun" aria-hidden="true"></div>
 <div class="sky-header__inner">
@@ -311,6 +333,6 @@
 
 </section>
 </main>
-<script src="js/app.js?v=14"></script>
+<script src="js/app.js?v=15"></script>
 </body>
 </html>

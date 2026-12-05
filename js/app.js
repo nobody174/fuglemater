@@ -274,6 +274,57 @@
   }
   updateBasket();
 
+
+  // ---------- Welcome gift (Christmas) ----------
+  // Shown once per day, Dec 1 - Jan 6. Tapping it unwraps, bursts confetti and reveals the page.
+  // The same tap starts the music (see the music block's first-tap listener).
+  (function () {
+    var gift = document.querySelector(".gift");
+    var d = new Date(), m = d.getMonth(), day = d.getDate();
+    var today = d.getFullYear() + "-" + (m + 1) + "-" + day;
+    if (!gift || !(m === 11 || (m === 0 && day <= 6))) return;
+    if (navigator.webdriver || store.get("fm-gift") === today) return;
+    gift.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    var btn = gift.querySelector(".gift__btn");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function confetti() {
+      var c = gift.querySelector(".gift__confetti"), x = c.getContext("2d");
+      var w = c.width = innerWidth * devicePixelRatio, h = c.height = innerHeight * devicePixelRatio;
+      var colors = ["#A8322A", "#E9A23B", "#2F5D50", "#3E6A8A", "#F7E3B8", "#FFFFFF"];
+      var bits = [];
+      for (var i = 0; i < 180; i++) {
+        var a = Math.random() * Math.PI * 2, v = (4 + Math.random() * 10) * devicePixelRatio;
+        bits.push({ x: w / 2, y: h * 0.45, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6 * devicePixelRatio,
+          s: (5 + Math.random() * 7) * devicePixelRatio, r: Math.random() * 6, vr: Math.random() * .3 - .15,
+          c: colors[i % colors.length] });
+      }
+      var start = performance.now();
+      (function frame(now) {
+        x.clearRect(0, 0, w, h);
+        bits.forEach(function (b) {
+          b.vy += .35 * devicePixelRatio; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+          x.save(); x.translate(b.x, b.y); x.rotate(b.r); x.fillStyle = b.c;
+          x.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); x.restore();
+        });
+        if (now - start < 2600) requestAnimationFrame(frame);
+      })(start);
+    }
+    function close() {
+      gift.classList.add("is-leaving");
+      document.documentElement.style.overflow = "";
+      setTimeout(function () { gift.hidden = true; }, 650);
+    }
+    btn.addEventListener("click", function () {
+      store.set("fm-gift", today);
+      if (reduce) { close(); return; }
+      gift.classList.add("is-open");
+      confetti();
+      setTimeout(close, 1600);
+    }, { once: true });
+  })();
+
   // ---------- Christmas music (Dec 1 - Jan 6) ----------
   // "Glade jul" (Stille Nacht, Gruber 1818, public domain), synthesized as a music box.
   // Browsers block sound until the first tap, so it starts on the first touch anywhere.
