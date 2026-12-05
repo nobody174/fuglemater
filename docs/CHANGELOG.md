@@ -71,3 +71,7 @@
 - Christmas welcome screen: a wrapped present ("God jul! Trykk på gaven"). Tap: the lid flies off, confetti bursts, the page fades in, and the music starts on the same tap.
 - Once per day (`fm-gift`), Dec 1 – Jan 6. Reduced motion: just fades. Not shown in print or to the check tool.
 - To remove: delete the marked HTML block in `index.html`, the "Welcome gift" CSS block and the "Welcome gift" JS block.
+
+## Music fix and new arrangement — 2026-12-05
+- Fix: music did not start from the gift on iPhone (it listened to `pointerdown`, which iOS does not accept for audio). Now the gift's `click` starts it directly; fallback is the first click anywhere.
+- New arrangement: FM bell melody, sine bass on beats 1 and 4, chord plucks, sleigh bells on every eighth, faster tempo (0.2 s per eighth), compressor on the output.

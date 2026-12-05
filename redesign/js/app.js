@@ -318,6 +318,7 @@
     }
     btn.addEventListener("click", function () {
       store.set("fm-gift", today);
+      if (window.fmMusic) window.fmMusic.autoStart();
       if (reduce) { close(); return; }
       gift.classList.add("is-open");
       confetti();
@@ -326,42 +327,86 @@
   })();
 
   // ---------- Christmas music (Dec 1 - Jan 6) ----------
-  // "Glade jul" (Stille Nacht, Gruber 1818, public domain), synthesized as a music box.
-  // Browsers block sound until the first tap, so it starts on the first touch anywhere.
+  // "Glade jul" (Stille Nacht, Gruber 1818, public domain), arranged in code:
+  // bell melody, bass, chord plucks and sleigh bells. No audio files.
+  // iOS only allows sound to start inside a "click"/"touchend" handler, so it starts
+  // from the gift tap, the first click anywhere, or the ♪ button.
   (function () {
     var btn = document.querySelector(".music");
     var AC = window.AudioContext || window.webkitAudioContext;
     var d = new Date(), m = d.getMonth(), day = d.getDate();
     if (!btn || !AC || !(m === 11 || (m === 0 && day <= 6))) return;
     btn.hidden = false;
-    var MIDI = { C4: 60, D4: 62, E4: 64, F4: 65, G4: 67, A4: 69, B4: 71, C5: 72, D5: 74, E5: 76, F5: 77 };
-    var tune = "G4 3 A4 1 G4 2 E4 6 G4 3 A4 1 G4 2 E4 6 D5 4 D5 2 B4 6 C5 4 C5 2 G4 6 " +
-      "A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 " +
-      "D5 4 D5 2 F5 3 D5 1 B4 2 C5 6 E5 6 C5 3 G4 1 E4 2 G4 3 F4 1 D4 2 C4 12";
-    var notes = [], parts = tune.split(" ");
-    for (var i = 0; i < parts.length; i += 2) notes.push([MIDI[parts[i]], +parts[i + 1]]);
-    var EIGHTH = 0.3, ctx = null, gain = null, timer = null, playing = false;
 
-    function tone(midi, at, len) {
-      var f = 440 * Math.pow(2, (midi - 69) / 12);
-      [[1, 0.5], [2, 0.18], [3, 0.06]].forEach(function (h) {
-        var o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = "sine"; o.frequency.value = f * h[0];
-        g.gain.setValueAtTime(0.0001, at);
-        g.gain.exponentialRampToValueAtTime(h[1], at + 0.01);
-        g.gain.exponentialRampToValueAtTime(0.0001, at + Math.max(len, 0.6) + 0.8);
-        o.connect(g); g.connect(gain);
-        o.start(at); o.stop(at + Math.max(len, 0.6) + 0.9);
+    var N = { C3: 48, D3: 50, E3: 52, F3: 53, G3: 55, A3: 57, B3: 59, C4: 60, D4: 62, E4: 64, F4: 65, G4: 67,
+      A4: 69, B4: 71, C5: 72, D5: 74, E5: 76, F5: 77 };
+    var tune = ("G4 3 A4 1 G4 2 E4 6 G4 3 A4 1 G4 2 E4 6 D5 4 D5 2 B4 6 C5 4 C5 2 G4 6 " +
+      "A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 " +
+      "D5 4 D5 2 F5 3 D5 1 B4 2 C5 6 E5 6 C5 3 G4 1 E4 2 G4 3 F4 1 D4 2 C4 12").split(" ");
+    // One chord per 6/8 bar.
+    var bars = "C C C C G G C C F F C C F F C C G G C C C G C C".split(" ");
+    var CH = { C: ["C3", "E4", "G4", "C5"], F: ["F3", "F4", "A4", "C5"], G: ["G3", "D4", "G4", "B4"] };
+    var FIFTH = { C: "G3", F: "C4", G: "D4" };
+    var E = 0.2; // seconds per eighth note (lively)
+    var ctx = null, out = null, noise = null, timer = null, playing = false;
+
+    function hz(n) { return 440 * Math.pow(2, (N[n] - 69) / 12); }
+    function env(g, at, peak, len) {
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(peak, at + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    }
+    function bell(n, at, len) { // FM bell / glockenspiel
+      var f = hz(n), car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
+      car.frequency.value = f; mod.frequency.value = f * 3.5;
+      mg.gain.setValueAtTime(f * 2.5, at); mg.gain.exponentialRampToValueAtTime(f * 0.1, at + len);
+      mod.connect(mg); mg.connect(car.frequency); car.connect(g); g.connect(out);
+      env(g, at, 0.32, Math.max(len, 0.5) + 0.6);
+      car.start(at); mod.start(at); car.stop(at + len + 1.2); mod.stop(at + len + 1.2);
+      var o = ctx.createOscillator(), g2 = ctx.createGain(); // octave sparkle
+      o.type = "sine"; o.frequency.value = f * 2; o.connect(g2); g2.connect(out);
+      env(g2, at, 0.08, 0.6); o.start(at); o.stop(at + 0.7);
+    }
+    function pluck(n, at, peak, len, type) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+      o.type = type || "triangle"; o.frequency.value = hz(n);
+      lp.type = "lowpass"; lp.frequency.value = 1800;
+      o.connect(lp); lp.connect(g); g.connect(out);
+      env(g, at, peak, len); o.start(at); o.stop(at + len + 0.05);
+    }
+    function sleigh(at, peak) {
+      var s = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = noise; hp.type = "highpass"; hp.frequency.value = 7000;
+      s.connect(hp); hp.connect(g); g.connect(out);
+      env(g, at, peak, 0.12); s.start(at); s.stop(at + 0.15);
+    }
+    function song(t0) {
+      var t = t0;
+      for (var i = 0; i < tune.length; i += 2) { bell(tune[i], t, +tune[i + 1] * E); t += +tune[i + 1] * E; }
+      bars.forEach(function (c, b) {
+        var bt = t0 + b * 6 * E;
+        pluck(CH[c][0], bt, 0.35, 5 * E, "sine");            // bass on 1
+        pluck(FIFTH[c], bt + 3 * E, 0.25, 2.5 * E, "sine");   // bass on 4
+        [1, 2, 4, 5].forEach(function (k) {                    // chord plucks
+          CH[c].slice(1).forEach(function (n) { pluck(n, bt + k * E, 0.05, 1.5 * E); });
+        });
+        for (var k = 0; k < 6; k++) sleigh(bt + k * E, k % 3 === 0 ? 0.22 : 0.1);
       });
+      return bars.length * 6 * E;
     }
     function loop() {
-      var t = ctx.currentTime + 0.1;
-      notes.forEach(function (n) { tone(n[0], t, n[1] * EIGHTH); t += n[1] * EIGHTH; });
-      var total = notes.reduce(function (a, n) { return a + n[1]; }, 0) * EIGHTH;
-      timer = setTimeout(loop, (total + 2) * 1000);
+      var len = song(ctx.currentTime + 0.1);
+      timer = setTimeout(loop, (len + 1.2) * 1000);
     }
     function start() {
-      if (!ctx) { ctx = new AC(); gain = ctx.createGain(); gain.gain.value = 0.25; gain.connect(ctx.destination); }
+      if (playing) return;
+      if (!ctx) {
+        ctx = new AC();
+        out = ctx.createGain(); out.gain.value = 0.5;
+        var comp = ctx.createDynamicsCompressor(); out.connect(comp); comp.connect(ctx.destination);
+        noise = ctx.createBuffer(1, ctx.sampleRate * 0.2, ctx.sampleRate);
+        var dta = noise.getChannelData(0); for (var i = 0; i < dta.length; i++) dta[i] = Math.random() * 2 - 1;
+      }
       ctx.resume(); playing = true; loop(); setUi();
     }
     function stop() {
@@ -379,13 +424,14 @@
       e.stopPropagation();
       if (playing) { stop(); store.set("fm-music", "off"); } else { start(); store.set("fm-music", "on"); }
     });
-    if (store.get("fm-music") !== "off") {
-      var first = function (e) {
-        document.removeEventListener("pointerdown", first, true);
-        if (e.target.closest && e.target.closest(".music")) return;
-        if (!playing) start();
-      };
-      document.addEventListener("pointerdown", first, true);
+    function autoStart() { if (store.get("fm-music") !== "off") start(); }
+    window.fmMusic = { autoStart: autoStart };
+    // Fallback when the gift is not shown: first real click anywhere.
+    function first(e) {
+      document.removeEventListener("click", first, true);
+      if (e.target.closest && e.target.closest(".music")) return;
+      autoStart();
     }
+    document.addEventListener("click", first, true);
   })();
 })();
