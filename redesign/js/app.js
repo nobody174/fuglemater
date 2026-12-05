@@ -63,7 +63,7 @@
   // ---------- Model choice and list filtering ----------
   var modelBtns = Array.prototype.slice.call(document.querySelectorAll(".model__btn"));
   var groups = Array.prototype.slice.call(document.querySelectorAll(".group[data-models]"));
-  var buildParts = Array.prototype.slice.call(document.querySelectorAll("#bygg [data-models]"));
+  var buildParts = Array.prototype.slice.call(document.querySelectorAll("#bygg [data-models], #kveld [data-models]"));
   var pickFirst = document.querySelector(".pick-first");
   var showAllBtn = document.querySelector(".show-all");
   var showAll = false;
@@ -152,6 +152,42 @@
   }
 
   setModel(store.get("fm-model"));
+
+  // ---------- "Tømt i kveld": a daily tick that resets itself the next day ----------
+  var doneBtn = document.querySelector(".done-today__btn");
+  var doneStatus = document.querySelector(".done-today__status");
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+
+  function renderDone() {
+    if (!doneBtn) return;
+    var saved = store.get("fm-emptied") || "";
+    var parts = saved.split("|");
+    var isToday = parts[0] === today();
+    doneBtn.setAttribute("aria-pressed", isToday ? "true" : "false");
+    doneBtn.textContent = isToday ? "✓ Tømt i kveld" : "Tømt i kveld";
+    doneStatus.textContent = isToday
+      ? "Tømt i dag kl. " + parts[1] + ". Trykk igjen for å angre."
+      : "Trykk når presenningen er tømt.";
+  }
+
+  if (doneBtn) {
+    doneBtn.addEventListener("click", function () {
+      if (doneBtn.getAttribute("aria-pressed") === "true") {
+        store.set("fm-emptied", "");
+      } else {
+        var d = new Date();
+        var hm = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+        store.set("fm-emptied", today() + "|" + hm);
+      }
+      renderDone();
+    });
+    renderDone();
+    document.addEventListener("visibilitychange", renderDone);
+  }
 
   // ---------- Full-screen diagram viewer (no new tab) ----------
   var viewer = document.createElement("div");

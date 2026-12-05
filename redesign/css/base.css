@@ -854,3 +854,42 @@ img.spot {
   height: auto;
   border-radius: var(--r-md);
 }
+
+/* ---------- Kveld panel ---------- */
+
+.done-today {
+  margin: var(--s-3) 0 var(--s-5);
+}
+
+.done-today__btn {
+  width: 100%;
+  min-height: var(--row-min);
+  font: var(--t-h3);
+}
+
+.done-today__btn[aria-pressed="true"] {
+  background: var(--c-sun);
+  border-color: var(--c-text);
+  color: var(--c-text);
+}
+
+.done-today__status {
+  margin-top: var(--s-2);
+  text-align: center;
+}
+
+html:not(.js) .done-today {
+  display: none;
+}
+
+/* Ferdig-only text is hidden until JS knows the model; model parts use [hidden] from JS. */
+html:not(.js) .when-model,
+[data-models][hidden] {
+  display: none;
+}
+
+#kveld ol.steps li {
+  min-height: var(--row-min);
+  display: flex;
+  align-items: center;
+}

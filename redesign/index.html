@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Fuglemating uten rotter</title>
 <!-- Redesign preview. See docs/reviews/2026-12-fuglemater-redesign.md -->
-<link rel="stylesheet" href="css/tokens.css?v=10">
-<link rel="stylesheet" href="css/base.css?v=10">
+<link rel="stylesheet" href="css/tokens.css?v=11">
+<link rel="stylesheet" href="css/base.css?v=11">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -278,27 +278,38 @@
 
 <section class="panel" id="kveld" role="tabpanel" aria-labelledby="tab-kveld">
 <h2>Hver kveld</h2>
+
+<div class="done-today">
+<button type="button" class="btn btn--primary done-today__btn" aria-pressed="false">Tømt i kveld</button>
+<p class="done-today__status note" aria-live="polite">Trykk når presenningen er tømt.</p>
+</div>
+
 <div class="title-bird"><h3 id="husk">Tre ting å huske</h3><img src="img/bird-gronnfink.svg" width="140" height="120" alt=""></div>
-<div class="card accent"><p><b>1. Heng fritt.</b> Minst ca. 100 cm over bakken, uten kontakt med vegg og bakke.</p><p><b>2. Tøm hver kveld.</b> Løsne C, tøm i bøtte, heng på igjen.</p><p><b>3. Start med det lille.</b> Prøv det lille teppet først.</p></div>
+<div class="card accent"><p><b>1. Heng fritt.</b> Minst ca. 100 cm over bakken, uten kontakt med vegg og bakke.</p><p><b>2. Tøm hver kveld.</b> <span data-models="budsjett vanlig">Løsne C, tøm i bøtte, heng på igjen.</span><span data-models="ferdig" class="when-model">Hekt av oppsamleren, tøm den, heng den på igjen.</span></p><p><b>3. Start med det lille.</b> <span data-models="budsjett vanlig">Prøv det lille teppet først.</span><span data-models="ferdig" class="when-model">Kjøp én oppsamler først og se at den virker.</span></p></div>
 
 <h3 id="rutine">Hver kveld: to minutter</h3>
 <img class="spot" src="img/spot-kveld.svg" width="720" height="420" alt="Kveld: ett hjørne av presenningen senkes og frøene renner ned i en bøtte.">
-<ol class="steps">
+<ol class="steps" data-models="budsjett vanlig">
 <li>Sett bøtte under hjørne C.</li>
 <li>Løsne C og løft A, så renner alt i bøtta.</li>
 <li>Heng C på igjen.</li>
 <li>Tøm i tett boks eller sekk.</li>
 </ol>
-<div class="card"><b>Morgen:</b> fyll bare 1–2 dagers mat. <b>Hver uke:</b> vask teppe og bøtte, sjekk tau og festepunkt.</div>
+<ol class="steps when-model" data-models="ferdig">
+<li>Hekt av oppsamleren under hver mater.</li>
+<li>Tøm i tett boks eller sekk.</li>
+<li>Heng den på igjen.</li>
+</ol>
+<div class="info"><p><b>Morgen:</b> fyll bare 1–2 dagers mat.</p><p><b>Hver uke:</b> vask <span data-models="budsjett vanlig">teppe og bøtte, sjekk tau og festepunkt.</span><span data-models="ferdig" class="when-model">oppsamlerne og sjekk opphenget.</span></p></div>
 <p class="note">Frø som blir liggende over natten virker som et åpent fôrbrett. Derfor må teppet tømmes hver kveld.</p>
 
 <h3 id="rotter">Hvis det fortsatt kommer rotter</h3>
 <div class="card danger"><ul><li>Pause i fuglemating i minst to uker</li><li>Tett åpninger under verandaen</li><li>Kontakt kommunen eller et skadedyrfirma</li></ul>
 <p class="note">Forebyggende rottegift er ikke tillatt i Norge.</p></div>
-<p class="note">Ikke testet: glatte rørhylser mot klatring, vindtiltakene og hvor stor frøsprutingen blir.</p>
+<div class="card warn"><p><b>Ikke testet:</b> glatte rørhylser mot klatring, vindtiltakene og hvor stor frøsprutingen blir.</p></div>
 
 </section>
 </main>
-<script src="js/app.js?v=10"></script>
+<script src="js/app.js?v=11"></script>
 </body>
 </html>

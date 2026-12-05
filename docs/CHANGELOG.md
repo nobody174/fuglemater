@@ -39,3 +39,6 @@
 ## Phase 6 — 2026-12-05
 - Hand-drawn style birds (kjøttmeis, blåmeis, grønnfink), new "Hvorfor" veranda illustration and evening spot illustration (`tools/birds.py`).
 - Removed the placeholder bird and the last references to the old PNGs.
+
+## Phase 7 — 2026-12-05
+- Kveld: daily "Tømt i kveld" button with time stamp; routine and reminders follow the chosen model (Ferdig variant); card types for info, warning and danger.

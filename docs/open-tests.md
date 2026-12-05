@@ -35,3 +35,7 @@
 ## Phase 6
 - [ ] Owner: do the three birds look right and friendly? Header (kjøttmeis), Bygg (blåmeis), Kveld (grønnfink).
 - [ ] "Hvorfor gjør vi dette?" picture and the evening picture explain the idea at a glance.
+
+## Phase 7
+- [ ] Evening: open the link (or #kveld), tap "Tømt i kveld": it shows the time. Next day it is reset by itself.
+- [ ] Choose Ferdig: Kveld shows the 3-step routine for ready-made collectors.

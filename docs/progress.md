@@ -11,8 +11,8 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 | 3 | Handle | done (owner OK 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 8 p · weight ~700 kB · html 0 |
 | 4 | Bygg | done (owner OK 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 9 p · weight ~700 kB · html 0 |
 | 5 | Diagrams | done (owner approved facts, viewer, plan layout 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 13 p · weight ~740 kB · html 0 |
-| 6 | Birds and art | waiting for owner approval of the birds | gating 0 · tap 0 · text 0 · contrast 0 · print 13 p · weight OK (< 400 kB) · html 0 |
-| 7 | Kveld | not started | |
+| 6 | Birds and art | done (owner OK 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 13 p · weight OK (< 400 kB) · html 0 |
+| 7 | Kveld | waiting for real-world test | gating 0 · tap 0 · text 0 · contrast 0 · print 14 p · weight OK · html 0 |
 | 8 | Print | not started | |
 | 9 | Polish and real-device round | not started | |
 | 10 | Swap (only when owner asks) | not started | |
@@ -66,3 +66,9 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 - `tools/birds.py` draws three hand-drawn style birds (kjøttmeis, blåmeis, grønnfink), the "Hvorfor" hero and the evening spot illustration as SVG (ink lines with a light wobble filter, palette fills). No generated or copied art; cost 0 kr.
 - Birds: kjøttmeis in the header, blåmeis by "Bygging", grønnfink by "Tre ting å huske" (max one per screen besides the header).
 - No file from the old `img/` folder is used any more; weight finding cleared.
+
+## Phase 7 notes
+- Big "Tømt i kveld" button at the top of Kveld: saves today's date and time (fm-emptied), shows "Tømt i dag kl. HH:MM", resets itself the next day, second tap undoes. Hidden without JS.
+- Kveld follows the model: Ferdig gets its own 3-step routine and wording in "Tre ting" and the weekly line.
+- Morning/weekly as sky info card; "Ikke testet" as amber warning card; rats as danger card.
+- Owner question answered: the veranda picture lives inside "Hvorfor gjør vi dette?" (collapsed); offered to move it out.
