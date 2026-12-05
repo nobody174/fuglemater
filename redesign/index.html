@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Fuglemating uten rotter</title>
 <!-- Redesign preview. See docs/reviews/2026-12-fuglemater-redesign.md -->
-<link rel="stylesheet" href="css/tokens.css?v=6">
-<link rel="stylesheet" href="css/base.css?v=6">
+<link rel="stylesheet" href="css/tokens.css?v=7">
+<link rel="stylesheet" href="css/base.css?v=7">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -159,46 +159,104 @@
 
 <section class="panel" id="bygg" role="tabpanel" aria-labelledby="tab-bygg">
 <h2>Bygging, steg for steg</h2>
-<h3>Slik henger den, sett ovenfra</h3>
-<img src="../img/plan.png" alt="Tegning av presenning sett ovenfra med hjørnehøyder">
+
+<div class="build" data-models="budsjett vanlig">
+<figure class="card figure">
+<figcaption>Slik henger den, sett ovenfra</figcaption>
+<img src="../img/plan.png" alt="Tegning av presenning sett ovenfra med hjørnehøyder" width="1520" height="940">
+</figure>
+<div class="info">
 <p>Hjørnehøyder over gulv: A 1,30 m, B og D 1,20 m, C 1,10 m (lavest). Minst ca. 100 cm over bakken. Hold gjerne 1 m til vegg og rekkverk.</p>
-<img src="../img/side-lavt.png" alt="Sidebilde, presenningen henger lavt men over bakken">
+</div>
+<figure class="card figure">
+<figcaption>Sett fra siden</figcaption>
+<img src="../img/side-lavt.png" alt="Sidebilde, presenningen henger lavt men over bakken" width="1520" height="792">
+</figure>
+<div class="card danger">
 <p>Rotter kan hoppe ca. 75 cm opp. La teppet rage minst 30 cm utenfor materne.</p>
+</div>
 
 <ol class="steps">
-<li><b>Mål og merk.</b> Mål takhøyde og avstand mellom vegg og stolpe. Finn bjelkene. Merk 3 × 2 m med malertape.</li>
-<li><b>Skru i øyeskruer.</b> Fire per teppe, i bjelkene over hjørnene. Forbor 4–5 mm og dra kraftig for å teste.</li>
-<li><b>Ikke kapp ennå.</b> La tau eller kjetting være lange til teppet henger riktig.</li>
-<li><b>Heng opp.</b> Se under, tau eller kjetting.</li>
-<li><b>Juster fallet.</b> A ca. 20 cm høyere enn C. Hell 1–2 liter vann på teppet og se at det renner mot C.</li>
-<li><b>Heng materne.</b> I egne kroker fra taket, ikke i teppet. 30–50 cm opp til teppet.</li>
-<li><b>Test i vind og regn.</b> Kapp tauenden med ca. 15 cm igjen og smelt den med lighter.</li>
-</ol>
-
-<h3>Steg 4, budsjett: tau</h3>
-<div class="card">
+<li class="step" id="steg-1">
+<p><b>Mål og merk.</b> Mål takhøyde og avstand mellom vegg og stolpe. Finn bjelkene. Merk 3 × 2 m med malertape.</p>
+<label class="step__done"><input type="checkbox" data-k="step-1"><span>Ferdig</span></label>
+</li>
+<li class="step" id="steg-2">
+<p><b>Skru i øyeskruer.</b> Fire per teppe, i bjelkene over hjørnene. Forbor 4–5 mm og dra kraftig for å teste.</p>
+<label class="step__done"><input type="checkbox" data-k="step-2"><span>Ferdig</span></label>
+</li>
+<li class="step" id="steg-3">
+<p><b>Ikke kapp ennå.</b> La tau eller kjetting være lange til teppet henger riktig.</p>
+<label class="step__done"><input type="checkbox" data-k="step-3"><span>Ferdig</span></label>
+</li>
+<li class="step" id="steg-4">
+<p><b>Heng opp.</b> <span class="when-no-model">Se under, tau (budsjett) eller kjetting (vanlig).</span></p>
+<div class="variant" data-models="budsjett">
+<p class="variant__label">Budsjett: tau</p>
 <p>Hjørne A, B og D: pålestikk i øyeskruen, så «trucker's hitch» ved maljen.</p>
 <p>Hjørne C: pålestikk rundt karabinkroken, og klikk den i maljen.</p>
 <p>Tau: ca. 170 cm i A, 180 cm i B og D, 160 cm i C (ved 240 cm til taket).</p>
-</div>
-<img src="../img/knute.png" alt="Knuter, skjematisk tegning">
+<img src="../img/knute.png" alt="Knuter, skjematisk tegning" width="1520" height="592">
 <p class="note">Tegningen er skjematisk. Øv gjerne på knuten på en stol først.</p>
-
-<h3>Steg 4, vanlig: kjetting</h3>
-<div class="card">
+</div>
+<div class="variant" data-models="vanlig">
+<p class="variant__label">Vanlig: kjetting</p>
 <p>S-krok i begge ender: S-krok i øyeskruen, kjetting, S-krok i maljen. Klem krokene igjen med tang.</p>
 <p>Juster ved å hekte i et annet ledd. Flytt kroken ett ledd opp eller ned til fallet er riktig.</p>
 <p>Ca. 4,3 m per teppe: A ca. 100 cm, B og D ca. 110 cm, C ca. 120 cm med 240 cm til taket. Mål selv først.</p>
 <p>Karabinkroken i C hektes i maljen og er hurtigfestet, den løsner du hver kveld.</p>
 </div>
+<label class="step__done"><input type="checkbox" data-k="step-4"><span>Ferdig</span></label>
+</li>
+<li class="step" id="steg-5">
+<p><b>Juster fallet.</b> A ca. 20 cm høyere enn C. Hell 1–2 liter vann på teppet og se at det renner mot C.</p>
+<label class="step__done"><input type="checkbox" data-k="step-5"><span>Ferdig</span></label>
+</li>
+<li class="step" id="steg-6">
+<p><b>Heng materne.</b> I egne kroker fra taket, ikke i teppet. 30–50 cm opp til teppet.</p>
+<label class="step__done"><input type="checkbox" data-k="step-6"><span>Ferdig</span></label>
+</li>
+<li class="step" id="steg-7">
+<p><b>Test i vind og regn.</b> Kapp tauenden med ca. 15 cm igjen og smelt den med lighter.</p>
+<label class="step__done"><input type="checkbox" data-k="step-7"><span>Ferdig</span></label>
+</li>
+</ol>
 
 <h3 id="vind">Vind</h3>
-<img src="../img/vind.png" alt="Tiltak mot vind">
+<figure class="card figure">
+<img src="../img/vind.png" alt="Tiltak mot vind" width="1520" height="660">
+</figure>
 <div class="card">
 <p>Rør i kantene gir vekt og en kant som holder frøene. Motvekt i hvert hjørne, hengende fritt.</p>
+</div>
+<div class="card danger">
 <p><b>Aldri tau ned til bakken, vegg eller stolpe.</b> Det blir en bro for rotter.</p>
 </div>
-<p class="note">Dette er ikke testet. Prøv det først på det lille teppet.</p>
+<div class="card warn">
+<p>Dette er ikke testet. Prøv det først på det lille teppet.</p>
+</div>
+</div>
+
+<div class="build" data-models="ferdig">
+<div class="info">
+<p><b>Ferdig oppsamler:</b> ingen bygging. Den henger under én mater, så dere trenger én per mater.</p>
+</div>
+<ol class="steps">
+<li class="step" id="steg-f1">
+<p><b>Heng den under materen.</b> Følg bruksanvisningen fra Fyndiq. Den runde henger i seks tau fra én krok.</p>
+<label class="step__done"><input type="checkbox" data-k="step-f1"><span>Ferdig</span></label>
+</li>
+<li class="step" id="steg-f2">
+<p><b>Sjekk høyden.</b> Minst ca. 100 cm over bakken, uten kontakt med vegg og bakke. Rotter kan hoppe ca. 75 cm opp.</p>
+<label class="step__done"><input type="checkbox" data-k="step-f2"><span>Ferdig</span></label>
+</li>
+<li class="step" id="steg-f3">
+<p><b>Tøm hver kveld.</b> Hekt den av, tøm i tett boks eller sekk, heng den på igjen.</p>
+<label class="step__done"><input type="checkbox" data-k="step-f3"><span>Ferdig</span></label>
+</li>
+</ol>
+<p class="note">Passer til mater med bur og nøtteautomat, ikke til åpent brett eller mater på stativ.</p>
+</div>
 
 </section>
 
@@ -224,6 +282,6 @@
 
 </section>
 </main>
-<script src="js/app.js?v=6"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>

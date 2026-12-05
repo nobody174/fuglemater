@@ -20,3 +20,7 @@
 - [ ] Tap Vanlig: Sum 590,10 kr. Tap Ferdig: only the two Fyndiq products.
 - [ ] In a shop (or pretend): tick items with one thumb; the count in the bar goes up; tapping the arrow opens the store page, tapping the row only ticks.
 - [ ] "Nullstill listen": first tap asks, second tap clears.
+
+## Phase 4
+- [ ] Choose Vanlig, open Bygg: step 4 shows only kjetting. Choose Budsjett: only tau and the knot drawing. Choose Ferdig: three short steps, no building.
+- [ ] On the veranda with gloves: tick "Ferdig" on a step; it gets a green stripe and a ✓; it is still ticked after closing Safari.

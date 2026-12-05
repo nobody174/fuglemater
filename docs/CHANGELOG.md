@@ -25,3 +25,7 @@
 - New checklist rows: full-row tick, stacked price, separate link chip; Fyndiq 12,5" tray named correctly.
 - Sticky basket bar: "X av N krysset av" and the model's sum.
 - "Nullstill listen" with two-tap confirm.
+
+## Phase 4 — 2026-12-05
+- Bygg panel: step cards with saved "Ferdig" ticks; step 4 shows the chosen model's variant inline; Ferdig model gets its own 3-step card.
+- Figures with captions and image dimensions; info, danger and warning cards.

@@ -8,8 +8,8 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 | 0 | Checks and scaffold | done (owner OK 2026-12-05) | gating 0 · tap 72 · text 8 · contrast 0 · print 5 p · weight 646 kB · html 12 |
 | 1 | Foundation | done (owner OK 2026-12-05) | gating 0 · tap 11 · text 0 · contrast 0 · print 7 p · weight ~680 kB · html 12 |
 | 2 | Shell and tabs | done (owner tested 2026-12-05; cache fix, collapsible groups, 3rd model added) | gating 0 · tap 11 · text 0 · contrast 0 · print 7 p · weight ~690 kB · html 11 |
-| 3 | Handle | waiting for real-world test | gating 0 · tap 0 · text 0 · contrast 0 · print 8 p · weight ~700 kB · html 0 |
-| 4 | Bygg | not started | |
+| 3 | Handle | done (owner OK 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 8 p · weight ~700 kB · html 0 |
+| 4 | Bygg | waiting for real-world test | gating 0 · tap 0 · text 0 · contrast 0 · print 9 p · weight ~700 kB · html 0 |
 | 5 | Diagrams | not started | |
 | 6 | Birds and art | not started | |
 | 7 | Kveld | not started | |
@@ -46,3 +46,10 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 - Row layout: checkbox | name, details, price stacked; link is a separate 44 px chip. Item names are no longer links.
 - Check tool: totals now read the basket bar per model and verify the filter.
 - Tap targets 11 → 0, HTML errors 11 → 0. Print 8 pages (phase 8).
+
+## Phase 4 notes
+- Bygg follows the chosen model: step 4 shows only rope (Budsjett) or chain (Vanlig); with no model both show. Ferdig replaces the build with 3 short steps (hang under the feeder, check height, empty every evening) written from rules already in the guide.
+- Each step has a "Ferdig" tick (saved as fm-step-N); a done step gets a pine stripe and ✓ in its badge (CSS :has, Safari 15.4+).
+- Facts as sky info card, rat jump and "aldri tau ned" as danger cards, "ikke testet" as amber warning card.
+- Bible addition: muted text is not allowed on sky (4.33:1); notes on sky use the text colour.
+- Print 8 → 9 pages (step ticks). Phase 8.

@@ -63,6 +63,7 @@
   // ---------- Model choice and list filtering ----------
   var modelBtns = Array.prototype.slice.call(document.querySelectorAll(".model__btn"));
   var groups = Array.prototype.slice.call(document.querySelectorAll(".group[data-models]"));
+  var buildParts = Array.prototype.slice.call(document.querySelectorAll("#bygg [data-models]"));
   var pickFirst = document.querySelector(".pick-first");
   var showAllBtn = document.querySelector(".show-all");
   var showAll = false;
@@ -76,6 +77,10 @@
     groups.forEach(function (g) {
       g.hidden = !!currentModel && !showAll && !inModel(g, currentModel);
       if (!g.hidden && currentModel && inModel(g, currentModel)) g.open = true;
+    });
+    // The build panel always follows the chosen model ("Vis alle" only affects the shopping list).
+    buildParts.forEach(function (el) {
+      el.hidden = !!currentModel && !inModel(el, currentModel);
     });
     if (pickFirst) pickFirst.hidden = !!currentModel;
     if (showAllBtn) {

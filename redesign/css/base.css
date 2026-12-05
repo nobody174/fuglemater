@@ -624,3 +624,102 @@ details.card[open] > summary {
     display: none;
   }
 }
+
+/* ---------- Build panel ---------- */
+
+.figure {
+  margin: var(--s-3) 0;
+}
+
+.figure figcaption {
+  font: var(--t-h3);
+  margin-bottom: var(--s-2);
+}
+
+.figure img {
+  margin: 0;
+}
+
+ol.steps li.step {
+  padding-bottom: var(--s-2);
+}
+
+.step__done {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tap-row);
+  margin-top: var(--s-2);
+  border-top: var(--hairline) solid var(--c-line);
+  font: var(--t-body-bold);
+  color: var(--c-primary);
+  cursor: pointer;
+}
+
+.step__done input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: var(--box);
+  height: var(--box);
+  margin: 0;
+  border: var(--border-strong) solid var(--c-primary);
+  border-radius: var(--r-sm);
+  background: var(--c-card);
+  display: grid;
+  place-items: center;
+}
+
+.step__done input:checked {
+  background: var(--c-primary);
+}
+
+.step__done input:checked::after {
+  content: "";
+  width: var(--check-w);
+  height: var(--check-h);
+  margin-top: calc(-1 * var(--s-1));
+  border: solid var(--c-on-primary);
+  border-width: 0 var(--check-stroke) var(--check-stroke) 0;
+  transform: rotate(45deg);
+}
+
+/* A finished step gets a pine stripe and a tick in its number badge. */
+ol.steps li.step:has(.step__done input:checked) {
+  box-shadow: inset var(--stripe) 0 0 var(--c-primary), var(--sh-card);
+}
+
+ol.steps li.step:has(.step__done input:checked)::before {
+  content: "✓";
+}
+
+.variant {
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-sky);
+}
+
+.variant__label {
+  font: var(--t-body-bold);
+  color: var(--c-primary);
+}
+
+.variant img {
+  margin: var(--s-3) 0;
+}
+
+.build[hidden],
+.variant[hidden] {
+  display: none;
+}
+
+.js body[data-model] .when-no-model {
+  display: none;
+}
+
+/* Muted grey fails AA on sky; notes inside sky surfaces use the text colour. */
+.info .note,
+.variant .note {
+  color: var(--c-text);
+}
