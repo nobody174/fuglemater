@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" font-family="sans-serif">
+<rect width="360" height="760" fill="#F4F1EA"/>
+<path d="M0 0h360v170c-60 30-120 30-180 10S60 160 0 190z" fill="#DCE6EC"/>
+<circle cx="290" cy="80" r="34" fill="#F7E3B8"/>
+<text x="20" y="70" font-size="26" font-weight="800" fill="#1E2A33">Fuglemating</text><text x="20" y="100" font-size="26" font-weight="800" fill="#1E2A33">uten rotter</text>
+<text x="20" y="128" font-size="14" fill="#5E6B73">Rolig guide i fire steg</text>
+<g font-size="15" fill="#1E2A33">
+<rect x="20" y="210" width="320" height="90" rx="28" fill="#fff"/><circle cx="58" cy="255" r="20" fill="#2F5D50"/><text x="52" y="261" fill="#fff" font-weight="800">1</text><text x="92" y="250" font-weight="800" font-size="18">Velg modell</text><text x="92" y="272" fill="#5E6B73">Budsjett eller vanlig</text>
+<rect x="20" y="312" width="320" height="90" rx="28" fill="#fff"/><circle cx="58" cy="357" r="20" fill="#2F5D50"/><text x="52" y="363" fill="#fff" font-weight="800">2</text><text x="92" y="352" font-weight="800" font-size="18">Handle</text><text x="92" y="374" fill="#5E6B73">Jula + Biltema</text>
+<rect x="20" y="414" width="320" height="90" rx="28" fill="#fff"/><circle cx="58" cy="459" r="20" fill="#2F5D50"/><text x="52" y="465" fill="#fff" font-weight="800">3</text><text x="92" y="454" font-weight="800" font-size="18">Bygg</text><text x="92" y="476" fill="#5E6B73">7 steg med tegninger</text>
+<rect x="20" y="516" width="320" height="90" rx="28" fill="#fff"/><circle cx="58" cy="561" r="20" fill="#C9772E"/><text x="52" y="567" fill="#fff" font-weight="800">4</text><text x="92" y="556" font-weight="800" font-size="18">Hver kveld</text><text x="92" y="578" fill="#5E6B73">Tøm på 2 minutter</text></g>
+<text x="20" y="650" font-size="13" fill="#5E6B73">Myke former, flate geometriske fugler</text>
+</svg>

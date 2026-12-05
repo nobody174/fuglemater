@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" font-family="sans-serif">
+<rect width="360" height="760" fill="#F3F5F1"/>
+<rect width="360" height="64" fill="#0F4D3A"/><text x="20" y="40" fill="#fff" font-size="20" font-weight="700">Fuglemating uten rotter</text>
+<g font-size="15" font-weight="700"><rect x="10" y="74" width="108" height="52" rx="12" fill="#FFD23F"/><text x="38" y="106" fill="#10231B">Handle</text>
+<rect x="126" y="74" width="108" height="52" rx="12" fill="#fff" stroke="#0F4D3A"/><text x="160" y="106" fill="#0F4D3A">Bygg</text>
+<rect x="242" y="74" width="108" height="52" rx="12" fill="#fff" stroke="#0F4D3A"/><text x="270" y="106" fill="#0F4D3A">Kveld</text></g>
+<text x="20" y="160" font-size="14" fill="#4D5B54">Modell</text>
+<rect x="20" y="170" width="156" height="56" rx="12" fill="#0F4D3A"/><text x="36" y="196" fill="#fff" font-size="17" font-weight="700">✓ Budsjett</text><text x="36" y="216" fill="#fff" font-size="13">372 kr · tau</text>
+<rect x="184" y="170" width="156" height="56" rx="12" fill="#fff" stroke="#0F4D3A" stroke-width="2"/><text x="200" y="196" fill="#0F4D3A" font-size="17" font-weight="700">Vanlig</text><text x="200" y="216" fill="#0F4D3A" font-size="13">590 kr · kjetting</text>
+<text x="20" y="262" font-size="15" font-weight="700" fill="#10231B">BILTEMA TØNSBERG</text>
+<g font-size="18" fill="#10231B">
+<rect x="20" y="272" width="320" height="76" rx="14" fill="#fff"/><rect x="34" y="290" width="40" height="40" rx="8" fill="none" stroke="#0F4D3A" stroke-width="3"/><text x="88" y="306" font-weight="700">2 × Polypropenline</text><text x="88" y="330" font-size="14" fill="#4D5B54">8 mm × 10 m · 25-1623</text><text x="278" y="330" font-weight="700">99,80</text>
+<rect x="20" y="356" width="320" height="76" rx="14" fill="#fff"/><rect x="34" y="374" width="40" height="40" rx="8" fill="#0F4D3A"/><text x="44" y="401" fill="#fff" font-size="22">✓</text><text x="88" y="390" opacity=".45" font-weight="700">2 × Øyeskrue 6×80</text><text x="278" y="414" opacity=".45" font-weight="700">53,80</text>
+<rect x="20" y="440" width="320" height="76" rx="14" fill="#fff"/><rect x="34" y="458" width="40" height="40" rx="8" fill="none" stroke="#0F4D3A" stroke-width="3"/><text x="88" y="474" font-weight="700">2 × Karabinkrok</text><text x="278" y="498" font-weight="700">43,80</text></g>
+<text x="20" y="550" font-size="14" fill="#0F4D3A" font-weight="700">Se varen på biltema.no →</text>
+<rect x="10" y="680" width="340" height="68" rx="16" fill="#10231B"/><text x="28" y="708" fill="#FFD23F" font-size="14" font-weight="700">3 AV 6 I KURVEN</text><text x="28" y="734" fill="#fff" font-size="20" font-weight="700">Sum 372,10 kr</text>
+</svg>

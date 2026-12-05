@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" font-family="Georgia,serif">
+<rect width="360" height="760" fill="#FBF6EA"/>
+<text x="20" y="40" font-size="13" fill="#6B6658" font-family="sans-serif">A · HAGEDAGBOK · handleliste</text>
+<path d="M20 70 q40 -18 80 0 t80 0 t80 0 t80 0" stroke="#3F6B4A" stroke-width="2" fill="none"/>
+<text x="20" y="110" font-size="30" fill="#2B2A24">Handleliste</text>
+<circle cx="300" cy="100" r="22" fill="#F2D27A" stroke="#2B2A24"/><text x="286" y="106" font-size="11" font-family="sans-serif">kjøttmeis</text>
+<rect x="20" y="130" width="320" height="44" rx="22" fill="#fff" stroke="#3F6B4A"/>
+<rect x="24" y="134" width="156" height="36" rx="18" fill="#3F6B4A"/><text x="60" y="158" fill="#FBF6EA" font-size="15" font-family="sans-serif">Budsjett 372</text>
+<text x="210" y="158" fill="#3F6B4A" font-size="15" font-family="sans-serif">Vanlig 590</text>
+<text x="20" y="210" font-size="17" fill="#2B2A24" font-style="italic">Jula — presenninger</text>
+<g font-family="sans-serif" font-size="16" fill="#2B2A24">
+<rect x="20" y="222" width="320" height="64" rx="6" fill="#fff" stroke="#D9CFB8"/><rect x="34" y="238" width="32" height="32" rx="6" fill="none" stroke="#3F6B4A" stroke-width="2"/><text x="80" y="252">Presenning 3 × 2 m</text><text x="80" y="274" font-size="13" fill="#6B6658">art. 020902</text><text x="282" y="262">99,90</text>
+<rect x="20" y="294" width="320" height="64" rx="6" fill="#fff" stroke="#D9CFB8"/><rect x="34" y="310" width="32" height="32" rx="6" fill="#3F6B4A"/><text x="80" y="324" opacity=".5">Presenning 2 × 1,5 m</text><text x="282" y="334" opacity=".5">29,90</text></g>
+<text x="20" y="394" font-size="17" fill="#2B2A24" font-style="italic">Biltema Tønsberg</text>
+<g font-family="sans-serif" font-size="16" fill="#2B2A24">
+<rect x="20" y="406" width="320" height="64" rx="6" fill="#fff" stroke="#D9CFB8"/><rect x="34" y="422" width="32" height="32" rx="6" fill="none" stroke="#3F6B4A" stroke-width="2"/><text x="80" y="436">2 × Polypropenline</text><text x="80" y="458" font-size="13" fill="#6B6658">8 mm × 10 m · 25-1623</text><text x="282" y="446">99,80</text>
+<rect x="20" y="478" width="320" height="64" rx="6" fill="#fff" stroke="#D9CFB8"/><rect x="34" y="494" width="32" height="32" rx="6" fill="none" stroke="#3F6B4A" stroke-width="2"/><text x="80" y="516">2 × Øyeskrue …</text></g>
+<rect x="0" y="680" width="360" height="80" fill="#3F6B4A"/><text x="20" y="716" fill="#FBF6EA" font-size="15" font-family="sans-serif">2 av 6 krysset av</text><text x="20" y="742" fill="#FBF6EA" font-size="22">Sum 372,10 kr</text>
+<text x="230" y="740" fill="#FBF6EA" font-size="12" font-family="sans-serif">håndtegnet stil</text>
+</svg>
