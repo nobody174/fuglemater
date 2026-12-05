@@ -283,7 +283,9 @@
     var d = new Date(), m = d.getMonth(), day = d.getDate();
     var today = d.getFullYear() + "-" + (m + 1) + "-" + day;
     if (!gift || !(m === 11 || (m === 0 && day <= 6))) return;
-    if (navigator.webdriver || store.get("fm-gift") === today) return;
+    // "?gave" in the URL always shows the gift (for testing and showing it off).
+    var force = /[?&]gave\b/.test(location.search);
+    if (!force && (navigator.webdriver || store.get("fm-gift") === today)) return;
     gift.hidden = false;
     document.documentElement.style.overflow = "hidden";
     var btn = gift.querySelector(".gift__btn");
