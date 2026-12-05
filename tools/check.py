@@ -22,14 +22,14 @@ import sys
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LIVE = ROOT / "index.html"
+LIVE = ROOT / "v1" / "index.html"  # old page, archived at /v1/ in phase 10
 REDESIGN = ROOT / "redesign" / "index.html"
 WIDTHS = [360, 390, 430, 1280]
 TABS = ["handle", "bygg", "kveld"]
 EXPECTED_TOTALS = {"budsjett": "372,10", "vanlig": "590,10"}
 PRINT_MAX_PAGES = 4
 WEIGHT_MAX_BYTES = 400_000
-LIVE_PATHS = ["index.html", "img", ".nojekyll"]
+LIVE_PATHS = ["v1", ".nojekyll"]  # the archived old page must stay untouched
 
 # Browser-side helpers. Kept as one string so every page evaluation shares them.
 JS_HELPERS = r"""
@@ -226,7 +226,7 @@ def run_browser(out_dir, report):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", default="dev")
-    ap.add_argument("--base", default="b27de8a", help="git ref of the last approved live page")
+    ap.add_argument("--base", default="5c4bc1a", help="git ref of the last approved live page")
     args = ap.parse_args()
 
     out_dir = ROOT / "docs" / "screenshots" / f"phase-{args.phase}"

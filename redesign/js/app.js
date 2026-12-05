@@ -273,4 +273,68 @@
     });
   }
   updateBasket();
+
+  // ---------- Christmas music (Dec 1 - Jan 6) ----------
+  // "Glade jul" (Stille Nacht, Gruber 1818, public domain), synthesized as a music box.
+  // Browsers block sound until the first tap, so it starts on the first touch anywhere.
+  (function () {
+    var btn = document.querySelector(".music");
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var d = new Date(), m = d.getMonth(), day = d.getDate();
+    if (!btn || !AC || !(m === 11 || (m === 0 && day <= 6))) return;
+    btn.hidden = false;
+    var MIDI = { C4: 60, D4: 62, E4: 64, F4: 65, G4: 67, A4: 69, B4: 71, C5: 72, D5: 74, E5: 76, F5: 77 };
+    var tune = "G4 3 A4 1 G4 2 E4 6 G4 3 A4 1 G4 2 E4 6 D5 4 D5 2 B4 6 C5 4 C5 2 G4 6 " +
+      "A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 " +
+      "D5 4 D5 2 F5 3 D5 1 B4 2 C5 6 E5 6 C5 3 G4 1 E4 2 G4 3 F4 1 D4 2 C4 12";
+    var notes = [], parts = tune.split(" ");
+    for (var i = 0; i < parts.length; i += 2) notes.push([MIDI[parts[i]], +parts[i + 1]]);
+    var EIGHTH = 0.3, ctx = null, gain = null, timer = null, playing = false;
+
+    function tone(midi, at, len) {
+      var f = 440 * Math.pow(2, (midi - 69) / 12);
+      [[1, 0.5], [2, 0.18], [3, 0.06]].forEach(function (h) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = f * h[0];
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(h[1], at + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + Math.max(len, 0.6) + 0.8);
+        o.connect(g); g.connect(gain);
+        o.start(at); o.stop(at + Math.max(len, 0.6) + 0.9);
+      });
+    }
+    function loop() {
+      var t = ctx.currentTime + 0.1;
+      notes.forEach(function (n) { tone(n[0], t, n[1] * EIGHTH); t += n[1] * EIGHTH; });
+      var total = notes.reduce(function (a, n) { return a + n[1]; }, 0) * EIGHTH;
+      timer = setTimeout(loop, (total + 2) * 1000);
+    }
+    function start() {
+      if (!ctx) { ctx = new AC(); gain = ctx.createGain(); gain.gain.value = 0.25; gain.connect(ctx.destination); }
+      ctx.resume(); playing = true; loop(); setUi();
+    }
+    function stop() {
+      playing = false; clearTimeout(timer);
+      if (ctx) { ctx.close(); ctx = null; }
+      setUi();
+    }
+    function setUi() {
+      btn.setAttribute("aria-pressed", playing ? "true" : "false");
+      btn.setAttribute("aria-label", playing ? "Stopp julemusikken" : "Spill julemusikk");
+      btn.classList.toggle("is-on", playing);
+    }
+    setUi();
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (playing) { stop(); store.set("fm-music", "off"); } else { start(); store.set("fm-music", "on"); }
+    });
+    if (store.get("fm-music") !== "off") {
+      var first = function (e) {
+        document.removeEventListener("pointerdown", first, true);
+        if (e.target.closest && e.target.closest(".music")) return;
+        if (!playing) start();
+      };
+      document.addEventListener("pointerdown", first, true);
+    }
+  })();
 })();
