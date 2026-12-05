@@ -39,3 +39,5 @@
 ## Phase 7
 - [ ] Evening: open the link (or #kveld), tap "Tømt i kveld": it shows the time. Next day it is reset by itself.
 - [ ] Choose Ferdig: Kveld shows the 3-step routine for ready-made collectors.
+
+- Phase 8: print from iPhone (Del → Skriv ut) with a model chosen; expect 4 A4 pages (Ferdig 2).

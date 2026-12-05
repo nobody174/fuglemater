@@ -12,8 +12,8 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 | 4 | Bygg | done (owner OK 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 9 p · weight ~700 kB · html 0 |
 | 5 | Diagrams | done (owner approved facts, viewer, plan layout 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 13 p · weight ~740 kB · html 0 |
 | 6 | Birds and art | done (owner OK 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 13 p · weight OK (< 400 kB) · html 0 |
-| 7 | Kveld | waiting for real-world test | gating 0 · tap 0 · text 0 · contrast 0 · print 14 p · weight OK · html 0 |
-| 8 | Print | not started | |
+| 7 | Kveld | done (owner OK 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 14 p · weight OK · html 0 |
+| 8 | Print | done, waiting for owner print test | gating 0 · tap 0 · text 0 · contrast 0 · print 4 p per model (Ferdig 2, no model chosen 6) · weight ok · html 0 |
 | 9 | Polish and real-device round | not started | |
 | 10 | Swap (only when owner asks) | not started | |
 

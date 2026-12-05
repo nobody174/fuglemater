@@ -42,3 +42,9 @@
 
 ## Phase 7 — 2026-12-05
 - Kveld: daily "Tømt i kveld" button with time stamp; routine and reminders follow the chosen model (Ferdig variant); card types for info, warning and danger.
+
+## Phase 8 — 2026-12-05
+- Print stylesheet: A4, tabs/model buttons/basket/buttons/links/illustrations hidden, empty ☐ boxes on shopping rows, article numbers kept as text, diagrams max 5.5 cm and never split, only the chosen model prints.
+- Result: Budsjett 4 pages, Vanlig 4, Ferdig 2; all models (none chosen) 6.
+- Fixed: page content printed blank because of the screen fade-in; animations are off in print.
+- Cache-busting bumped to v=12. PDFs in `docs/screenshots/phase-8/`.
