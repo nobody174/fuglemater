@@ -29,3 +29,5 @@
 - [ ] Owner: are the facts right? 1 m from the house wall; corner heights A 1,30 / B, D 1,20 / C 1,10; bucket by C.
 - [ ] Owner: does the 4-step knot drawing match how you tie a bowline (pålestikk)? If not, describe or send a photo.
 - [ ] On the iPhone, every label in every drawing can be read without zooming; "Åpne stort" opens the drawing.
+- [ ] "Vis stort" fills the screen on the same page; ✕ takes you back to the same place.
+- [ ] Plan drawing: post, door and windows are where they really are.

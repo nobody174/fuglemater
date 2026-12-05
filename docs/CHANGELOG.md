@@ -33,3 +33,5 @@
 ## Phase 5 — 2026-12-05
 - Redrew plan, side, wind and knot diagrams and added a chain diagram as SVG with live text (`tools/diagrams.py`); "Åpne stort" link per figure.
 - Wall risk zone corrected to 1 m.
+- Owner feedback: "Vis stort" opens the drawing full screen on the same page with a ✕ to close (also Escape / tap outside); no new tab.
+- Owner feedback: plan drawing corrected — post in the south-east corner where the open sides meet; house wall (west) has one short tall window at the far south; north wall has the terrace door far west and a large window over the rest.

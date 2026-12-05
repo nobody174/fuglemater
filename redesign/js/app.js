@@ -153,6 +153,46 @@
 
   setModel(store.get("fm-model"));
 
+  // ---------- Full-screen diagram viewer (no new tab) ----------
+  var viewer = document.createElement("div");
+  viewer.className = "viewer";
+  viewer.hidden = true;
+  viewer.setAttribute("role", "dialog");
+  viewer.setAttribute("aria-modal", "true");
+  viewer.setAttribute("aria-label", "Tegning i fullskjerm");
+  viewer.innerHTML = '<button type="button" class="viewer__close" aria-label="Lukk">✕</button>';
+  document.body.appendChild(viewer);
+  var viewerClose = viewer.querySelector(".viewer__close");
+  var lastOpener = null;
+
+  function closeViewer() {
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    var old = viewer.querySelector(".dg");
+    if (old) old.remove();
+    document.body.classList.remove("viewer-open");
+    if (lastOpener) lastOpener.focus();
+  }
+
+  document.querySelectorAll(".figure__open").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var svg = a.closest(".figure").querySelector(".dg");
+      if (!svg) return;
+      e.preventDefault();
+      lastOpener = a;
+      var copy = svg.cloneNode(true);
+      copy.removeAttribute("aria-labelledby");
+      copy.setAttribute("aria-label", svg.querySelector("title").textContent);
+      viewer.appendChild(copy);
+      viewer.hidden = false;
+      document.body.classList.add("viewer-open");
+      viewerClose.focus();
+    });
+  });
+  viewerClose.addEventListener("click", closeViewer);
+  viewer.addEventListener("click", function (e) { if (e.target === viewer) closeViewer(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeViewer(); });
+
   // ---------- Printing: open every disclosure, restore afterwards ----------
   var closedForPrint = [];
   window.addEventListener("beforeprint", function () {

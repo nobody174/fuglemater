@@ -31,7 +31,7 @@ STANDALONE_CSS = """
 .corner-c{fill:#F7E3B8;stroke:#A8322A;stroke-width:3.5}.feeder{fill:#F7E3B8;stroke:#2F5D50;stroke-width:2.5}
 .seed{fill:#8A5A2B}.weight{fill:#E9A23B;stroke:#1E2A33;stroke-width:2}.pipe{fill:#FFFFFF;stroke:#2F5D50;stroke-width:3}
 .bucket{fill:none;stroke:#2F5D50;stroke-width:2.5;stroke-dasharray:5 4}.ground{stroke:#1E2A33;stroke-width:4}
-.arrow{fill:#1E2A33}.metal{fill:none;stroke:#5E6B73;stroke-width:3.5;stroke-linecap:round}
+.arrow{fill:#1E2A33}.glass{fill:#DCE6EC;stroke:#3E6A8A;stroke-width:2}.opening{fill:#F7E3B8;stroke:#1E2A33;stroke-width:2}.post{fill:#5E6B73}.open-edge{stroke:#5E6B73;stroke-width:2;stroke-dasharray:2 6;fill:none}.metal{fill:none;stroke:#5E6B73;stroke-width:3.5;stroke-linecap:round}
 text{font-family:-apple-system,system-ui,"Segoe UI",sans-serif;font-size:18px;fill:#1E2A33}
 .t-b{font-weight:700}.t-m{fill:#5E6B73}.t-d{fill:#A8322A;font-weight:700}.t-c{font-weight:700;text-anchor:middle;dominant-baseline:central}
 .t-mid{text-anchor:middle}.t-end{text-anchor:end}
@@ -49,25 +49,35 @@ def corner(x, y, letter, quick=False):
 
 
 def plan():
-    # Seen from above. Walls top and left, 1 m risk zone along the house wall, post on the right.
-    b = '<rect class="dg-bg" width="360" height="440"/>'
-    b += '<rect class="wall" x="0" y="0" width="360" height="26"/><text class="t-m t-mid" x="200" y="19">VEGG</text>'
-    b += '<rect class="wall" x="0" y="0" width="26" height="380"/>'
-    b += '<text class="t-m t-mid" transform="translate(19 230) rotate(-90)">VEGG (HUS)</text>'
-    b += '<rect class="zone" x="26" y="26" width="64" height="354"/>'
-    b += '<text class="t-d t-mid" x="58" y="56">1 m</text>'
-    # Tarp 3 x 2 m: 3 m runs top-down here so the drawing fits a phone.
+    # Seen from above, north up. House wall on the west (left), second wall on the north (top),
+    # the post in the open south-east corner. 1 m risk zone along the house wall.
+    b = '<rect class="dg-bg" width="360" height="450"/>'
+    # North wall: terrace door far west, large window over most of the rest.
+    b += '<rect class="wall" x="0" y="0" width="360" height="30"/>'
+    b += '<rect class="opening" x="34" y="6" width="62" height="18"/><text class="t-mid" x="65" y="21">dør</text>'
+    b += '<rect class="glass" x="104" y="6" width="248" height="18"/><text class="t-mid" x="228" y="21">vindu</text>'
+    # West (house) wall: one short, tall window at the far south.
+    b += '<rect class="wall" x="0" y="0" width="30" height="400"/>'
+    b += '<rect class="glass" x="6" y="322" width="18" height="70"/>'
+    b += '<text class="t-mid" transform="translate(21 160) rotate(-90)">VEGG (HUS)</text>'
+    b += '<text class="t-mid" transform="translate(21 357) rotate(-90)">vindu</text>'
+    b += '<rect class="zone" x="30" y="30" width="62" height="370"/>'
+    b += '<text class="t-d t-mid" x="61" y="58">1 m</text>'
+    # Tarp 3 x 2 m: 3 m runs north-south here so the drawing fits a phone.
     b += '<rect class="tarp" x="112" y="92" width="172" height="250"/>'
     b += '<text class="t-b t-mid" x="198" y="210">Presenning</text><text class="t-b t-mid" x="198" y="232">3 × 2 m</text>'
     for cx, cy in [(160, 140), (240, 140), (160, 290), (240, 290)]:
         b += f'<circle class="feeder" cx="{cx}" cy="{cy}" r="14"/><text class="t-c" x="{cx}" y="{cy}">M</text>'
     b += corner(112, 92, "A") + corner(284, 92, "B") + corner(112, 342, "D") + corner(284, 342, "C", quick=True)
-    b += '<text x="132" y="74">A 1,30 m</text><text class="t-end" x="300" y="74">B 1,20 m</text>'
+    b += '<text x="132" y="72">A 1,30 m</text><text class="t-end" x="300" y="72">B 1,20 m</text>'
     b += '<text x="98" y="376">D 1,20</text><text class="t-b t-end" x="300" y="376">C 1,10</text>'
     b += '<rect class="bucket" x="296" y="270" width="58" height="36" rx="6"/><text class="t-mid" x="325" y="294">bøtte</text>'
-    b += '<circle class="pipe" cx="338" cy="140" r="12"/><text class="t-m t-end" x="352" y="176">stolpe</text>'
-    b += '<text class="t-m t-mid" x="300" y="434">ÅPEN SIDE</text>'
-    return svg("plan", 440, "Presenningen sett ovenfra med hjørnehøyder, materne, bøtta og 1 meter fra veggen", b)
+    # Post in the fourth corner (south-east), where the two open sides meet.
+    b += '<rect class="post" x="326" y="404" width="26" height="26" rx="4"/>'
+    b += '<text class="t-m t-end" x="318" y="424">stolpe</text>'
+    b += '<path class="open-edge" d="M30 417H318M339 30V396"/>'
+    b += '<text class="t-m t-mid" x="170" y="444">ÅPEN SIDE</text>'
+    return svg("plan", 450, "Presenningen sett ovenfra: husvegg mot vest med vindu i sør, vegg mot nord med terrassedør og stort vindu, stolpe i sørøst-hjørnet, 1 meter fra husveggen", b)
 
 
 def side():

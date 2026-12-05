@@ -766,6 +766,10 @@ ol.steps li.step:has(.step__done input:checked)::before {
 .dg .bucket { fill: none; stroke: var(--c-primary); stroke-width: 2.5; stroke-dasharray: 5 4; }
 .dg .ground { stroke: var(--c-text); stroke-width: 4; }
 .dg .arrow { fill: var(--c-text); }
+.dg .glass { fill: var(--c-sky); stroke: var(--c-link); stroke-width: 2; }
+.dg .opening { fill: var(--c-sun); stroke: var(--c-text); stroke-width: 2; }
+.dg .post { fill: var(--c-muted); }
+.dg .open-edge { stroke: var(--c-muted); stroke-width: 2; stroke-dasharray: 2 6; fill: none; }
 .dg .metal { fill: none; stroke: var(--c-muted); stroke-width: 3.5; stroke-linecap: round; }
 .dg text { font-family: var(--font); font-size: 18px; fill: var(--c-text); }
 .dg .t-b { font-weight: 700; }
@@ -780,4 +784,45 @@ ol.steps li.step:has(.step__done input:checked)::before {
   align-items: center;
   min-height: var(--tap);
   margin-top: var(--s-2);
+}
+
+/* ---------- Full-screen diagram viewer ---------- */
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--tap-row) + var(--s-4)) var(--s-2) var(--s-4);
+  background: var(--c-card);
+}
+
+.viewer[hidden] {
+  display: none;
+}
+
+.viewer .dg {
+  max-height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
+.viewer__close {
+  position: absolute;
+  top: calc(var(--s-3) + env(safe-area-inset-top));
+  right: var(--s-3);
+  width: var(--tap-row);
+  height: var(--tap-row);
+  border-radius: 50%;
+  border: var(--border) solid var(--c-text);
+  background: var(--c-sun);
+  color: var(--c-text);
+  font: var(--t-h2);
+  cursor: pointer;
+}
+
+body.viewer-open {
+  overflow: hidden;
 }
