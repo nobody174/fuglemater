@@ -826,3 +826,31 @@ ol.steps li.step:has(.step__done input:checked)::before {
 body.viewer-open {
   overflow: hidden;
 }
+
+/* ---------- Birds and illustrations ---------- */
+
+.title-bird {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.title-bird img {
+  flex: none;
+  width: var(--header-bird);
+  height: auto;
+  margin: 0;
+  background: none;
+}
+
+.panel > .title-bird h2 {
+  scroll-margin-top: calc(var(--tap-row) + var(--s-5));
+}
+
+.why img,
+img.spot {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-md);
+}

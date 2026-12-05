@@ -31,3 +31,7 @@
 - [ ] On the iPhone, every label in every drawing can be read without zooming; "Åpne stort" opens the drawing.
 - [ ] "Vis stort" fills the screen on the same page; ✕ takes you back to the same place.
 - [ ] Plan drawing: post, door and windows are where they really are.
+
+## Phase 6
+- [ ] Owner: do the three birds look right and friendly? Header (kjøttmeis), Bygg (blåmeis), Kveld (grønnfink).
+- [ ] "Hvorfor gjør vi dette?" picture and the evening picture explain the idea at a glance.

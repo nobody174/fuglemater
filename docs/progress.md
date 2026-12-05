@@ -10,8 +10,8 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 | 2 | Shell and tabs | done (owner tested 2026-12-05; cache fix, collapsible groups, 3rd model added) | gating 0 · tap 11 · text 0 · contrast 0 · print 7 p · weight ~690 kB · html 11 |
 | 3 | Handle | done (owner OK 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 8 p · weight ~700 kB · html 0 |
 | 4 | Bygg | done (owner OK 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 9 p · weight ~700 kB · html 0 |
-| 5 | Diagrams | waiting for owner approval of facts + real-world test | gating 0 · tap 0 · text 0 · contrast 0 · print 13 p · weight ~740 kB · html 0 |
-| 6 | Birds and art | not started | |
+| 5 | Diagrams | done (owner approved facts, viewer, plan layout 2026-12-05) | gating 0 · tap 0 · text 0 · contrast 0 · print 13 p · weight ~740 kB · html 0 |
+| 6 | Birds and art | waiting for owner approval of the birds | gating 0 · tap 0 · text 0 · contrast 0 · print 13 p · weight OK (< 400 kB) · html 0 |
 | 7 | Kveld | not started | |
 | 8 | Print | not started | |
 | 9 | Polish and real-device round | not started | |
@@ -61,3 +61,8 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 - Knot and chain figures moved out of step 4 to full-width figures after the steps (labels were < 16 px inside the step).
 - Old PNGs still used only for "Hvorfor" (illustrasjon.png, phase 6). Weight drops when it is replaced.
 - Print 9 → 13 pages (taller portrait diagrams). Phase 8 limits figure height in print.
+
+## Phase 6 notes
+- `tools/birds.py` draws three hand-drawn style birds (kjøttmeis, blåmeis, grønnfink), the "Hvorfor" hero and the evening spot illustration as SVG (ink lines with a light wobble filter, palette fills). No generated or copied art; cost 0 kr.
+- Birds: kjøttmeis in the header, blåmeis by "Bygging", grønnfink by "Tre ting å huske" (max one per screen besides the header).
+- No file from the old `img/` folder is used any more; weight finding cleared.

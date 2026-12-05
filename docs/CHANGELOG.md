@@ -35,3 +35,7 @@
 - Wall risk zone corrected to 1 m.
 - Owner feedback: "Vis stort" opens the drawing full screen on the same page with a ✕ to close (also Escape / tap outside); no new tab.
 - Owner feedback: plan drawing corrected — post in the south-east corner where the open sides meet; house wall (west) has one short tall window at the far south; north wall has the terrace door far west and a large window over the rest.
+
+## Phase 6 — 2026-12-05
+- Hand-drawn style birds (kjøttmeis, blåmeis, grønnfink), new "Hvorfor" veranda illustration and evening spot illustration (`tools/birds.py`).
+- Removed the placeholder bird and the last references to the old PNGs.
