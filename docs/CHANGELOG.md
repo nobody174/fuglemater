@@ -61,3 +61,8 @@
 - Swap: the redesign is now `index.html` at the main URL (same address, QR code unchanged). Old page moved to `/v1/` with its `img/`.
 - `/redesign/` is kept as the working copy for the check tool; root files are copies of it.
 - Undo: `git revert` this commit.
+
+## Christmas music — 2026-12-05
+- "Glade jul" (Stille Nacht, Gruber 1818, public domain) played as a synthesized music box (Web Audio, no file, no external host). Active Dec 1 – Jan 6 only.
+- Starts on the first tap anywhere (browsers block sound before a tap). Round ♪ button top right stops and starts it; "off" is remembered.
+- check.py now guards the archived old page at `/v1/` (base 5c4bc1a) instead of the root.

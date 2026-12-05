@@ -12,3 +12,4 @@
 - Owner to confirm rope lengths (from the old page): A 170, B/D 180, C 160 cm. A hangs highest, so its rope should be shortest and C longest (chain lengths already follow that: A 100, B/D 110, C 120).
 
 - After swap: root and `/redesign/` are duplicates. Either point check.py at the root and make `/redesign/` a redirect, or copy redesign → root on each change.
+- Rope/chain lengths: owner says dad measures on site anyway; numbers stay as they are.
