@@ -400,8 +400,12 @@
       var len = song(ctx.currentTime + 0.1);
       timer = setTimeout(loop, (len + 1.2) * 1000);
     }
-    function start() {
-      if (playing) return;
+    // Real recording first (US Army Chorus, "Silent Night", public domain US government work);
+    // the synthesized music box is the fallback if the file cannot play.
+    var rec = new Audio("audio/glade-jul.m4a");
+    rec.loop = true; rec.preload = "none"; rec.volume = 0.8;
+    var useRec = true;
+    function startSynth() {
       if (!ctx) {
         ctx = new AC();
         out = ctx.createGain(); out.gain.value = 0.5;
@@ -409,10 +413,19 @@
         noise = ctx.createBuffer(1, ctx.sampleRate * 0.2, ctx.sampleRate);
         var dta = noise.getChannelData(0); for (var i = 0; i < dta.length; i++) dta[i] = Math.random() * 2 - 1;
       }
-      ctx.resume(); playing = true; loop(); setUi();
+      ctx.resume(); loop();
+    }
+    function start() {
+      if (playing) return;
+      playing = true; setUi();
+      if (useRec) {
+        var p = rec.play();
+        if (p && p.catch) p.catch(function () { useRec = false; if (playing) startSynth(); });
+      } else startSynth();
     }
     function stop() {
       playing = false; clearTimeout(timer);
+      rec.pause();
       if (ctx) { ctx.close(); ctx = null; }
       setUi();
     }

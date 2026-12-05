@@ -75,3 +75,7 @@
 ## Music fix and new arrangement — 2026-12-05
 - Fix: music did not start from the gift on iPhone (it listened to `pointerdown`, which iOS does not accept for audio). Now the gift's `click` starts it directly; fallback is the first click anywhere.
 - New arrangement: FM bell melody, sine bass on beats 1 and 4, chord plucks, sleigh bells on every eighth, faster tempo (0.2 s per eighth), compressor on the output.
+
+## Real recording — 2026-12-05
+- Music now plays a real choir recording: "Silent Night" by the United States Army Chorus (public domain, US government work), `audio/glade-jul.m4a` (1.2 MB, 2:30, loops). Credits in `audio/CREDITS.md`.
+- The synthesized music box stays as fallback if the file cannot play.
