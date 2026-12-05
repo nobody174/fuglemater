@@ -17,13 +17,17 @@ import json
 import pathlib
 import re
 import subprocess
+import tempfile
+import shutil
+import pathlib
 import sys
 
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIVE = ROOT / "v1" / "index.html"  # old page, archived at /v1/ in phase 10
-REDESIGN = ROOT / "redesign" / "index.html"
+REDESIGN = ROOT / "index.html"  # the live page is the single source since the swap (phase 10)
+PAGE_DIRS = ["css", "js", "fonts", "img"]  # audio loads only on tap, so it is not counted
 WIDTHS = [360, 390, 430, 1280]
 TABS = ["handle", "bygg", "kveld"]
 EXPECTED_TOTALS = {"budsjett": "372,10", "vanlig": "590,10"}
@@ -131,7 +135,9 @@ def check_live_untouched(base, errors):
 
 
 def check_html(errors):
-    r = subprocess.run(["html5validator", "--root", str(REDESIGN.parent), "--match", "index.html"],
+    tmp = pathlib.Path(tempfile.mkdtemp())  # validate only the live page, not /v1/ or /redesign/
+    shutil.copy(REDESIGN, tmp / "index.html")
+    r = subprocess.run(["html5validator", "--root", str(tmp), "--match", "index.html"],
                        capture_output=True, text=True)
     if r.returncode != 0:
         errors.extend([l for l in (r.stdout + r.stderr).splitlines()
@@ -169,8 +175,9 @@ def run_browser(out_dir, report):
                 if not r.startswith("file://") and not r.startswith("data:"):
                     report["external_hosts"].append(r)
             if width == 390:
-                size = sum(f.stat().st_size for f in REDESIGN.parent.rglob("*")
-                           if f.is_file() and f.suffix in {".html", ".css", ".js", ".svg", ".webp", ".png", ".jpg", ".woff2"})
+                size = REDESIGN.stat().st_size + sum(
+                    f.stat().st_size for d in PAGE_DIRS for f in (ROOT / d).rglob("*")
+                    if f.is_file() and f.suffix in {".css", ".js", ".svg", ".webp", ".png", ".jpg", ".woff2"})
                 # Phase 0 still borrows ../img; count those files too while referenced.
                 html = REDESIGN.read_text()
                 for ref in set(re.findall(r'src="\.\./([^"]+)"', html)):

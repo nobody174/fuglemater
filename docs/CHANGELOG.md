@@ -80,3 +80,9 @@
 - Music now plays a real choir recording: "Silent Night" by the United States Army Chorus (public domain, US government work), `audio/glade-jul.m4a` (1.2 MB, 2:30, loops). Credits in `audio/CREDITS.md`.
 - The synthesized music box stays as fallback if the file cannot play.
 - Fix: opening the gift always starts the music, even if it was switched off earlier with ♪ (owner found it did not start on iPhone).
+
+## Housekeeping — 2026-12-05
+- The root `index.html` (+ css, js, fonts, img, audio) is now the only copy. `/redesign/` is a redirect to the main page so old links still work.
+- Tools point at the root: `check.py` (page, weight = page + css/js/fonts/img, HTML check on the live page only), `diagrams.py`, `birds.py`.
+- Fyndiq 12,5" tray price: 384 kr (counts in the basket).
+- Christmas gift and music stay; they switch off by themselves after 6 January.

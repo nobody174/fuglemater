@@ -2,9 +2,9 @@
 """Source of truth for the redesign's technical diagrams.
 
 Writes each diagram twice:
-- inline into redesign/index.html between <!--dg:NAME--> and <!--/dg:NAME--> markers,
+- inline into index.html between <!--dg:NAME--> and <!--/dg:NAME--> markers,
   styled by the .dg rules in css/base.css (tokens, page font);
-- as a standalone file redesign/img/diagram-NAME.svg (hex colours, system font),
+- as a standalone file img/diagram-NAME.svg (hex colours, system font),
   used for the "Åpne stort" full-screen link and for print fallback.
 
 Labels are real <text> so they stay sharp and readable. Every viewBox is 360 units wide;
@@ -16,8 +16,8 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-HTML = ROOT / "redesign" / "index.html"
-IMG = ROOT / "redesign" / "img"
+HTML = ROOT / "index.html"
+IMG = ROOT / "img"
 
 # Standalone fallback colours (mirror of css/tokens.css).
 STANDALONE_CSS = """

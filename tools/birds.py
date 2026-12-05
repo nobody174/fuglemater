@@ -2,13 +2,13 @@
 """Hand-drawn style birds and illustrations for the redesign (direction A style, C palette).
 
 Ink lines in the text colour with a light turbulence filter for a hand-drawn wobble,
-flat fills from the palette plus natural plumage colours. Writes redesign/img/*.svg.
+flat fills from the palette plus natural plumage colours. Writes img/*.svg.
 
 Usage: python3 tools/birds.py
 """
 import pathlib
 
-IMG = pathlib.Path(__file__).resolve().parent.parent / "redesign" / "img"
+IMG = pathlib.Path(__file__).resolve().parent.parent / "img"
 INK = "#1E2A33"
 
 WOBBLE = ('<defs><filter id="w" x="-5%" y="-5%" width="110%" height="110%">'
