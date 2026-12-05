@@ -5,3 +5,4 @@
 - Phase 9: run checks in WebKit if it can be installed; otherwise rely on iPhone tests.
 - Check tool: totals check activates when the page exposes `[data-total]` (phase 3); adjust selectors then.
 - Every phase: bump `?v=N` on the CSS/JS links in `redesign/index.html` (GitHub Pages caches files ~10 min; phones otherwise mix old CSS with new HTML). Found by owner on iPhone in phase 2.
+- Phase 3: model "ferdig" must show only the Fyndiq group (hide Jula and Biltema lists) and Bygg must say no build is needed except hanging from one hook per feeder. Price of the large Fyndiq tray is unknown (Fyndiq blocked fetching) — owner to fill in.

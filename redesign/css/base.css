@@ -443,6 +443,10 @@ main img {
   transition: transform var(--m-fast), background-color var(--m-fast);
 }
 
+.model__btn--wide {
+  grid-column: 1 / -1;
+}
+
 .model__btn:active {
   transform: scale(0.98);
 }
