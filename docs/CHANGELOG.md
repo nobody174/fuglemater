@@ -10,3 +10,9 @@
 - Self-hosted Atkinson Hyperlegible 400/700 WOFF2 with `fonts/OFL.txt`.
 - Sky header with sun and a placeholder great tit; icon sprite `img/icons.svg`.
 - Checkboxes 40 px with full-row tap area; nav pills 44 px.
+
+## Phase 2 — 2026-12-05
+- Replaced the 7-pill nav with three task tabs (Handle, Bygg, Kveld) and tab panels; hash links and saved tab.
+- Model choice (Budsjett / Vanlig) as two large toggle buttons, saved per device.
+- Moved Hvorfor into a disclosure in Handle; Vind into Bygg; Tre ting å huske, Hver kveld and Rotter into Kveld.
+- Added `js/app.js`; inline icon sprite.

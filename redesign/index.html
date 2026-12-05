@@ -10,6 +10,16 @@
 <link rel="stylesheet" href="css/base.css">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- 24px line icons, stroke set by .icon class (2.5px, round caps). -->
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l4-6 4 6"/><path d="M9 13v4M15 13v4"/></symbol>
+  <symbol id="i-drill" viewBox="0 0 24 24"><path d="M3 6h11v6H3z"/><path d="M14 8h4l3 1-3 1h-4"/><path d="M6 12l-1 8h4l1-8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M15 3a7 7 0 1 0 6 10 6 6 0 0 1-6-10z"/><path d="M4 15h8l-1 6H5z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v6H4V6h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+</svg>
 <header class="sky-header">
 <div class="sky-header__sun" aria-hidden="true"></div>
 <div class="sky-header__inner">
@@ -18,24 +28,31 @@
 <img class="sky-header__bird" src="img/bird-placeholder.svg" width="120" height="100" alt="">
 </div>
 </header>
-<nav>
-<a href="#hvorfor">Hvorfor</a><a href="#modell">Velg modell</a><a href="#liste">Handleliste</a><a href="#bygg">Bygging</a><a href="#vind">Vind</a><a href="#rutine">Hver kveld</a><a href="#rotter">Rotter</a>
-</nav>
+<div class="tabs" role="tablist" aria-label="Velg oppgave">
+<a class="tab" role="tab" id="tab-handle" href="#handle" aria-controls="handle" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-basket"></use></svg>Handle</a><a class="tab" role="tab" id="tab-bygg" href="#bygg" aria-controls="bygg" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-drill"></use></svg>Bygg</a><a class="tab" role="tab" id="tab-kveld" href="#kveld" aria-controls="kveld" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>Kveld</a>
+</div>
 <main>
 
-<h2 id="hvorfor">Hvorfor</h2>
-<div class="card">
+<section class="model" id="modell" aria-labelledby="modell-h">
+<h2 id="modell-h">Velg modell</h2>
+<p class="note">Samme presenning, to måter å henge den på. Priser inkl. mva., uten frakt. Sist sjekket 29.11.2026.</p>
+<div class="model__choices">
+<button type="button" class="model__btn" data-model="budsjett" aria-pressed="false"><span class="model__name">Budsjett <span class="price">372 kr</span></span><span class="model__desc">Tau og en enkel knute. Antakelig stillere i vind.</span></button>
+<button type="button" class="model__btn" data-model="vanlig" aria-pressed="false"><span class="model__name">Vanlig <span class="price">590 kr</span></span><span class="model__desc">Kjetting og kroker. Justeres ved å hekte i et annet ledd. Kan klirre litt i vind.</span></button>
+</div>
+</section>
+
+<section class="panel" id="handle" role="tabpanel" aria-labelledby="tab-handle">
+<h2>Handleliste</h2>
+<details class="card why">
+<summary id="hvorfor">Hvorfor gjør vi dette?</summary>
+<div>
 <p>Frø og skall faller ned når fuglene spiser. Restene ligger natten over, og mus og rotter kommer.</p>
 <p><b>Løsningen:</b> en presenning henger fritt fra takbjelkene under materne. Frøene lander på den. Hver kveld løsner du ett hjørne og tømmer den i en bøtte.</p>
 </div>
 <img src="../img/illustrasjon.png" alt="Presenning under fuglemater">
+</details>
 
-<h2 id="modell">Velg modell</h2>
-<p>Samme presenning, to måter å henge den på. Priser inkl. mva., uten frakt. Sist sjekket 29.11.2026.</p>
-<div class="card"><h3>Budsjett <span class="price">372 kr</span></h3><p>Tau og en enkel knute. Antakelig stillere i vind.</p></div>
-<div class="card"><h3>Vanlig <span class="price">590 kr</span></h3><p>Kjetting og kroker. Justeres ved å hekte i et annet ledd. Kan klirre litt i vind.</p></div>
-
-<h2 id="liste">Handleliste</h2>
 <p class="note">Trykk på ruten for å krysse av. Trykk på navnet for å se varen i nettbutikken.</p>
 
 <h3>Presenninger, begge modeller (Jula)</h3>
@@ -72,7 +89,10 @@
 <h3>Alternativ: ferdig oppsamler per mater</h3>
 <div class="card"><p>Fyndiq, rund 61 cm med 10 cm kant, ca. 182 kr. Henger i seks tau fra én krok. Passer til mater med bur og nøtteautomat, ikke til åpent brett eller mater på stativ. Ukjent selger, så kjøp én først.</p></div>
 
-<h2 id="bygg">Bygging, steg for steg</h2>
+</section>
+
+<section class="panel" id="bygg" role="tabpanel" aria-labelledby="tab-bygg">
+<h2>Bygging, steg for steg</h2>
 <h3>Slik henger den, sett ovenfra</h3>
 <img src="../img/plan.png" alt="Tegning av presenning sett ovenfra med hjørnehøyder">
 <p>Hjørnehøyder over gulv: A 1,30 m, B og D 1,20 m, C 1,10 m (lavest). Minst ca. 100 cm over bakken. Hold gjerne 1 m til vegg og rekkverk.</p>
@@ -106,7 +126,7 @@
 <p>Karabinkroken i C hektes i maljen og er hurtigfestet, den løsner du hver kveld.</p>
 </div>
 
-<h2 id="vind">Vind</h2>
+<h3 id="vind">Vind</h3>
 <img src="../img/vind.png" alt="Tiltak mot vind">
 <div class="card">
 <p>Rør i kantene gir vekt og en kant som holder frøene. Motvekt i hvert hjørne, hengende fritt.</p>
@@ -114,7 +134,14 @@
 </div>
 <p class="note">Dette er ikke testet. Prøv det først på det lille teppet.</p>
 
-<h2 id="rutine">Hver kveld: to minutter</h2>
+</section>
+
+<section class="panel" id="kveld" role="tabpanel" aria-labelledby="tab-kveld">
+<h2>Hver kveld</h2>
+<h3 id="husk">Tre ting å huske</h3>
+<div class="card accent"><p><b>1. Heng fritt.</b> Minst ca. 100 cm over bakken, uten kontakt med vegg og bakke.</p><p><b>2. Tøm hver kveld.</b> Løsne C, tøm i bøtte, heng på igjen.</p><p><b>3. Start med det lille.</b> Prøv det lille teppet først.</p></div>
+
+<h3 id="rutine">Hver kveld: to minutter</h3>
 <ol class="steps">
 <li>Sett bøtte under hjørne C.</li>
 <li>Løsne C og løft A, så renner alt i bøtta.</li>
@@ -124,17 +151,13 @@
 <div class="card"><b>Morgen:</b> fyll bare 1–2 dagers mat. <b>Hver uke:</b> vask teppe og bøtte, sjekk tau og festepunkt.</div>
 <p class="note">Frø som blir liggende over natten virker som et åpent fôrbrett. Derfor må teppet tømmes hver kveld.</p>
 
-<h2 id="rotter">Hvis det fortsatt kommer rotter</h2>
+<h3 id="rotter">Hvis det fortsatt kommer rotter</h3>
 <div class="card danger"><ul><li>Pause i fuglemating i minst to uker</li><li>Tett åpninger under verandaen</li><li>Kontakt kommunen eller et skadedyrfirma</li></ul>
 <p class="note">Forebyggende rottegift er ikke tillatt i Norge.</p></div>
 <p class="note">Ikke testet: glatte rørhylser mot klatring, vindtiltakene og hvor stor frøsprutingen blir.</p>
 
-<h2>Tre ting å huske</h2>
-<div class="card accent"><p><b>1. Heng fritt.</b> Minst ca. 100 cm over bakken, uten kontakt med vegg og bakke.</p><p><b>2. Tøm hver kveld.</b> Løsne C, tøm i bøtte, heng på igjen.</p><p><b>3. Start med det lille.</b> Prøv det lille teppet først.</p></div>
-
+</section>
 </main>
-<script>
-try{document.querySelectorAll('input[data-k]').forEach(function(c){var k='fm-'+c.dataset.k;c.checked=localStorage.getItem(k)==='1';c.addEventListener('change',function(){localStorage.setItem(k,c.checked?'1':'0')})})}catch(e){}
-</script>
+<script src="js/app.js"></script>
 </body>
 </html>

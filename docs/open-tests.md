@@ -7,3 +7,8 @@
 ## Phase 1
 - [ ] On your iPhone, open the preview: the font looks clear and calm, the sky header and bird look OK, nothing is cut off at the sides.
 - [ ] Tick a few boxes in the list with a finger (gloves if you have them): easy to hit, the tick is clearly visible.
+
+## Phase 2
+- [ ] Tap Handle, Bygg and Kveld: the right content shows each time, and the page starts at the top.
+- [ ] Tap Budsjett, close Safari, open the link again: Budsjett is still chosen and the same tab is open.
+- [ ] Kveld tab: the model choice is gone and "Tre ting å huske" is the first thing you see.

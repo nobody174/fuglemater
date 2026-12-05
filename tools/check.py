@@ -134,7 +134,8 @@ def check_html(errors):
     r = subprocess.run(["html5validator", "--root", str(REDESIGN.parent), "--match", "index.html"],
                        capture_output=True, text=True)
     if r.returncode != 0:
-        errors.extend([l for l in (r.stdout + r.stderr).splitlines() if l.strip()][:30])
+        errors.extend([l for l in (r.stdout + r.stderr).splitlines()
+                       if l.strip() and not l.startswith("Picked up JAVA_TOOL_OPTIONS")][:30])
 
 
 def run_browser(out_dir, report):

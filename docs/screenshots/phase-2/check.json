@@ -1,0 +1,47 @@
+{
+  "parity": [],
+  "live_untouched": [],
+  "overflow": [],
+  "external_hosts": [],
+  "totals": [],
+  "nojs_content": [],
+  "tap_targets": [
+    "1280/handle: A:Presenning 3 × 2 m, art. 020902 291x24",
+    "1280/handle: A:Presenning 2 × 1,5 m, art. 020905 305x24",
+    "1280/handle: A:2 × Polypropenline 8 mm × 10 m, art. 25-1623 409x24",
+    "1280/handle: A:2 × Øyeskrue 6 × 80 mm, 4 stk., art. 89-861 392x24",
+    "1280/handle: A:2 × Karabinkrok 8 × 80 mm, art. 25-0117 362x24",
+    "1280/handle: A:1 × Plastbøtte med lokk 10 l, art. 47-7604 374x24",
+    "1280/handle: A:2 × Kjetting galvanisert 6 mm × 5 m, art. 25-171 428x24",
+    "1280/handle: A:2 × Øyeskrue 6 × 80 mm, 4 stk., art. 89-861 392x24",
+    "1280/handle: A:2 × S-krok 60 mm, 10 stk., art. 87-0768 354x24",
+    "1280/handle: A:2 × Karabinkrok 8 × 80 mm, art. 25-0117 362x24",
+    "1280/handle: A:1 × Plastbøtte med lokk 10 l, art. 47-7604 374x24"
+  ],
+  "text_size": [],
+  "contrast": [],
+  "print_pages": [
+    "6 pages > 4"
+  ],
+  "weight": [
+    "699582 bytes > 400000"
+  ],
+  "html_validity": [
+    "\"file:/home/claude/fuglemater/redesign/index.html\":60.56-60.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":61.56-61.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":67.56-67.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":68.56-68.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":69.56-69.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":70.56-70.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":76.56-76.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":77.56-77.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":78.56-78.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":79.56-79.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":80.56-80.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)"
+  ],
+  "meta": {
+    "phase": "2",
+    "commit": "00043a6",
+    "print_pages": 6
+  }
+}

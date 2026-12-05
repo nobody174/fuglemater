@@ -217,32 +217,8 @@ main {
   cursor: default;
 }
 
-/* ---------- Temporary section nav (replaced by task tabs in phase 2) ---------- */
 
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  gap: var(--s-2);
-  overflow-x: auto;
-  padding: var(--s-2) var(--s-4);
-  background: var(--c-page);
-  border-bottom: var(--hairline) solid var(--c-line);
-}
 
-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  white-space: nowrap;
-  padding: 0 var(--s-4);
-  border-radius: var(--r-md);
-  border: var(--border) solid var(--c-primary);
-  background: var(--c-card);
-  color: var(--c-primary);
-  text-decoration: none;
-}
 
 /* ---------- Checklist rows ---------- */
 
@@ -370,4 +346,152 @@ main img {
 .price {
   color: var(--c-primary);
   font-weight: 700;
+}
+
+/* ---------- Task tabs ---------- */
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-2);
+  max-width: calc(var(--content-max) + 2 * var(--s-4));
+  margin: 0 auto;
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-page);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--tap-row);
+  border-radius: var(--r-md);
+  border: var(--border) solid var(--c-primary);
+  background: var(--c-card);
+  color: var(--c-primary);
+  font: var(--t-body-bold);
+  text-decoration: none;
+  transition: transform var(--m-fast);
+}
+
+.tab:active {
+  transform: scale(0.98);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--c-sun);
+  border-color: var(--c-text);
+  color: var(--c-text);
+  box-shadow: inset 0 calc(-1 * var(--border-strong)) 0 var(--c-text);
+}
+
+/* ---------- Panels ---------- */
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel > h2:first-child {
+  margin-top: var(--s-5);
+}
+
+.js .panel {
+  animation: panel-in var(--m-base) ease-out;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The model choice matters for shopping and building, not for the evening routine. */
+.js body[data-tab="kveld"] .model {
+  display: none;
+}
+
+/* ---------- Model choice ---------- */
+
+.model h2 {
+  margin-top: var(--s-4);
+}
+
+.model__choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.model__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-1);
+  min-height: var(--row-min);
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  border: var(--border) solid var(--c-primary);
+  background: var(--c-card);
+  color: var(--c-text);
+  font: var(--t-small);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--m-fast), background-color var(--m-fast);
+}
+
+.model__btn:active {
+  transform: scale(0.98);
+}
+
+.model__name {
+  font: var(--t-h3);
+  color: var(--c-primary);
+}
+
+.model__btn[aria-pressed="true"] {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+
+.model__btn[aria-pressed="true"] .model__name,
+.model__btn[aria-pressed="true"] .price {
+  color: var(--c-on-primary);
+}
+
+.model__btn[aria-pressed="true"] .model__name::before {
+  content: "✓ ";
+}
+
+/* Without JS the buttons do nothing, so they read as plain cards. */
+html:not(.js) .model__btn {
+  cursor: default;
+}
+
+/* ---------- "Why" disclosure ---------- */
+
+.why summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font: var(--t-body-bold);
+  color: var(--c-primary);
+  cursor: pointer;
+}
+
+.why[open] summary {
+  margin-bottom: var(--s-3);
+}
+
+/* Printing must always include every panel (full print layout comes in phase 8). */
+@media print {
+  .panel[hidden] {
+    display: block !important;
+  }
+  .tabs {
+    display: none;
+  }
 }

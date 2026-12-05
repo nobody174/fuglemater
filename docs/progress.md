@@ -6,8 +6,8 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 | # | Phase | Status | Check (gating / reported findings) |
 |---|---|---|---|
 | 0 | Checks and scaffold | done (owner OK 2026-12-05) | gating 0 · tap 72 · text 8 · contrast 0 · print 5 p · weight 646 kB · html 12 |
-| 1 | Foundation | waiting for real-world test | gating 0 · tap 11 · text 0 · contrast 0 · print 7 p · weight ~680 kB · html 12 |
-| 2 | Shell and tabs | not started | |
+| 1 | Foundation | done (owner OK 2026-12-05) | gating 0 · tap 11 · text 0 · contrast 0 · print 7 p · weight ~680 kB · html 12 |
+| 2 | Shell and tabs | waiting for real-world test | gating 0 · tap 11 · text 0 · contrast 0 · print 7 p · weight ~690 kB · html 11 |
 | 3 | Handle | not started | |
 | 4 | Bygg | not started | |
 | 5 | Diagrams | not started | |
@@ -31,3 +31,11 @@ Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8
 - Text size 8 → 0.
 - Print pages 5 → 7 (larger type, no print stylesheet yet). Accepted: print is phase 8. Finding count unchanged (1).
 - Weight +35 kB from the two WOFF2 fonts.
+
+## Phase 2 notes
+- Tabs: `<a role="tab" href="#id">` so they scroll to the section without JS; JS turns them into real tabs (arrow keys, hash, saved in `fm-tab`). Old anchors (#rutine, #vind …) open the tab that holds them.
+- Model choice saved as `fm-model`, shown on Handle and Bygg, hidden on Kveld. Filtering the lists by model is phase 3.
+- Icon sprite inlined in the page (external `<use>` fails on file:// and older Safari).
+- Print: hidden panels are forced visible in print so nothing is lost before phase 8.
+- HTML 12 → 11: only the `<div>` in `<label>` errors remain (phase 3).
+- Bible correction: "Hvorfor" lives in a `<details>` and is collapsed without JS too; its text holds no prices, so parity is unaffected.
