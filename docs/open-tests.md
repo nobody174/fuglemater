@@ -24,3 +24,8 @@
 ## Phase 4
 - [ ] Choose Vanlig, open Bygg: step 4 shows only kjetting. Choose Budsjett: only tau and the knot drawing. Choose Ferdig: three short steps, no building.
 - [ ] On the veranda with gloves: tick "Ferdig" on a step; it gets a green stripe and a ✓; it is still ticked after closing Safari.
+
+## Phase 5
+- [ ] Owner: are the facts right? 1 m from the house wall; corner heights A 1,30 / B, D 1,20 / C 1,10; bucket by C.
+- [ ] Owner: does the 4-step knot drawing match how you tie a bowline (pålestikk)? If not, describe or send a photo.
+- [ ] On the iPhone, every label in every drawing can be read without zooming; "Åpne stort" opens the drawing.

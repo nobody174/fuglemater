@@ -29,3 +29,7 @@
 ## Phase 4 — 2026-12-05
 - Bygg panel: step cards with saved "Ferdig" ticks; step 4 shows the chosen model's variant inline; Ferdig model gets its own 3-step card.
 - Figures with captions and image dimensions; info, danger and warning cards.
+
+## Phase 5 — 2026-12-05
+- Redrew plan, side, wind and knot diagrams and added a chain diagram as SVG with live text (`tools/diagrams.py`); "Åpne stort" link per figure.
+- Wall risk zone corrected to 1 m.

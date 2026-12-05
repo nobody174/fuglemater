@@ -627,8 +627,22 @@ details.card[open] > summary {
 
 /* ---------- Build panel ---------- */
 
+/* Diagrams run edge to edge inside their card so labels stay >= 16 px on small phones. */
 .figure {
   margin: var(--s-3) 0;
+  padding: var(--s-4) 0 var(--s-2);
+  overflow: hidden;
+}
+
+.figure figcaption,
+.figure .figure__open,
+.figure .note {
+  margin-left: var(--s-4);
+  margin-right: var(--s-4);
+}
+
+.figure[hidden] {
+  display: none;
 }
 
 .figure figcaption {
@@ -722,4 +736,48 @@ ol.steps li.step:has(.step__done input:checked)::before {
 .info .note,
 .variant .note {
   color: var(--c-text);
+}
+
+/* ---------- Diagrams (inline SVG, see tools/diagrams.py) ---------- */
+
+.dg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dg .dg-bg { fill: var(--c-card); }
+.dg .wall { fill: var(--c-line); stroke: var(--c-muted); stroke-width: 1.5; }
+.dg .tarp { fill: var(--c-sky); stroke: var(--c-link); stroke-width: 3; }
+.dg .zone { fill: var(--c-danger-tint); stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 5; }
+.dg .line { stroke: var(--c-text); stroke-width: 2; fill: none; }
+.dg .rope { stroke: var(--c-primary); stroke-width: 3; fill: none; stroke-linecap: round; }
+.dg .rope2 { stroke: var(--c-text); stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dg .end { stroke: var(--c-amber); stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dg .dash { stroke: var(--c-primary); stroke-width: 3; stroke-dasharray: 7 6; fill: none; }
+.dg .danger-line { stroke: var(--c-danger); stroke-width: 3; stroke-dasharray: 6 5; fill: none; }
+.dg .dim { stroke: var(--c-muted); stroke-width: 2; fill: none; }
+.dg .corner { fill: var(--c-sun); stroke: var(--c-text); stroke-width: 2.5; }
+.dg .corner-c { fill: var(--c-sun); stroke: var(--c-danger); stroke-width: 3.5; }
+.dg .feeder { fill: var(--c-sun); stroke: var(--c-primary); stroke-width: 2.5; }
+.dg .seed { fill: var(--c-text); }
+.dg .weight { fill: var(--c-amber); stroke: var(--c-text); stroke-width: 2; }
+.dg .pipe { fill: var(--c-card); stroke: var(--c-primary); stroke-width: 3; }
+.dg .bucket { fill: none; stroke: var(--c-primary); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.dg .ground { stroke: var(--c-text); stroke-width: 4; }
+.dg .arrow { fill: var(--c-text); }
+.dg .metal { fill: none; stroke: var(--c-muted); stroke-width: 3.5; stroke-linecap: round; }
+.dg text { font-family: var(--font); font-size: 18px; fill: var(--c-text); }
+.dg .t-b { font-weight: 700; }
+.dg .t-m { fill: var(--c-muted); }
+.dg .t-d { fill: var(--c-danger); font-weight: 700; }
+.dg .t-c { font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.dg .t-mid { text-anchor: middle; }
+.dg .t-end { text-anchor: end; }
+
+.figure__open {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-top: var(--s-2);
 }
