@@ -24,7 +24,7 @@
     "6 pages > 4"
   ],
   "weight": [
-    "699582 bytes > 400000"
+    "699594 bytes > 400000"
   ],
   "html_validity": [
     "\"file:/home/claude/fuglemater/redesign/index.html\":60.56-60.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
@@ -41,7 +41,7 @@
   ],
   "meta": {
     "phase": "2",
-    "commit": "00043a6",
+    "commit": "1d7f785",
     "print_pages": 6
   }
 }
