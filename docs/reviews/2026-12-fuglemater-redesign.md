@@ -1,7 +1,7 @@
 # Fuglemater redesign — review and directions
 
 Date: 2026-12-05 · Repo: `nobody174/fuglemater` · Reviewed commit: `b27de8a`
-Status: **Part 1 and 2 done. Waiting for owner's choice of direction before Part 3.**
+Status: **Parts 1–3 done. Chosen direction: B "Verandakort" + C colour/light + A hand-drawn birds.**
 
 Method: read `index.html` (11.6 kB, inline CSS + 1 small script), viewed all 5 images
 at full size, rendered the page headless at 390 × 844 (iPhone width) and to A4 PDF,
@@ -218,3 +218,386 @@ with A's hand-drawn bird illustrations** ("B + A-birds"). Nothing else should be
 
 **Owner: pick A, B, C, or "B + A-birds".** Part 3 (design bible, section redesign,
 assets, phase plan, master prompt) follows after your choice.
+
+---
+
+## PART 3: DESIGN BIBLE AND PLAN
+
+### Owner's choice
+
+**B "Verandakort" structure** (Handle · Bygg · Kveld, model toggle, big targets, sticky
+total) **+ C "Vinterlys" colour and light** (cream page, pale winter-sky header, pine,
+warm sun) **+ A "Hagedagbok" hand-drawn birds** (ink-line birds with flat fills).
+Working name: **"Vinterverandaen"**.
+
+**Creative director's rules for the mix (no drift):**
+- Structure, components, type and sizes come from B. Nothing from C's pill cards or
+  linear 4-step journey.
+- Colour, background light and the sky/sun header shape come from C. C's Ember is
+  replaced by a darker **Amber** that is only ever a fill behind dark text.
+- Hand-drawn style is used **only for birds** (and the hero scene). Diagrams stay clean
+  and technical, in the same palette. No wavy dividers, no paper texture.
+
+### 8. Design bible
+
+#### Tokens
+
+Colours (contrast measured, WCAG 2.x):
+
+| Token | Hex | Role | Contrast |
+|---|---|---|---|
+| `--c-page` | `#F4F1EA` | page background (cream) | text on it 13.0:1 |
+| `--c-card` | `#FFFFFF` | cards, list rows, steps | text 14.6:1 |
+| `--c-sky` | `#DCE6EC` | header sky shape, info cards, tarp in diagrams | text 11.6:1; pine 5.9:1 |
+| `--c-text` | `#1E2A33` | body text, sticky bar background | — |
+| `--c-primary` | `#2F5D50` | pine: buttons, selected model, checked box, step numbers | white on it 7.5:1; on cream 6.6:1 |
+| `--c-link` | `#3E6A8A` | fjord: product links | on white 5.8:1 |
+| `--c-muted` | `#5E6B73` | secondary text (art. nos., notes) — on white only where possible | on white 5.5:1; on cream 4.9:1 |
+| `--c-sun` | `#F7E3B8` | sun disc, active task tab, highlights | text on it 11.6:1; on dark bar 11.6:1 |
+| `--c-amber` | `#E9A23B` | focus ring, "not tested" stripe, bird accents; **never text colour** | text on it 6.8:1 |
+| `--c-danger` | `#A8322A` | warnings, "Aldri…" | on white 6.7:1 |
+| `--c-line` | `#DDE2DF` | dividers, card borders (decorative) | — |
+
+Type (Atkinson Hyperlegible, one family):
+
+| Token | Size / line | Weight | Use |
+|---|---|---|---|
+| `--t-display` | 30 / 1.15 | 700 | page title |
+| `--t-h2` | 26 / 1.2 | 700 | panel titles |
+| `--t-h3` | 21 / 1.25 | 700 | store names, step titles |
+| `--t-body` | 19 / 1.5 | 400 | all body text (floor 18) |
+| `--t-small` | 16 / 1.4 | 400 | art. numbers, notes (floor 16, never less) |
+| `--t-price` | 20 / 1 | 700 | prices, totals (tabular numbers) |
+
+Spacing: `--s-1` 4, `--s-2` 8, `--s-3` 12, `--s-4` 16, `--s-5` 24, `--s-6` 32, `--s-7` 48 px.
+Radius: `--r-sm` 8 (checkbox), `--r-md` 12 (buttons), `--r-lg` 16 (cards), `--r-xl` 28 (header sky curve only).
+Shadows: `--sh-card` `0 1px 3px #1E2A331F`; `--sh-bar` `0 -4px 16px #1E2A3326` (sticky bar only).
+Motion: `--m-fast` 120 ms (press, check), `--m-base` 200 ms (tab switch). All motion off under `prefers-reduced-motion`.
+
+#### Fonts
+
+- **Atkinson Hyperlegible** Regular 400 and Bold 700, WOFF2, self-hosted in
+  `redesign/fonts/`, with `OFL.txt` committed. Source: the official Braille Institute
+  release / Google Fonts repo (SIL Open Font License 1.1).
+- `font-display: swap`; fallback stack `-apple-system, system-ui, "Segoe UI", sans-serif`.
+- Prices use `font-variant-numeric: tabular-nums`.
+
+#### Frames and surfaces (three tiers only)
+
+1. **Page** — cream. Everything sits on it.
+2. **Card** — white, `--r-lg`, `--sh-card`. List groups, steps, routine, model buttons.
+3. **Info card** — sky fill, no shadow. Tips, "slik henger den", Jula pickup note.
+   Variant **warning**: white card with a 6 px amber left stripe (not tested) or danger
+   left stripe ("Aldri tau ned til bakken").
+Plus two fixed elements: the **sky header** (C's curved shape with sun and birds) and
+the **sticky bottom bar** (dark, Handle tab only).
+
+#### Components (all states)
+
+| Component | Default | Pressed | Focus | Selected / checked | Disabled / empty |
+|---|---|---|---|---|---|
+| **Task tab** (Handle/Bygg/Kveld) — 56 px high, 1/3 width, icon + label | white, pine outline 2 px, pine text | scale .98, `--m-fast` | 3 px amber ring, 2 px offset | sun fill, text-colour label, 3 px text-colour bottom bar, `aria-selected="true"` | — |
+| **Model button** (Budsjett/Vanlig) — ≥ 64 px high, half width | white, pine 2 px outline, name + "372 kr · tau" | darker outline | amber ring | pine fill, white text, ✓ before name, `aria-pressed="true"` | — |
+| **Primary button** | pine fill, white text, 52 px | darker pine `#24483E` | amber ring | — | 40 % opacity, no pointer |
+| **Secondary button** | white, pine outline | pine 8 % tint | amber ring | — | as above |
+| **Danger text button** ("Nullstill listen") | danger text, no fill, underline | danger 8 % tint | amber ring | — | confirm with native `confirm()` is **not** used; 2-tap pattern: first tap changes label to "Trykk igjen for å nullstille" for 4 s |
+| **Checklist row** — full row is the label, ≥ 76 px | white, 40 px box with 3 px pine border | row tint sky | amber ring on row | box pine with white ✓, text 45 % opacity, no strike-through (hard to read) | — |
+| **Product link** | separate 44 × 44 px "↗" chip inside row, right side under price, fjord | tint | amber ring | — | — |
+| **Step card** | white, pine number badge 40 px, title h3, body | — | amber ring | "Ferdig" checkbox at bottom: card gets pine left stripe and badge ✓ | — |
+| **Sticky total bar** | text-colour bg, sun label "3 av 6 i kurven", white "Sum 372,10 kr" | — | — | — | when 0 ticked: "Trykk på en vare når den er i kurven" |
+| **Info / warning card** | see tiers | — | — | — | — |
+| **Diagram figure** | white card, SVG full width, live text ≥ 16 px rendered size, caption | tap opens the SVG full-screen (plain link to the .svg file) | amber ring | — | — |
+
+Project-specific behaviour:
+- Model choice stored as `fm-model` in localStorage (default: none → both lists shown
+  with a prompt "Velg modell først"). Items not in the chosen model are hidden with
+  `hidden` in the Handle list and in step 4. Without JS everything is visible.
+- Shared items (both tarps, bucket) have **one** checkbox key, shown once under
+  "Jula – begge modeller" and "Biltema – begge modeller".
+- Tab choice stored as `fm-tab`; URL hash `#handle`, `#bygg`, `#kveld` opens a tab
+  (so a QR/bookmark can open straight into Kveld).
+- Totals computed from `data-price` on rows; must equal the published sums
+  (372,10 and 590,10).
+
+#### Imagery
+
+- **Birds (hand-drawn, from A):** ink-line (`--c-text` stroke, 2–3 px, slightly
+  irregular) with flat fills from the palette (sun, sky, pine, amber). Species: great
+  tit (kjøttmeis), blue tit (blåmeis), greenfinch (grønnfink). Used in the header, one
+  per task tab empty/intro state, and in the hero. Max 4 birds on the page.
+- **Diagrams (technical):** redrawn as SVG, flat, palette colours, 2 px strokes,
+  **labels as SVG `<text>` in Atkinson Hyperlegible**, viewBox designed for 360 px width
+  (portrait or square, not wide). One idea per diagram.
+- Formats: SVG for birds and diagrams; WebP (with PNG fallback not needed — iOS 14+)
+  for any raster hero. Every `<img>` has width/height and `alt` in Norwegian.
+- Naming: `redesign/img/<kind>-<subject>.svg`, e.g. `bird-kjottmeis.svg`,
+  `diagram-plan.svg`, `diagram-side.svg`, `diagram-vind.svg`, `diagram-knute-1..4` (or one
+  stacked `diagram-knute.svg`), `diagram-kjetting.svg`, `hero-veranda.svg|webp`.
+- Sources: generated or hand-made sources go in `redesign/img/src/` (not linked).
+- Model variants: step-4 diagram is `diagram-knute.svg` (Budsjett) vs
+  `diagram-kjetting.svg` (Vanlig), toggled with the model.
+
+#### Icons, logo, motion
+
+- Icons: 24 px, 2.5 px stroke, rounded caps, pine. Set: basket (Handle), drill (Bygg),
+  moon + bucket (Kveld), external-link ↗, check, warning triangle, info "i".
+  Inline SVG, `aria-hidden="true"` with visible text beside them.
+- No logo. The title plus a small great tit in the header is the identity.
+- Motion: tab switch fade 200 ms; checkbox tick 120 ms. Nothing else moves.
+
+#### Accessibility and readability
+
+- Body ≥ 18 px (19 used), small text ≥ 16 px, nothing smaller anywhere (including SVG
+  labels at 360 px width).
+- Tap targets ≥ 44 × 44 px; list rows and tabs ≥ 56 px; 8 px minimum gap between targets.
+- Contrast ≥ 4.5:1 for all text, ≥ 3:1 for borders of controls.
+- Real `<input type="checkbox">` inside `<label>`; tabs use `role="tablist"`/`tab`/`tabpanel`
+  with arrow-key support; model buttons are `<button aria-pressed>`.
+- Visible focus everywhere (amber ring). `lang="nb"`.
+- Works without JS (all panels visible, in order). Works offline once loaded.
+- Phone rules: designed at 360–430 px; max content width 640 px on larger screens; no
+  horizontal scroll; sticky bar respects `env(safe-area-inset-bottom)`.
+- Print rules: see section 9 "Print".
+
+#### Do / don't
+
+Do: show only the chosen model · keep one action per row · keep the "not tested" notes ·
+use live text in diagrams · keep prices right-aligned and tabular · test with gloves.
+Don't: link the item name · use amber or sun as text colour · add decoration outside
+the header · use text under 16 px · use wide landscape diagrams · touch the live page.
+
+#### Must keep (from the brief)
+
+All content, prices, item numbers and product links; both models (Budsjett 372 kr,
+Vanlig 590 kr); the tick-off checkboxes; all sections (hvorfor, velg modell,
+handleliste, bygging, vind, hver kveld, rotter, tre ting å huske); the "last checked"
+date; the legal rat-poison note; the "ikke testet" notes; the original live page until
+the owner approves; the same public URL.
+
+### 9. Section-by-section redesign
+
+New information architecture (top to bottom):
+
+```
+┌─────────────────────────────┐
+│ SKY HEADER  ☀  🐦(hand-drawn)│  title, 1-line promise
+├─────────────────────────────┤
+│ [Handle] [ Bygg ] [ Kveld ] │  sticky task tabs (56 px)
+├─────────────────────────────┤
+│ Model: [✓ Budsjett][Vanlig] │  global, under tabs, Handle+Bygg only
+├─────────────────────────────┤
+│  … active panel …           │
+└─────────────────────────────┘
+```
+
+Moves: "Hvorfor" becomes a short intro card at the top of **Handle** (collapsed
+`<details>` "Hvorfor gjør vi dette?" with the illustration). "Velg modell" becomes the
+global toggle. "Tre ting å huske" goes to the top of **Kveld** and the end of print.
+"Vind" moves into **Bygg** after step 7. "Rotter" goes to the end of **Kveld**.
+"Alternativ: ferdig oppsamler" moves to the end of **Handle** as an info card.
+Removed: the 7-pill scrolling nav (replaced by 3 tabs). Nothing else removed.
+
+#### Handle (most important, full detail)
+
+```
+┌─────────────────────────────┐
+│ ▸ Hvorfor gjør vi dette?    │ details (closed)
+│ Priser inkl. mva. Sjekket   │ small, muted
+│ 29.11.2026                  │
+├─ JULA · begge modeller ─────┤ h3 + store icon
+│ ☐ Presenning 3 × 2 m  99,90 │ row 76 px; name bold
+│   Under alle materne  [↗]   │ note + link chip
+│ ☐ Presenning 2 × 1,5 m 29,90│
+│   Liten, til test først [↗] │
+│ ⓘ «Hent i butikk» på jula.no│ sky info card
+├─ BILTEMA TØNSBERG ──────────┤
+│ ☐ 2 × Polypropenline  99,80 │ only Budsjett items
+│   8 mm × 10 m · 25-1623 [↗] │
+│ ☐ 2 × Øyeskrue 6×80   53,80 │
+│ ☐ 2 × Karabinkrok     43,80 │
+│ ☐ 1 × Plastbøtte 10 l 44,90 │
+│ (Vanlig: kjetting, S-krok…) │
+├─────────────────────────────┤
+│ Dette trenger dere i tillegg│ card: tools, optional pipe
+│ Alternativ: ferdig oppsamler│ info card (Fyndiq)
+│ Nullstill listen            │ danger text button
+├═════════════════════════════┤
+│ 3 AV 6 I KURVEN             │ sticky dark bar
+│ Sum 372,10 kr               │ (sum of chosen model)
+└─────────────────────────────┘
+```
+Empty state (no model chosen): both Biltema lists shown under their own headings, a
+sun-coloured card above them: "Velg Budsjett eller Vanlig øverst, så vises bare det
+dere trenger." Sticky bar shows "Velg modell for å se sum".
+
+#### Bygg
+
+```
+┌─────────────────────────────┐
+│ Slik henger den (diagram    │ diagram-plan.svg (portrait)
+│ ovenfra)  + hjørnehøyder    │ + sky info: A 1,30 / B,D 1,20 / C 1,10
+│ Sideriss (diagram-side.svg) │ + danger card: rotter hopper 75 cm
+│ ① Mål og merk        ☐ Ferdig│ step cards 1–7
+│ …                           │
+│ ④ Heng opp → shows rope OR  │ step 4 contains the model's
+│   chain detail + diagram    │ detail inline (no separate block)
+│ …⑦ Test i vind og regn      │
+│ Vind (diagram + 2 bullets + │ amber "ikke testet" card
+│ danger «Aldri tau ned…»)    │
+└─────────────────────────────┘
+```
+Step completion is saved (`fm-step-N`). Empty state: none (always content).
+
+#### Kveld
+
+```
+┌─────────────────────────────┐
+│ 🐦 Tre ting å huske         │ sun card, 3 numbered lines
+│ Hver kveld: to minutter     │ 4 big step rows (no checkboxes,
+│ 1 Sett bøtte under C        │ it's a routine) + spot
+│ 2 Løsne C, løft A           │ illustration
+│ 3 Heng C på igjen           │
+│ 4 Tøm i tett boks/sekk      │
+│ Morgen / hver uke           │ info card
+│ Hvis det fortsatt kommer    │ card + danger note on poison
+│ rotter                      │ + amber "ikke testet"
+└─────────────────────────────┘
+```
+
+#### Print (A4)
+
+All three panels printed in order Handle → Bygg → Kveld regardless of active tab;
+header becomes plain title; no tabs, no sticky bar, no backgrounds, card borders 1 px
+grey; checkboxes print as empty squares; links print as plain text with art. no. (no
+URLs); only the chosen model's list (if none chosen: both); diagrams `break-inside:
+avoid`, max height 9 cm; "Tre ting å huske" boxed at the end. Target: **≤ 4 pages**.
+
+### 10. Assets to make
+
+| File | Size | How | Owner approval |
+|---|---|---|---|
+| `redesign/fonts/AtkinsonHyperlegible-Regular.woff2`, `-Bold.woff2`, `OFL.txt` | ~20 kB each | download official release | no |
+| `redesign/img/bird-kjottmeis.svg` | 120 × 120 viewBox | hand-made SVG in A style (Claude draws) | **yes** (look) |
+| `redesign/img/bird-blameis.svg` | 120 × 120 | as above | yes |
+| `redesign/img/bird-gronnfink.svg` | 120 × 120 | as above | yes |
+| `redesign/img/header-sky.svg` | 400 × 180 | sky curve + sun, palette | no |
+| `redesign/img/hero-veranda.svg` (or `.webp` if generated) | 720 × 540 | SVG by Claude, or generate with prompt H1 | yes |
+| `redesign/img/diagram-plan.svg` | 360 × 440 | redraw of plan.png, portrait, 1 m wall zone | **yes** (facts) |
+| `redesign/img/diagram-side.svg` | 360 × 300 | redraw of side-lavt.png | yes (facts) |
+| `redesign/img/diagram-vind.svg` | 360 × 280 | redraw of vind.png | no |
+| `redesign/img/diagram-knute.svg` | 360 × 560 | 4 knot steps stacked 2 × 2, correct bowline | **yes** (knot correctness) |
+| `redesign/img/diagram-kjetting.svg` | 360 × 320 | new: S-hook, chain, eyelet, carabiner at C | yes |
+| `redesign/img/spot-kveld.svg` | 360 × 240 | emptying tarp into bucket at dusk | no |
+| `redesign/img/icons.svg` (sprite) | 24 px | basket, drill, moon-bucket, ↗, ✓, ⚠, ⓘ | no |
+
+Optional generated art (free tools only; prompts are standalone):
+- **H1 hero, 1440 × 1080 (4:3):** "Hand-drawn ink line illustration with flat colour fills, a covered wooden veranda in a Norwegian garden on a pale winter morning, pale sky blue background with a soft cream sun, two bird feeders hanging from a roof beam, a great tit, a blue tit and a greenfinch eating, a light sky-blue tarp hanging level underneath catching falling seeds, dark slate ink lines, pine green, warm amber and cream fills, calm and friendly, no text, no people."
+- **H2 bird sticker, 1024 × 1024 (1:1):** "Hand-drawn ink line illustration of a single great tit sitting on a small branch, slightly irregular dark slate outline, flat fills in warm yellow, pine green and pale sky blue, plain white background, no text, children's book style but simple."
+- **H3 spot, 1200 × 800 (3:2):** "Hand-drawn ink line illustration with flat fills, a person in work gloves emptying a light blue tarp into a bucket under a veranda roof at dusk, warm lamp light, pale winter blue and cream palette with pine green and amber accents, no face detail, no text."
+The owner must approve any generated image and confirm the tool's free licence allows
+use on a personal website.
+
+### 11. Verification plan
+
+Built in phase 0 and run every phase, results compared with the previous phase:
+
+- `tools/check.py` (Python + Playwright, headless Chromium + WebKit):
+  - render `redesign/index.html` at 360, 390, 430 and 1280 px, each tab active;
+  - **overflow:** `scrollWidth > viewport` = finding;
+  - **tap targets:** every `a, button, input, summary, [role=tab]` < 44 × 44 px = finding;
+  - **text size:** any visible text node (including SVG text, scaled) < 16 px = finding;
+  - **contrast:** compute computed fg/bg for every text element, < 4.5:1 = finding;
+  - **content parity:** every price, art. number and product URL from the live
+    `index.html` must appear in `redesign/index.html` = finding if missing;
+  - **totals:** JS-computed totals must equal 372,10 and 590,10;
+  - **no-JS:** render with JS disabled, all three panels and all content visible;
+  - **print:** emulate print, A4 PDF, page count ≤ 4, no image split (bounding boxes
+    vs page breaks), saved to `docs/screenshots/phase-N/print.pdf`;
+  - **weight:** total transfer < 400 kB; no request to a third-party host;
+  - **live page untouched:** `git diff --stat <base> -- index.html img .nojekyll` empty.
+- HTML validity: `html5validator` (or `vnu.jar`) on `redesign/index.html`.
+- Screenshots per phase to `docs/screenshots/phase-N/` (390 px each tab, 1280 px,
+  print page 1) and shown in chat for review.
+- Independent review: after each phase a fresh session runs prompt D against the repo.
+- Real world (owner): phase-specific list in `docs/open-tests.md`, done on a real
+  iPhone — in a shop, on the veranda with gloves, at the door in the evening, on paper.
+
+### 12. Phase plan
+
+| # | Phase | Scope | Done when |
+|---|---|---|---|
+| 0 | Checks and scaffold | `tools/check.py`, `docs/progress.md`, `docs/open-tests.md`, `docs/CHANGELOG.md`, `docs/backlog.md`; empty `redesign/` page that copies all live content unstyled | check runs green on the copy (parity 100 %), live page diff empty |
+| 1 | Foundation | fonts + OFL, tokens in CSS, base type, three surface tiers, buttons, icons sprite, header sky + placeholder bird | tokens only (no literal colours in components), contrast and size checks green |
+| 2 | Shell and tabs | task tabs with ARIA + hash + saved tab, global model toggle, no-JS fallback, panel layout | tabs keyboard-operable, no-JS shows all, 390 px screenshots OK |
+| 3 | Handle | checklist rows, shared items, link chips, model filtering, sticky total, reset, empty state, Hvorfor details, extras + alternative cards | totals 372,10 / 590,10 exact, all rows ≥ 76 px, owner shop test listed |
+| 4 | Bygg | step cards with saved "Ferdig", step 4 model variants inline, Vind section, info/warning cards | all 7 steps + both step-4 variants present, checks green |
+| 5 | Diagrams | redraw plan, side, vind, knot (correct bowline), chain as SVG with live text | no text < 16 px at 360 px, owner approves facts (1 m wall, knot) |
+| 6 | Birds and art | 3 hand-drawn birds, hero, spot-kveld; optional generated art if owner supplies it | owner approves the birds' look |
+| 7 | Kveld | Tre ting å huske, evening routine, morning/weekly, rats section | Kveld reachable in 1 tap, checks green |
+| 8 | Print | print stylesheet per section 9 | A4 ≤ 4 pages, no split images, owner prints one copy |
+| 9 | Polish and real-device round | performance, reduced motion, safe areas, WebKit pass, copy proof-read, fix findings from open tests | zero findings, owner and parents complete the open tests |
+| 10 | Swap (only when owner asks) | move redesign to `index.html`, keep old as `/v1/`, update paths, verify QR URL | live URL shows redesign, old page at `/v1/`, owner confirms on iPhone |
+
+### 13. Master phase prompt (paste unchanged every session; change only line 1)
+
+```
+Previous phase result: <<OK / what failed / "not tested yet, continue">>. <<Any decisions, or "none">>
+
+Read README.md and CLAUDE.md (if it exists) in the repo nobody174/fuglemater,
+and the whole of docs/reviews/2026-12-fuglemater-redesign.md. That document is
+the design bible (Part 3 is binding). Also read docs/progress.md if it exists,
+and look at the newest screenshots in docs/screenshots/.
+
+Pick the phase: the lowest numbered phase in the bible's phase table (section
+12) that docs/progress.md does not mark as done. If docs/progress.md does not
+exist, create it and start with phase 0. Do that phase only. If the previous
+phase is marked "waiting for real-world test" and I have not told you the
+result in this session, ask me for it first.
+
+Rules:
+- Never touch the live index.html, img/ or .nojekyll. All work goes in
+  redesign/, tools/ and docs/. The swap (phase 10) happens only when I ask.
+- The public URL must stay the same after the swap so the printed QR code works.
+- Direction: B "Verandakort" structure + C "Vinterlys" colour and light + A
+  hand-drawn birds, exactly as the bible defines. No other mixing.
+- All colours, type, spacing, radius, shadows and motion through the bible's
+  tokens; no literal values in components. Amber and sun are never text colours.
+- Plain HTML, CSS and a little vanilla JS. No framework, no build step, no
+  external hosts (fonts self-hosted, no CDN, no trackers).
+- Page text in Norwegian only (lang="nb"). All code and comments in English.
+- Must keep: all content, prices, item numbers and product links; both models
+  (Budsjett 372 kr, Vanlig 590 kr); the checkboxes; all sections (hvorfor,
+  velg modell, handleliste, bygging, vind, hver kveld, rotter, tre ting å
+  huske); the "sist sjekket" date; the rat-poison note; the "ikke testet" notes.
+- Accessibility: tap targets >= 44 x 44 px (rows and tabs >= 56), body >= 18 px,
+  nothing under 16 px (SVG labels included), WCAG AA contrast, visible amber
+  focus, works without JS, prefers-reduced-motion respected.
+- Item names are never links; links are separate chips.
+- Performance: total page weight < 400 kB; SVG for art and diagrams; width and
+  height on every image.
+- Print: A4, <= 4 pages, rules in bible section 9.
+- Only SIL OFL fonts (licence committed) and original art; generated art only
+  if I supply and approve it. Cost 0 kr. No personal data or local paths.
+
+Before coding: list the files you will touch and your plan in 5 to 10 bullets,
+and name anything in the bible that you found to be wrong after reading the code.
+
+Work: update tools/check.py for everything you add. Run
+`python3 tools/check.py` and the HTML validator. Compare findings with the
+previous phase (stored in docs/progress.md): no new findings allowed.
+Everything green before committing.
+
+After coding: add the phase's real-world checks (real iPhone: in the shop, on
+the veranda with gloves, in the evening, on paper) to docs/open-tests.md;
+update docs/CHANGELOG.md, docs/backlog.md and docs/progress.md (with check
+counts), marking the phase "waiting for real-world test". Commit in logical
+steps and push to main. Do not swap the live page or tag a release unless I ask.
+Confirm the preview is live at https://nobody174.github.io/fuglemater/redesign/
+(wait for GitHub Pages). Save screenshots (390 px for each tab, 1280 px, print
+page 1) in docs/screenshots/phase-N/. Finish with a short summary and the list
+of screenshots or real-world results you need from me.
+
+For the reviewer: end with the phase number, first and last commit hash, check
+counts (passed/failed), findings before and after, and anything you could not
+check.
+```
