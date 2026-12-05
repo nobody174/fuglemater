@@ -223,9 +223,12 @@ main {
 /* ---------- Checklist rows ---------- */
 
 .item {
-  display: flex;
-  align-items: stretch;
-  gap: var(--s-2);
+  display: grid;
+  grid-template-columns: var(--tap) 1fr;
+  column-gap: var(--s-2);
+  align-items: start;
+  min-height: var(--row-min);
+  padding: var(--s-3) 0;
   border-bottom: var(--hairline) solid var(--c-line);
 }
 
@@ -233,24 +236,18 @@ main {
   border-bottom: 0;
 }
 
-/* Checkbox | name, details and price stacked, so long Norwegian words never collide with the price. */
-.item label {
-  flex: 1;
-  min-width: 0;
+/* Only the box toggles; the 44 px label around it is the tap target. */
+.item__check {
+  width: var(--tap);
+  height: var(--tap);
   display: grid;
-  grid-template-columns: var(--box) 1fr;
-  column-gap: var(--s-3);
-  row-gap: var(--s-1);
-  align-items: start;
-  min-height: var(--row-min);
-  padding: var(--s-4) 0;
+  place-items: center;
   cursor: pointer;
 }
 
 .item input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
-  flex: none;
   width: var(--box);
   height: var(--box);
   margin: 0;
@@ -259,6 +256,7 @@ main {
   background: var(--c-card);
   display: grid;
   place-items: center;
+  cursor: pointer;
   transition: background-color var(--m-fast);
 }
 
@@ -277,15 +275,32 @@ main {
 }
 
 .item__text {
-  flex: 1;
   min-width: 0;
+  display: grid;
+  row-gap: var(--s-1);
+  padding-top: var(--s-1);
 }
 
+/* The product name is the shop link: tall enough to tap, underlined so it reads as a link. */
 .item__name {
   display: block;
+  min-height: var(--tap);
+  padding: var(--s-1) 0;
   overflow-wrap: break-word;
   hyphens: auto;
   font: var(--t-body-bold);
+}
+
+a.item__name {
+  color: var(--c-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.item__name::after {
+  content: " \2197";
+  text-decoration: none;
+  display: inline-block;
 }
 
 .item small {
@@ -293,7 +308,6 @@ main {
 }
 
 .item__price {
-  grid-column: 2;
   font: var(--t-price);
   font-variant-numeric: tabular-nums;
   color: var(--c-primary);
@@ -303,8 +317,7 @@ main {
   content: " kr";
 }
 
-.item input:checked ~ .item__text,
-.item input:checked ~ .item__price {
+.item:has(input:checked) .item__text {
   opacity: var(--checked-opacity);
 }
 
@@ -651,10 +664,12 @@ details.card[open] > summary {
   ol.steps li::before { width: 6mm; height: 6mm; left: 0; top: 1mm; font-size: 9pt; background: none !important; color: #000 !important; border: 0.3mm solid #000; }
   .sky-header__sun, .sky-header__bird { display: none !important; }
   .variant { background: none !important; border-left: 0.6mm solid #999 !important; padding: 1mm 3mm !important; }
-  .item, .item label { display: flex !important; width: 100% !important; min-height: 0 !important; }
-  .item label { gap: 3mm; align-items: baseline; padding: 0 !important; }
-  .item label::before { content: "\2610"; font-size: 13pt; }
-  .item__text { flex: 1; }
+  .item { display: flex !important; gap: 3mm; align-items: baseline; min-height: 0 !important; padding: 1mm 0 !important; }
+  .item__check { display: none !important; }
+  .item::before { content: "\2610"; font-size: 13pt; }
+  .item__text { flex: 1; display: block; padding: 0; }
+  a.item__name { color: #000; text-decoration: none; min-height: 0; padding: 0; display: inline; }
+  a.item__name::after { content: none; }
   .item__price { white-space: nowrap; }
   .item small { display: inline; margin-left: 2mm; }
   .figure svg, .figure img { max-height: 5.5cm; width: auto; max-width: 100%; display: block; margin: 0 auto; }

@@ -89,3 +89,8 @@
 
 ## Intro — 2026-12-05
 - New "Hva er dette?" box at the top (problem, solution, veranda picture, how to use the page), so first-time visitors understand it. Replaces the collapsed "Hvorfor" box. Header subtitle rewritten. Hidden in print to keep 4 pages.
+
+## Shopping rows and copy — 2026-12-05
+- Product name is now the shop link (underlined, ↗); the separate link button on the right is gone.
+- Only the checkbox ticks a row (44 px tap area around the box); tapping the name opens the shop.
+- Removed the two "ikke testet" notes (Bygg and Kveld).
