@@ -79,3 +79,4 @@
 ## Real recording — 2026-12-05
 - Music now plays a real choir recording: "Silent Night" by the United States Army Chorus (public domain, US government work), `audio/glade-jul.m4a` (1.2 MB, 2:30, loops). Credits in `audio/CREDITS.md`.
 - The synthesized music box stays as fallback if the file cannot play.
+- Fix: opening the gift always starts the music, even if it was switched off earlier with ♪ (owner found it did not start on iPhone).

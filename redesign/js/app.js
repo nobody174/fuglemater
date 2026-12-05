@@ -320,7 +320,7 @@
     }
     btn.addEventListener("click", function () {
       store.set("fm-gift", today);
-      if (window.fmMusic) window.fmMusic.autoStart();
+      if (window.fmMusic) window.fmMusic.play(); // opening the gift always starts the music
       if (reduce) { close(); return; }
       gift.classList.add("is-open");
       confetti();
@@ -440,7 +440,7 @@
       if (playing) { stop(); store.set("fm-music", "off"); } else { start(); store.set("fm-music", "on"); }
     });
     function autoStart() { if (store.get("fm-music") !== "off") start(); }
-    window.fmMusic = { autoStart: autoStart };
+    window.fmMusic = { autoStart: autoStart, play: function () { store.set("fm-music", "on"); start(); } };
     // Fallback when the gift is not shown: first real click anywhere.
     function first(e) {
       document.removeEventListener("click", first, true);
