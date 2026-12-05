@@ -21,27 +21,27 @@
   "text_size": [],
   "contrast": [],
   "print_pages": [
-    "6 pages > 4"
+    "7 pages > 4"
   ],
   "weight": [
-    "699594 bytes > 400000"
+    "701485 bytes > 400000"
   ],
   "html_validity": [
-    "\"file:/home/claude/fuglemater/redesign/index.html\":60.56-60.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
     "\"file:/home/claude/fuglemater/redesign/index.html\":61.56-61.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
-    "\"file:/home/claude/fuglemater/redesign/index.html\":67.56-67.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
-    "\"file:/home/claude/fuglemater/redesign/index.html\":68.56-68.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
-    "\"file:/home/claude/fuglemater/redesign/index.html\":69.56-69.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":62.56-62.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
     "\"file:/home/claude/fuglemater/redesign/index.html\":70.56-70.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
-    "\"file:/home/claude/fuglemater/redesign/index.html\":76.56-76.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
-    "\"file:/home/claude/fuglemater/redesign/index.html\":77.56-77.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
-    "\"file:/home/claude/fuglemater/redesign/index.html\":78.56-78.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
-    "\"file:/home/claude/fuglemater/redesign/index.html\":79.56-79.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
-    "\"file:/home/claude/fuglemater/redesign/index.html\":80.56-80.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)"
+    "\"file:/home/claude/fuglemater/redesign/index.html\":71.56-71.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":72.56-72.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":73.56-73.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":81.56-81.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":82.56-82.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":83.56-83.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":84.56-84.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)",
+    "\"file:/home/claude/fuglemater/redesign/index.html\":85.56-85.60: error: Element \"div\" not allowed as child of element \"label\" in this context. (Suppressing further errors from this subtree.)"
   ],
   "meta": {
     "phase": "2",
-    "commit": "1d7f785",
-    "print_pages": 6
+    "commit": "4eaa99f",
+    "print_pages": 7
   }
 }

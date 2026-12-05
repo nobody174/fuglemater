@@ -90,6 +90,7 @@
   --check-h: 22px;
   --check-stroke: 4px;
   --hairline: 1px;
+  --chevron-nudge: -2px;
   --underline-offset: 3px;
   --checked-opacity: 0.45;
   --disabled-opacity: 0.4;

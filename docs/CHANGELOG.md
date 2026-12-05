@@ -16,3 +16,5 @@
 - Model choice (Budsjett / Vanlig) as two large toggle buttons, saved per device.
 - Moved Hvorfor into a disclosure in Handle; Vind into Bygg; Tre ting å huske, Hver kveld and Rotter into Kveld.
 - Added `js/app.js`; inline icon sprite.
+- Owner request: shopping list groups are now collapsible cards (Jula, Budsjett, Vanlig and extras open by default; the ready-made alternative closed). All disclosures open automatically when printing.
+- Cache-busting `?v=N` on CSS and JS links.

@@ -12,3 +12,4 @@
 - [ ] Tap Handle, Bygg and Kveld: the right content shows each time, and the page starts at the top.
 - [ ] Tap Budsjett, close Safari, open the link again: Budsjett is still chosen and the same tab is open.
 - [ ] Kveld tab: the model choice is gone and "Tre ting å huske" is the first thing you see.
+- [ ] Handle tab: tap a store heading (e.g. "Vanlig, Biltema Tønsberg"): the list folds away and opens again; the arrow flips.

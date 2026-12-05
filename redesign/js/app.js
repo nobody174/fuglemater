@@ -80,6 +80,16 @@
   });
   setModel(store.get("fm-model"));
 
+  // ---------- Printing: open every disclosure, restore afterwards ----------
+  var closedForPrint = [];
+  window.addEventListener("beforeprint", function () {
+    closedForPrint = Array.prototype.filter.call(document.querySelectorAll("details:not([open])"), function (d) { return true; });
+    closedForPrint.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    closedForPrint.forEach(function (d) { d.open = false; });
+  });
+
   // ---------- Saved checkboxes ----------
   document.querySelectorAll("input[data-k]").forEach(function (c) {
     var k = "fm-" + c.getAttribute("data-k");

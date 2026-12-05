@@ -471,19 +471,50 @@ html:not(.js) .model__btn {
   cursor: default;
 }
 
-/* ---------- "Why" disclosure ---------- */
+/* ---------- Disclosures ("Hvorfor" and the shopping list groups) ---------- */
 
-.why summary {
+details.card > summary {
   display: flex;
   align-items: center;
-  min-height: var(--tap);
-  font: var(--t-body-bold);
-  color: var(--c-primary);
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: var(--tap-row);
+  margin: calc(-1 * var(--s-2)) 0;
+  font: var(--t-h3);
+  color: var(--c-text);
+  list-style: none;
   cursor: pointer;
 }
 
-.why[open] summary {
-  margin-bottom: var(--s-3);
+details.card > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron drawn with borders; points down when closed, up when open. */
+details.card > summary::after {
+  content: "";
+  flex: none;
+  width: var(--s-3);
+  height: var(--s-3);
+  margin-right: var(--s-2);
+  border: solid var(--c-primary);
+  border-width: 0 var(--border-strong) var(--border-strong) 0;
+  transform: rotate(45deg) translate(var(--chevron-nudge), var(--chevron-nudge));
+  transition: transform var(--m-fast);
+}
+
+details.card[open] > summary::after {
+  transform: rotate(-135deg) translate(var(--chevron-nudge), var(--chevron-nudge));
+}
+
+details.card[open] > summary {
+  margin-bottom: var(--s-2);
+  padding-bottom: var(--s-2);
+  border-bottom: var(--hairline) solid var(--c-line);
+}
+
+.why > summary {
+  color: var(--c-primary);
 }
 
 /* Printing must always include every panel (full print layout comes in phase 8). */
