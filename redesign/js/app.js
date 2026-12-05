@@ -110,7 +110,7 @@
       // Jump to the list so the user sees what to buy.
       if (document.body.getAttribute("data-tab") === "handle") {
         var target = document.querySelector("#handle h2");
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (target) target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }
     });
   });

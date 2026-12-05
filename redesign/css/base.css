@@ -668,6 +668,9 @@ details.card[open] > summary {
 }
 .print-only { display: none; }
 
+/* Landscape iPhone: keep content clear of the notch (viewport-fit=cover). */
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
 /* ---------- Build panel ---------- */
 
 /* Diagrams run edge to edge inside their card so labels stay >= 16 px on small phones. */

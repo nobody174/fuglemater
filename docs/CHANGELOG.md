@@ -48,3 +48,11 @@
 - Result: Budsjett 4 pages, Vanlig 4, Ferdig 2; all models (none chosen) 6.
 - Fixed: page content printed blank because of the screen fade-in; animations are off in print.
 - Cache-busting bumped to v=12. PDFs in `docs/screenshots/phase-8/`.
+
+## Phase 9 — 2026-12-05
+- Copy proof-read. Step 7 "Test i vind og regn" now follows the model (rope end for Budsjett, close S-hooks for Vanlig).
+- Shopping hint says the model choice also applies to printing.
+- Reduced motion: smooth scrolling is off when the phone asks for less motion.
+- Safe areas: `viewport-fit=cover` plus side padding for landscape iPhones.
+- WebKit could not be installed in the build environment (download host blocked); iPhone round replaces it.
+- Cache-busting v=13.

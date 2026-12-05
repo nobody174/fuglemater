@@ -41,3 +41,10 @@
 - [ ] Choose Ferdig: Kveld shows the 3-step routine for ready-made collectors.
 
 - Phase 8: print from iPhone (Del → Skriv ut) with a model chosen; expect 4 A4 pages (Ferdig 2).
+
+## Phase 9 — real-device round (iPhone, Safari)
+- [ ] Owner: go through all tabs in portrait and landscape; nothing cut off or behind the notch.
+- [ ] Parents: in the store, choose a model, tick items, total updates; reload keeps ticks.
+- [ ] Parents: one evening with "Tømt i kveld" and the routine.
+- [ ] Owner: print with a model chosen (4 pages, Ferdig 2).
+- [ ] Owner: confirm rope lengths per corner (see backlog).

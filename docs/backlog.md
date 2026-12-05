@@ -8,3 +8,5 @@
 - Phase 3: model "ferdig" must show only the Fyndiq group (hide Jula and Biltema lists) and Bygg must say no build is needed except hanging from one hook per feeder. Price of the large Fyndiq tray is unknown (Fyndiq blocked fetching) — owner to fill in.
 
 - Print with no model chosen is 6 pages (all models). Accepted: choose a model first. Could add a print hint.
+
+- Owner to confirm rope lengths (from the old page): A 170, B/D 180, C 160 cm. A hangs highest, so its rope should be shortest and C longest (chain lengths already follow that: A 100, B/D 110, C 120).
