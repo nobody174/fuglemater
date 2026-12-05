@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Fuglemating uten rotter</title>
 <!-- Redesign preview. See docs/reviews/2026-12-fuglemater-redesign.md -->
-<link rel="stylesheet" href="css/tokens.css?v=21">
-<link rel="stylesheet" href="css/base.css?v=21">
+<link rel="stylesheet" href="css/tokens.css?v=22">
+<link rel="stylesheet" href="css/base.css?v=22">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -46,11 +46,24 @@
 <div class="sky-header__sun" aria-hidden="true"></div>
 <div class="sky-header__inner">
 <h1>Fuglemating uten rotter</h1>
-<p>Handleliste, deler og steg for steg. Fang frø og skall før de treffer bakken.</p>
+<p>Et hjemmelaget tiltak mot rotter under fuglematerne på verandaen.</p>
 <img class="sky-header__bird" src="img/bird-kjottmeis.svg" width="140" height="120" alt="">
 </div>
 </header>
 <button class="music" type="button" hidden aria-pressed="false" aria-label="Julemusikk: Glade jul"><span aria-hidden="true">♪</span></button>
+<section class="intro" aria-labelledby="hvorfor">
+<h2 id="hvorfor">Hva er dette?</h2>
+<p><b>Problemet:</b> når fuglene spiser, faller frø og skall ned på bakken. Restene blir liggende natten over, og det lokker mus og rotter.</p>
+<p><b>Løsningen:</b> en presenning henger fritt under fuglematerne og fanger frøene. Hver kveld løsner man ett hjørne og tømmer den i en bøtte. Da finner rottene ingen mat.</p>
+<img class="hero" src="img/hero-veranda.svg" width="720" height="480" alt="En veranda med to fuglematere og fugler. Under materne henger en lyseblå presenning som fanger frøene.">
+<h3>Slik bruker du siden</h3>
+<ol class="intro__steps">
+<li><b>Velg modell</b> under: billig med tau, vanlig med kjetting, eller ferdig kjøpt.</li>
+<li><b>Handle</b>: handlelisten med priser og varenummer.</li>
+<li><b>Bygg</b>: tegninger og steg for steg.</li>
+<li><b>Kveld</b>: den daglige tømmerutinen.</li>
+</ol>
+</section>
 <div class="tabs" role="tablist" aria-label="Velg oppgave">
 <a class="tab" role="tab" id="tab-handle" href="#handle" aria-controls="handle" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-basket"></use></svg>Handle</a><a class="tab" role="tab" id="tab-bygg" href="#bygg" aria-controls="bygg" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-drill"></use></svg>Bygg</a><a class="tab" role="tab" id="tab-kveld" href="#kveld" aria-controls="kveld" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>Kveld</a>
 </div>
@@ -68,14 +81,6 @@
 
 <section class="panel" id="handle" role="tabpanel" aria-labelledby="tab-handle">
 <h2>Handleliste</h2>
-<details class="card why">
-<summary id="hvorfor">Hvorfor gjør vi dette?</summary>
-<div>
-<p>Frø og skall faller ned når fuglene spiser. Restene ligger natten over, og mus og rotter kommer.</p>
-<p><b>Løsningen:</b> en presenning henger fritt fra takbjelkene under materne. Frøene lander på den. Hver kveld løsner du ett hjørne og tømmer den i en bøtte.</p>
-</div>
-<img class="hero" src="img/hero-veranda.svg" width="720" height="480" alt="En veranda med to fuglematere og fugler. Under materne henger en lyseblå presenning som fanger frøene.">
-</details>
 
 <div class="card sun pick-first" data-when="no-model">Velg Budsjett, Vanlig eller Ferdig øverst, så vises bare det dere trenger. Det gjelder også utskrift.</div>
 <p class="note hint">Trykk på raden for å krysse av. Trykk på pilen for å se varen i nettbutikken.</p>
@@ -333,6 +338,6 @@
 
 </section>
 </main>
-<script src="js/app.js?v=21"></script>
+<script src="js/app.js?v=22"></script>
 </body>
 </html>

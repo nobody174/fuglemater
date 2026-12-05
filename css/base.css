@@ -668,6 +668,17 @@ details.card[open] > summary {
 }
 .print-only { display: none; }
 
+/* Intro: what this page is, before the tabs */
+.intro {
+  background: var(--c-card); border-radius: var(--r-lg); box-shadow: var(--sh-card);
+  margin: var(--s-4); padding: var(--s-4) var(--s-4) var(--s-3);
+}
+.intro h2 { margin-top: 0; }
+.intro .hero { display: block; width: 100%; height: auto; border-radius: var(--r-md, 12px); margin: var(--s-3) 0; }
+.intro__steps { padding-left: 1.4em; margin: var(--s-2) 0 0; }
+.intro__steps li { margin: var(--s-1) 0; }
+@media print { .intro { display: none !important; } } /* paper copy keeps the 4-page budget */
+
 /* Welcome gift (Christmas). Remove together with the HTML and JS blocks. */
 .gift {
   position: fixed; inset: 0; z-index: 50;

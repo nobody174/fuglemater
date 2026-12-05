@@ -86,3 +86,6 @@
 - Tools point at the root: `check.py` (page, weight = page + css/js/fonts/img, HTML check on the live page only), `diagrams.py`, `birds.py`.
 - Fyndiq 12,5" tray price: 384 kr (counts in the basket).
 - Christmas gift and music stay; they switch off by themselves after 6 January.
+
+## Intro — 2026-12-05
+- New "Hva er dette?" box at the top (problem, solution, veranda picture, how to use the page), so first-time visitors understand it. Replaces the collapsed "Hvorfor" box. Header subtitle rewritten. Hidden in print to keep 4 pages.
