@@ -1,7 +1,7 @@
 # Progress — Fuglemater redesign
 
 Design bible: `docs/reviews/2026-12-fuglemater-redesign.md` (Part 3 is binding).
-Check tool: `python3 tools/check.py --phase N` (base for live-untouched: `b27de8a`).
+Check tool: `python3 tools/check.py --phase N` (live-untouched now guards `/v1/`, base `5c4bc1a`). Since 2026-12-05 the root is the only copy and `/redesign/` is a redirect; the phase notes below describe the state when each phase was built.
 
 | # | Phase | Status | Check (gating / reported findings) |
 |---|---|---|---|

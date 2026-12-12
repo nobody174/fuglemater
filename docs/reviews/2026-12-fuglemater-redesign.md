@@ -1,5 +1,7 @@
 # Fuglemater redesign — review and directions
 
+> Historical document, written before the build. The redesign it describes is now the live page at the repository root; current state is in [../progress.md](../progress.md).
+
 Date: 2026-12-05 · Repo: `nobody174/fuglemater` · Reviewed commit: `b27de8a`
 Status: **Parts 1–3 done. Chosen direction: B "Verandakort" + C colour/light + A hand-drawn birds.**
 

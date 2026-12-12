@@ -1,15 +1,13 @@
 # Backlog
 
-- Phase 3: replace `<div>` inside `<label>` with `<span>` (HTML validity).
-- Phase 5: confirm with owner: wall distance 1 m; correct bowline drawing.
-- Phase 9: run checks in WebKit if it can be installed; otherwise rely on iPhone tests.
-- Check tool: totals check activates when the page exposes `[data-total]` (phase 3); adjust selectors then.
-- Every phase: bump `?v=N` on the CSS/JS links in `redesign/index.html` (GitHub Pages caches files ~10 min; phones otherwise mix old CSS with new HTML). Found by owner on iPhone in phase 2.
-- Phase 3: model "ferdig" must show only the Fyndiq group (hide Jula and Biltema lists) and Bygg must say no build is needed except hanging from one hook per feeder. 12,5" tray price filled in: 384 kr (owner, 2026-12-05).
+## Open
 
-- Print with no model chosen is 6 pages (all models). Accepted: choose a model first. Could add a print hint.
+- Phase 8: owner print test from iPhone (see [open-tests.md](open-tests.md)).
+- Phase 9: real-device iPhone round (owner and parents). WebKit could not be installed for automated checks, so this round covers Safari.
+- Owner to check the 4-step bowline (pålestikk) drawing.
 
-- Owner to confirm rope lengths (from the old page): A 170, B/D 180, C 160 cm. A hangs highest, so its rope should be shortest and C longest (chain lengths already follow that: A 100, B/D 110, C 120).
+## Standing decisions and notes
 
-- DONE: After swap: root and `/redesign/` were duplicates. Either point check.py at the root and make `/redesign/` a redirect, or copy redesign → root on each change.
-- Rope/chain lengths: owner says dad measures on site anyway; numbers stay as they are.
+- Rope and chain lengths stay as written (rope A 170, B/D 180, C 160 cm): dad measures on site anyway. Note: A hangs highest, so its rope would be expected to be shortest and C longest; the chain lengths follow that (A 100, B/D 110, C 120 cm).
+- Printing with no model chosen gives 6 pages (all models). Accepted: choose a model first. The shopping list hint says the choice also applies to printing.
+- Bump `?v=N` on the CSS and JS links in `index.html` after changing them (GitHub Pages caches files for about 10 minutes).
