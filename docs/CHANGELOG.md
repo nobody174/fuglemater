@@ -111,3 +111,7 @@
 
 ## App mode — 2026-12-13
 - Installable web app: manifest.webmanifest (standalone), apple-touch-icon + 192/512 icons (blåmeis on sky with sun), iOS full-screen meta tags. Cache v=25.
+
+## Music trimmed + favicon — 2026-12-13
+- Opening the gift plays the choir for about 5 s, then fades out. No music starts on its own anywhere else; the ♪ button plays it on request.
+- Added a tab icon (blåmeis) with <link rel=icon>; it was missing, so browsers showed a default icon.

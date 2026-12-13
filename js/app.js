@@ -323,7 +323,7 @@
     }
     btn.addEventListener("click", function () {
       try { sessionStorage.setItem("fm-gift-seen", "1"); } catch (e) {}
-      if (window.fmMusic) window.fmMusic.play(); // opening the gift always starts the music
+      if (window.fmMusic) window.fmMusic.play(); // opening the gift plays a short intro
       if (reduce) { close(); return; }
       gift.classList.add("is-open");
       confetti();
@@ -438,18 +438,25 @@
       btn.classList.toggle("is-on", playing);
     }
     setUi();
+    var fadeTimer = null;
+    function cancelFade() { clearInterval(fadeTimer); fadeTimer = null; rec.volume = 0.8; }
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
-      if (playing) { stop(); store.set("fm-music", "off"); } else { start(); store.set("fm-music", "on"); }
+      cancelFade();
+      if (playing) stop(); else start();
     });
-    function autoStart() { if (store.get("fm-music") !== "off") start(); }
-    window.fmMusic = { autoStart: autoStart, play: function () { store.set("fm-music", "on"); start(); } };
-    // Fallback when the gift is not shown: first real click anywhere.
-    function first(e) {
-      document.removeEventListener("click", first, true);
-      if (e.target.closest && e.target.closest(".music")) return;
-      autoStart();
+    // Opening the gift plays the choir only for the unwrap moment, then fades it out.
+    // The button stays available for anyone who wants to hear it again.
+    function intro() {
+      cancelFade(); start();
+      setTimeout(function () {
+        if (!playing) return;
+        fadeTimer = setInterval(function () {
+          if (rec.volume > 0.08) { rec.volume = Math.max(0, rec.volume - 0.08); return; }
+          cancelFade(); stop();
+        }, 150);
+      }, 4500);
     }
-    document.addEventListener("click", first, true);
+    window.fmMusic = { play: intro };
   })();
 })();
