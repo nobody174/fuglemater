@@ -323,7 +323,7 @@
     }
     btn.addEventListener("click", function () {
       try { sessionStorage.setItem("fm-gift-seen", "1"); } catch (e) {}
-      if (window.fmMusic) window.fmMusic.play(); // opening the gift plays a short intro
+      if (window.fmMusic) window.fmMusic.fadeOut(); // opening the gift ends the music
       if (reduce) { close(); return; }
       gift.classList.add("is-open");
       confetti();
@@ -436,6 +436,7 @@
       btn.setAttribute("aria-pressed", playing ? "true" : "false");
       btn.setAttribute("aria-label", playing ? "Stopp julemusikken" : "Spill julemusikk");
       btn.classList.toggle("is-on", playing);
+      var g = document.querySelector(".gift"); if (g) g.classList.toggle("music-on", playing);
     }
     setUi();
     var fadeTimer = null;
@@ -445,18 +446,15 @@
       cancelFade();
       if (playing) stop(); else start();
     });
-    // Opening the gift plays the choir only for the unwrap moment, then fades it out.
-    // The button stays available for anyone who wants to hear it again.
-    function intro() {
-      cancelFade(); start();
-      setTimeout(function () {
-        if (!playing) return;
-        fadeTimer = setInterval(function () {
-          if (rec.volume > 0.08) { rec.volume = Math.max(0, rec.volume - 0.08); return; }
-          cancelFade(); stop();
-        }, 150);
-      }, 4500);
+    // The note button starts the song (also on the gift screen); tapping the gift fades it out.
+    function fadeOut() {
+      if (!playing) return;
+      cancelFade();
+      fadeTimer = setInterval(function () {
+        if (rec.volume > 0.08) { rec.volume = Math.max(0, rec.volume - 0.08); return; }
+        cancelFade(); stop();
+      }, 100);
     }
-    window.fmMusic = { play: intro };
+    window.fmMusic = { fadeOut: fadeOut };
   })();
 })();

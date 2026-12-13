@@ -730,9 +730,21 @@ details.card[open] > summary {
 }
 @media print { .gift { display: none !important; } }
 
+.gift__arrow {
+  position: absolute; top: calc(var(--tap) + var(--s-3) + env(safe-area-inset-top));
+  right: calc(var(--s-2) + env(safe-area-inset-right));
+  display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 2px;
+  animation: gift-arrow 1s ease-in-out infinite; pointer-events: none;
+}
+.gift__arrow svg { margin-right: 4px; }
+.gift__arrow-text { font-size: 22px; font-weight: 700; color: #A8322A; }
+.gift.music-on .gift__arrow, .gift.is-open .gift__arrow { display: none; }
+@keyframes gift-arrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .gift__arrow { animation: none; } }
+
 /* Christmas music toggle */
 .music {
-  position: fixed; z-index: 30;
+  position: fixed; z-index: 60; /* above the gift screen so it can be pressed there */
   top: calc(var(--s-2) + env(safe-area-inset-top)); right: calc(var(--s-2) + env(safe-area-inset-right));
   width: var(--tap); height: var(--tap); border-radius: 50%;
   border: var(--hairline) solid var(--c-line); background: var(--c-card); color: var(--c-muted);

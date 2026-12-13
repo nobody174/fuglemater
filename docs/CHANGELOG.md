@@ -115,3 +115,7 @@
 ## Music trimmed + favicon — 2026-12-13
 - Opening the gift plays the choir for about 5 s, then fades out. No music starts on its own anywhere else; the ♪ button plays it on request.
 - Added a tab icon (blåmeis) with <link rel=icon>; it was missing, so browsers showed a default icon.
+
+## Gift music button — 2026-12-13
+- Gift screen: animated arrow and "Klikk her!" point at the ♪ button (top right), which now sits above the gift screen. Pressing it starts the choir; tapping the gift fades the music out. Gift tap no longer starts music.
+- Rockin' Around the Christmas Tree not used (copyrighted song and recordings).
