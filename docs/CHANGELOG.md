@@ -120,3 +120,4 @@
 - Gift screen: animated arrow and "Klikk her!" point at the ♪ button (top right), which now sits above the gift screen. Pressing it starts the choir; tapping the gift fades the music out. Gift tap no longer starts music.
 - Rockin' Around the Christmas Tree not used (copyrighted song and recordings).
 - Song is now "We Wish You a Merry Christmas" (traditional, public domain) synthesized in code: bell melody, bass, chords, sleigh bells; 3/4, G major. Fades out when the gift opens. The Silent Night choir file stays in /audio, unused (switch with useRec in js/app.js).
+- Reverted to the Silent Night choir recording (owner does not want a synthesized song without vocals). The synth stays only as a fallback. Waiting for a free recording with vocals of We Wish You a Merry Christmas.

@@ -408,7 +408,7 @@
     // the synthesized music box is the fallback if the file cannot play.
     var rec = new Audio("audio/glade-jul.m4a");
     rec.loop = true; rec.preload = "none"; rec.volume = 0.8;
-    var useRec = false; // the choir file stays in /audio; the synth "We Wish You a Merry Christmas" is the song now
+    var useRec = true; // real recording first; the synth is only a fallback if the file cannot play
     function startSynth() {
       if (!ctx) {
         ctx = new AC();
