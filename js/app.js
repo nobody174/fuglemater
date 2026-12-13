@@ -344,15 +344,16 @@
     btn.hidden = false;
 
     var N = { C3: 48, D3: 50, E3: 52, F3: 53, G3: 55, A3: 57, B3: 59, C4: 60, D4: 62, E4: 64, F4: 65, G4: 67,
-      A4: 69, B4: 71, C5: 72, D5: 74, E5: 76, F5: 77 };
-    var tune = ("G4 3 A4 1 G4 2 E4 6 G4 3 A4 1 G4 2 E4 6 D5 4 D5 2 B4 6 C5 4 C5 2 G4 6 " +
-      "A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 " +
-      "D5 4 D5 2 F5 3 D5 1 B4 2 C5 6 E5 6 C5 3 G4 1 E4 2 G4 3 F4 1 D4 2 C4 12").split(" ");
-    // One chord per 6/8 bar.
-    var bars = "C C C C G G C C F F C C F F C C G G C C C G C C".split(" ");
-    var CH = { C: ["C3", "E4", "G4", "C5"], F: ["F3", "F4", "A4", "C5"], G: ["G3", "D4", "G4", "B4"] };
-    var FIFTH = { C: "G3", F: "C4", G: "D4" };
-    var E = 0.2; // seconds per eighth note (lively)
+      A4: 69, B4: 71, C5: 72, D5: 74, E5: 76, F5: 77, "F#3": 54, "F#4": 66 };
+    // "We Wish You a Merry Christmas" (traditional English carol, public domain), 3/4 time in G.
+    // Durations are in eighth notes; one bar = 6 eighths.
+    var tune = ("D4 2 G4 2 G4 1 A4 1 G4 1 F#4 1 E4 2 E4 2 E4 2 A4 2 A4 1 B4 1 A4 1 G4 1 F#4 2 D4 2 D4 2 " +
+      "B4 2 B4 1 C5 1 B4 1 A4 1 G4 2 E4 2 D4 1 D4 1 E4 2 A4 2 F#4 2 G4 6").split(" ");
+    var PICKUP = 2;
+    var bars = "G C D D G G D G".split(" ");
+    var CH = { G: ["G3", "D4", "G4", "B4"], C: ["C3", "E4", "G4", "C5"], D: ["F#3", "F#4", "A4", "D5"] };
+    var FIFTH = { G: "D4", C: "G3", D: "A3" };
+    var E = 0.17; // seconds per eighth note (lively)
     var ctx = null, out = null, noise = null, timer = null, playing = false;
 
     function hz(n) { return 440 * Math.pow(2, (N[n] - 69) / 12); }
@@ -389,7 +390,7 @@
       var t = t0;
       for (var i = 0; i < tune.length; i += 2) { bell(tune[i], t, +tune[i + 1] * E); t += +tune[i + 1] * E; }
       bars.forEach(function (c, b) {
-        var bt = t0 + b * 6 * E;
+        var bt = t0 + (PICKUP + b * 6) * E;
         pluck(CH[c][0], bt, 0.35, 5 * E, "sine");            // bass on 1
         pluck(FIFTH[c], bt + 3 * E, 0.25, 2.5 * E, "sine");   // bass on 4
         [1, 2, 4, 5].forEach(function (k) {                    // chord plucks
@@ -397,7 +398,7 @@
         });
         for (var k = 0; k < 6; k++) sleigh(bt + k * E, k % 3 === 0 ? 0.22 : 0.1);
       });
-      return bars.length * 6 * E;
+      return (PICKUP + bars.length * 6) * E;
     }
     function loop() {
       var len = song(ctx.currentTime + 0.1);
@@ -407,7 +408,7 @@
     // the synthesized music box is the fallback if the file cannot play.
     var rec = new Audio("audio/glade-jul.m4a");
     rec.loop = true; rec.preload = "none"; rec.volume = 0.8;
-    var useRec = true;
+    var useRec = false; // the choir file stays in /audio; the synth "We Wish You a Merry Christmas" is the song now
     function startSynth() {
       if (!ctx) {
         ctx = new AC();
@@ -439,8 +440,11 @@
       var g = document.querySelector(".gift"); if (g) g.classList.toggle("music-on", playing);
     }
     setUi();
-    var fadeTimer = null;
-    function cancelFade() { clearInterval(fadeTimer); fadeTimer = null; rec.volume = 0.8; }
+    var fadeTimer = null, stopTimer = null;
+    function cancelFade() {
+      clearInterval(fadeTimer); fadeTimer = null; clearTimeout(stopTimer); rec.volume = 0.8;
+      if (out) out.gain.cancelScheduledValues(0), (out.gain.value = 0.5);
+    }
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
       cancelFade();
@@ -450,6 +454,11 @@
     function fadeOut() {
       if (!playing) return;
       cancelFade();
+      if (!useRec && ctx) {
+        out.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
+        stopTimer = setTimeout(function () { cancelFade(); stop(); }, 1600);
+        return;
+      }
       fadeTimer = setInterval(function () {
         if (rec.volume > 0.08) { rec.volume = Math.max(0, rec.volume - 0.08); return; }
         cancelFade(); stop();
