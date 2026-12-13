@@ -108,3 +108,6 @@
 - Mobile guide for the bird feeder catcher: first version of the page (now at `/v1/`).
 - Shopping list items link to the stores' product pages.
 - Redesign review, design directions, design bible and phase plan in `docs/reviews/`.
+
+## App mode — 2026-12-13
+- Installable web app: manifest.webmanifest (standalone), apple-touch-icon + 192/512 icons (blåmeis on sky with sun), iOS full-screen meta tags. Cache v=25.
