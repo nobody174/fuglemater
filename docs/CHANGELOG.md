@@ -1,5 +1,8 @@
 # Changelog
 
+## Christmas card — 2026-12-14
+- Small card (95 x 135 mm) with the QR code in `docs/julekort/`: PNG and a PDF with four per A4 sheet. Made by `tools/card.py`.
+
 ## Checked sum — 2026-12-14
 - The basket bar shows "Krysset av: X kr" for ticked items, with "av totalt Y kr" below. The "Sum med presenninger" lines also show the ticked sum. Cache v=30.
 
