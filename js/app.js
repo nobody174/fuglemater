@@ -125,28 +125,52 @@
   // ---------- Basket bar ----------
   var basket = document.querySelector(".basket");
 
-  function formatKr(n) {
-    return n.toFixed(2).replace(".", ",") + " kr";
+  // Money is summed in integer ore to avoid floating-point errors.
+  function formatKr(ore) {
+    return (ore / 100).toFixed(2).replace(".", ",") + " kr";
   }
+
+  // A "checked so far" line under each group total ("Sum med presenninger").
+  var checkedLines = Array.prototype.map.call(document.querySelectorAll(".group .total"), function (total) {
+    var line = document.createElement("p");
+    line.className = "total-checked";
+    line.hidden = true;
+    total.parentNode.insertBefore(line, total.nextSibling);
+    return { el: line, group: total.closest(".group") };
+  });
 
   function updateBasket() {
     if (!basket) return;
-    if (!currentModel) { basket.hidden = true; return; }
+    if (!currentModel) {
+      basket.hidden = true;
+      checkedLines.forEach(function (l) { l.el.hidden = true; });
+      return;
+    }
     var rows = [];
     groups.forEach(function (g) {
       if (inModel(g, currentModel)) rows = rows.concat(Array.prototype.slice.call(g.querySelectorAll(".item")));
     });
-    var done = 0, sum = 0, unknown = false;
+    var done = 0, sum = 0, checkedSum = 0, unknown = false;
     rows.forEach(function (r) {
-      if (r.querySelector("input").checked) done++;
+      var checked = r.querySelector("input").checked;
+      if (checked) done++;
+      // data-price is the price of the whole line, quantity included ("2 x ...").
       var p = r.getAttribute("data-price");
-      if (p) sum += parseFloat(p);
-      else unknown = true;
+      if (!p) { unknown = true; return; }
+      var ore = Math.round(parseFloat(p) * 100);
+      sum += ore;
+      if (checked) checkedSum += ore;
     });
     var approx = currentModel === "ferdig"; // Fyndiq prices vary, so the sum is approximate
     basket.querySelector(".basket__count").textContent = done + " av " + rows.length + " krysset av";
-    basket.querySelector(".basket__sum").textContent =
-      (unknown || approx ? "Sum ca. " : "Sum ") + formatKr(sum) + (unknown ? " + varer uten pris" : "");
+    var checkedText = "Krysset av: " + formatKr(checkedSum);
+    basket.querySelector(".basket__sum").textContent = checkedText;
+    basket.querySelector(".basket__total").textContent =
+      (unknown || approx ? "av totalt ca. " : "av totalt ") + formatKr(sum) + (unknown ? " + varer uten pris" : "");
+    checkedLines.forEach(function (l) {
+      l.el.hidden = !inModel(l.group, currentModel);
+      l.el.textContent = checkedText;
+    });
     basket.setAttribute("data-total-all", formatKr(sum));
     basket.hidden = false;
   }

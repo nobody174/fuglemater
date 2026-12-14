@@ -389,6 +389,23 @@ a.item__name::after {
   color: var(--c-on-primary);
 }
 
+.basket__total {
+  font: var(--t-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-on-primary);
+}
+
+.total-checked {
+  margin: var(--s-1) 0 0;
+  text-align: right;
+  font: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.total-checked[hidden] {
+  display: none;
+}
+
 .total {
   display: flex;
   justify-content: space-between;
@@ -643,7 +660,7 @@ details.card[open] > summary {
   .sky-header::before, .sky-header::after, .sky-header__inner::before, .sky-header__inner::after { display: none !important; }
   .panel[hidden] { display: block !important; }
   /* Interactive chrome and decoration do not print */
-  .tabs, .model, .basket, .list-tools, .done-today, .figure__open,
+  .tabs, .model, .basket, .total-checked, .list-tools, .done-today, .figure__open,
   .viewer, .title-bird img, .sky-header img, .hero, .spot, .pick-first,
   button, input[type=checkbox], details > summary::after { display: none !important; }
   .sky-header, .sky-header__inner { background: none !important; padding: 0 0 2mm !important; min-height: 0 !important; }

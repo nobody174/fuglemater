@@ -1,5 +1,8 @@
 # Changelog
 
+## Checked sum — 2026-12-14
+- The basket bar shows "Krysset av: X kr" for ticked items, with "av totalt Y kr" below. The "Sum med presenninger" lines also show the ticked sum. Cache v=30.
+
 ## Documentation — 2026-12-12
 - Added `README.md`; documentation brought up to date with the code.
 
